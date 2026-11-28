@@ -3307,6 +3307,16 @@
       "platform": "Descriptive Prep Today",
       "rating": 4.9,
       "featured": true
+    },
+    {
+      "title": "Computer Quiz/Mocks",
+      "badge": "",
+      "desc": "",
+      "coupon": "",
+      "link": "",
+      "iconUrl": "",
+      "logoUrl": "",
+      "productId": "computer"
     }
   ],
   "essays": [
