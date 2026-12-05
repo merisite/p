@@ -3310,13 +3310,14 @@
     },
     {
       "title": "Computer Quiz/Mocks",
-      "badge": "",
+      "badge": "Verified Discount",
       "desc": "",
       "coupon": "",
       "link": "",
-      "iconUrl": "",
-      "logoUrl": "",
-      "productId": "computer"
+      "iconUrl": "https://i.postimg.cc/JnPgx66P/Untitled-November-04-2026-at-23-18-34-(7).png",
+      "logoUrl": "https://i.postimg.cc/JnPgx66P/Untitled-November-04-2026-at-23-18-34-(7).png",
+      "productId": "computer",
+      "platform": "Computer Prep Today"
     }
   ],
   "essays": [
