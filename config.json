@@ -5738,6 +5738,28 @@
       "structure": [],
       "practiceQuestionId": null,
       "active": true
+    },
+    {
+      "id": "essay_1796729305521",
+      "title": "Impact of InsurTech on PSU Insurers",
+      "category": "Insurance",
+      "tags": [],
+      "image": "https://i.postimg.cc/sfLjvyk1/images.jpg",
+      "body": "InsurTech refers to the use of modern technology to improve insurance products, services and business operations. It combines insurance with technologies such as Artificial Intelligence (AI), machine learning, big data, cloud computing and mobile applications.\n\nThe growth of InsurTech has changed the way insurance companies operate. Private insurance companies and financial technology firms are using digital platforms to offer faster services, simplify policy purchases and improve claim settlement. This has created pressure on Public Sector Insurance Companies (PSUs) to modernise their operations.\n\nTraditionally, many public sector insurers have depended on physical branches, paperwork and older technology systems. Although these companies have extensive experience and strong customer networks, they need faster and more efficient digital systems to compete in the changing market.\n\nInsurTech can help PSU insurers in several ways. Digital platforms can make policy purchases and renewals easier. Artificial Intelligence can identify suspicious claims and help speed up claim processing. Data analytics can improve risk assessment and help companies develop products according to customer requirements.\n\nThe government has also recognised the importance of digital transformation. In May 2025, the Finance Minister emphasised the need for digitalisation across public sector general insurance companies. The meeting also highlighted the use of AI-based claim settlement systems, particularly in motor and health insurance.\n\nHowever, digital transformation also brings challenges, such as high implementation costs, cybersecurity threats and the need to train employees. PSU insurers must ensure that technology does not exclude customers who are unfamiliar with digital services.\n\nIn conclusion, InsurTech offers significant opportunities for public sector insurers. By adopting modern technology while maintaining their customer-focused approach, these companies can improve efficiency, reduce costs and remain competitive in the insurance industry.",
+      "structure": [],
+      "practiceQuestionId": null,
+      "active": true
+    },
+    {
+      "id": "essay_1796729442332",
+      "title": "Electric Vehicles (EVs) and Motor Insurance Underwriting",
+      "category": "Insurance",
+      "tags": [],
+      "image": "https://i.postimg.cc/xTK17hZ1/why-is-car-insurance-for-electric-vehicles-expensive.webp",
+      "body": "Electric vehicles are becoming increasingly popular in India because they reduce dependence on fossil fuels and help control air pollution. Government support, rising fuel costs and environmental awareness have encouraged people to shift towards electric mobility. However, the growth of electric vehicles has also created new challenges for the motor insurance industry.\n\nMotor insurance underwriting refers to the process through which insurance companies assess risks and decide the terms and premiums of an insurance policy. Traditional vehicles mainly involve risks related to engines, fuel systems and mechanical components. Electric vehicles, on the other hand, have specialised components such as battery packs, electric motors and advanced electronic systems.\n\nOne of the biggest challenges is the high replacement cost of EV batteries. In many cases, damage to the battery may require expensive repairs or even complete replacement. Moreover, battery overheating, charging-related accidents, water damage and fire hazards create additional risks for insurers.\n\nAnother challenge is the limited availability of trained technicians and specialised repair facilities. Insurance companies also have relatively less historical data on EV accidents and battery performance, making risk assessment more difficult.\n\nTo address these challenges, insurers need specialised underwriting models. They should consider factors such as battery condition, vehicle usage, charging habits, repair costs and the availability of authorised service centres. Insurance companies should also develop suitable add-on covers for batteries and charging equipment.\n\nFurthermore, collaboration between vehicle manufacturers, insurance companies and repair providers can improve risk assessment and claim settlement.\n\nIn conclusion, electric vehicles represent an important step towards sustainable transportation. However, their unique risks require changes in traditional motor insurance practices. By developing specialised products and modern underwriting methods, insurers can support the growth of India's electric vehicle industry.",
+      "structure": [],
+      "practiceQuestionId": null,
+      "active": true
     }
   ],
   "quizTopics": [],
