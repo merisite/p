@@ -3232,6 +3232,86 @@
       "productIds": [
         "NICLAO"
       ]
+    },
+    {
+      "id": "q_1797016361245",
+      "examId": "exam_1796830158877",
+      "type": "essay",
+      "text": "",
+      "modelAnswer": "",
+      "label": "How Insurance Helps During Financial Emergencies",
+      "wordLimit": "250",
+      "marks": 10,
+      "difficulty": "medium",
+      "active": true,
+      "mockNo": null,
+      "productIds": [
+        "NICLAO"
+      ]
+    },
+    {
+      "id": "q_1797016414992",
+      "examId": "exam_1796830158877",
+      "type": "essay",
+      "text": "",
+      "modelAnswer": "",
+      "label": "Insurance for Senior Citizens in India",
+      "wordLimit": "250",
+      "marks": 10,
+      "difficulty": "medium",
+      "active": true,
+      "mockNo": null,
+      "productIds": [
+        "NICLAO"
+      ]
+    },
+    {
+      "id": "q_1797016463844",
+      "examId": "exam_1796830158877",
+      "type": "essay",
+      "text": "",
+      "modelAnswer": "",
+      "label": "Role of Insurance in Protecting Small Businesses",
+      "wordLimit": "250",
+      "marks": 10,
+      "difficulty": "medium",
+      "active": true,
+      "mockNo": null,
+      "productIds": [
+        "NICLAO"
+      ]
+    },
+    {
+      "id": "q_1797016553392",
+      "examId": "exam_1796830158877",
+      "type": "essay",
+      "text": "",
+      "modelAnswer": "",
+      "label": "What Is Your View on Fraud in Insurance and How Can We Curb It?",
+      "wordLimit": "250",
+      "marks": 10,
+      "difficulty": "medium",
+      "active": true,
+      "mockNo": null,
+      "productIds": [
+        "NICLAO"
+      ]
+    },
+    {
+      "id": "q_1797016589946",
+      "examId": "exam_1796830158877",
+      "type": "essay",
+      "text": "",
+      "modelAnswer": "",
+      "label": "FDI in Insurance – Comment",
+      "wordLimit": "250",
+      "marks": 10,
+      "difficulty": "medium",
+      "active": true,
+      "mockNo": null,
+      "productIds": [
+        "NICLAO"
+      ]
     }
   ],
   "typingParas": [
