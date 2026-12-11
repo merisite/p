@@ -3422,7 +3422,7 @@
       "marks": 10,
       "difficulty": "medium",
       "active": true,
-      "mockNo": null,
+      "mockNo": 5,
       "productIds": [
         "NICLAO"
       ]
@@ -3672,6 +3672,40 @@
       "productIds": [
         "NICLAO"
       ]
+    },
+    {
+      "id": "q_1797023707773",
+      "examId": "exam_1796830158877",
+      "type": "precis",
+      "text": "",
+      "modelAnswer": "",
+      "label": "For Gen",
+      "wordLimit": "80-100 words",
+      "marks": 10,
+      "difficulty": "medium",
+      "active": true,
+      "mockNo": 5,
+      "productIds": [
+        "NICLAO"
+      ]
+    },
+    {
+      "id": "q_1797023806801_387",
+      "examId": "exam_1796830158877",
+      "type": "comprehension",
+      "text": "",
+      "modelAnswer": "",
+      "label": "12 Read the passage and answer the questions that follow in your own words.",
+      "wordLimit": "150 words (30-40 words per answer)",
+      "marks": 10,
+      "difficulty": "medium",
+      "active": true,
+      "mockNo": 5,
+      "productIds": [
+        "IBPSPO",
+        "IBPSSO",
+        "NICLAO"
+      ]
     }
   ],
   "typingParas": [
@@ -3895,6 +3929,17 @@
       "examId": "exam_1796830158877",
       "mockNo": 4,
       "title": "Mock 04",
+      "active": true,
+      "status": "active",
+      "productIds": [
+        "NICLAO"
+      ]
+    },
+    {
+      "id": "exam_1796830158877_mock_5",
+      "examId": "exam_1796830158877",
+      "mockNo": 5,
+      "title": "Mock 05",
       "active": true,
       "status": "active",
       "productIds": [
