@@ -167,14 +167,17 @@
       "id": "q4",
       "examId": "sbi_po",
       "type": "precis",
-      "text": "In recent years, technology has transformed the way people work, learn, and communicate. Smartphones, high-speed internet, and digital platforms have made information available within seconds. Students can attend online classes, professionals can work remotely, and businesses can reach customers across the globe. These developments have improved convenience and increased productivity in many sectors. However, excessive dependence on technology has also created several challenges that cannot be ignored.\n\nOne major concern is the decline in face-to-face interaction. People often spend more time on social media than engaging with family and friends, leading to weaker personal relationships. Another issue is the spread of misinformation. False news can circulate rapidly on digital platforms, influencing public opinion before facts are verified. Cybersecurity has also become a growing concern as individuals and organizations face threats such as data theft, identity fraud, and online scams. Furthermore, prolonged screen time has been linked to health problems, including eye strain, poor posture, and reduced physical activity.\n\nDespite these drawbacks, technology itself is not the problem. The real challenge lies in how it is used. Responsible digital behaviour, critical thinking, and awareness of online risks can help individuals enjoy the benefits of technology while minimizing its negative effects. Governments, educational institutions, and technology companies must work together to promote digital literacy and strengthen cybersecurity measures. By using technology wisely and maintaining a healthy balance between online and offline life, society can continue to benefit from innovation without compromising personal well-being or social values.",
-      "modelAnswer": "Title: Responsible Use of Technology\n\nTechnology has made life easier by improving communication, education, and work. It helps people save time and increases productivity. However, overuse of technology can reduce personal interaction, spread false information, increase cybercrime, and cause health problems. These issues can be controlled through responsible use, digital awareness, and better online safety. Governments, schools, and technology companies should promote digital literacy. A balanced use of technology can help people enjoy its benefits while protecting their health and social values.",
+      "text": "",
+      "modelAnswer": "",
+      "label": "In recent years, technology has transformed the way people work, learn…",
       "wordLimit": "80-100 words",
       "marks": 10,
       "difficulty": "easy",
       "active": true,
       "mockNo": null,
-      "productIds": []
+      "productIds": [
+        "NICLAO"
+      ]
     },
     {
       "id": "q_1781760136257",
@@ -535,66 +538,81 @@
       "id": "q_precis_2",
       "examId": "sbi_po",
       "type": "precis",
-      "text": "Read the passage and write a precis in 80-100 words.\n\nFinancial literacy is becoming an essential life skill in today's fast-changing world. Many people earn a regular income but still struggle to manage their money because they lack basic financial knowledge. They often spend without planning, borrow more than they can repay, and fail to save for future needs. As a result, they face financial stress during emergencies such as medical expenses, job loss, or unexpected family responsibilities.\n\nDeveloping good financial habits from an early age can help people build a secure future. Preparing a monthly budget allows individuals to track their income and expenses. Regular saving, even in small amounts, creates a financial cushion for difficult times. Investing wisely can help money grow over the long term, while avoiding unnecessary debt reduces financial pressure. Understanding basic concepts such as interest rates, insurance, taxes, and inflation also enables people to make better financial decisions.\n\nTechnology has made financial services more accessible through digital banking and online payment platforms. However, it has also increased the risk of online fraud and financial scams. Therefore, people should verify transactions carefully, use secure passwords, and avoid sharing personal banking information with strangers.\n\nFinancial literacy is not only important for individuals but also for the overall economy. People who manage their finances responsibly are more likely to save, invest, and contribute to economic growth. Schools, families, and financial institutions should work together to spread financial awareness. Better financial knowledge helps people make informed decisions, achieve long-term goals, and lead a more stable and confident life.",
-      "modelAnswer": "Title: Importance of Financial Literacy\n\nFinancial literacy helps people manage money wisely and avoid financial problems. Good habits like budgeting, saving, and careful investing help people prepare for emergencies and achieve future goals. Understanding interest rates, insurance, taxes, and inflation also supports better financial decisions. Although digital banking offers convenience, people must stay alert to online fraud. Schools, families, and financial institutions should spread financial awareness. Better financial knowledge helps individuals build a secure future and supports the country's economic growth.",
+      "text": "",
+      "modelAnswer": "",
+      "label": "Read the passage and write a precis in 80-100 words.\n\nFinancial litera…",
       "wordLimit": "80-100 words",
       "marks": 10,
       "difficulty": "easy",
       "active": true,
       "mockNo": null,
-      "productIds": []
+      "productIds": [
+        "NICLAO"
+      ]
     },
     {
       "id": "q_precis_3",
       "examId": "sbi_po",
       "type": "precis",
-      "text": "Read the passage and write a precis in 80-100 words.\n\n\"Time is one of the most valuable resources available to every individual. Unlike money or material possessions, it cannot be earned back once it is lost. However, many people fail to use their time wisely because they postpone important tasks or become distracted by social media, entertainment, and other unnecessary activities. As deadlines approach, they experience stress and often produce work of lower quality. Poor time management also affects physical and mental well-being by reducing time for exercise, rest, and family.\n\nGood time management begins with setting clear goals and deciding which tasks are most important. Preparing a daily schedule helps people organize their work and avoid confusion. Breaking large tasks into smaller steps makes them easier to complete and reduces the tendency to procrastinate. Taking short breaks during work can improve concentration, while avoiding unnecessary distractions increases productivity. Learning to say no to activities that do not support one's goals is another important habit.\n\nEffective time management benefits both personal and professional life. Students who manage their time well perform better in examinations because they study regularly instead of relying on last-minute preparation. Employees who plan their work carefully are more likely to meet deadlines and earn the trust of their employers. In addition, good time management reduces stress and creates more opportunities for hobbies, relaxation, and spending time with loved ones.\n\nSuccess does not depend only on talent or intelligence. It also depends on how wisely people use the limited time available to them. Those who value time are more likely to achieve their goals and enjoy a balanced and fulfilling life.\"",
-      "modelAnswer": "Title: Importance of Time Management\n\nTime is a valuable resource that should be used wisely. Poor time management leads to stress, low-quality work, and less time for health and family. Setting clear goals, making a daily schedule, avoiding distractions, and completing tasks step by step improve productivity. Students and employees who manage their time well perform better and meet their responsibilities on time. Wise use of time helps people achieve success, reduce stress, and maintain a balanced and happy life.",
+      "text": "",
+      "modelAnswer": "",
+      "label": "Read the passage and write a precis in 80-100 words.\n\n\"Time is one of …",
       "wordLimit": "80-100 words",
       "marks": 10,
       "difficulty": "easy",
       "active": true,
       "mockNo": null,
-      "productIds": []
+      "productIds": [
+        "NICLAO"
+      ]
     },
     {
       "id": "q_precis_4",
       "examId": "sbi_po",
       "type": "precis",
-      "text": "Read the passage and write a precis in 80-100 words.\n\n\"Reading books has always been an important way of gaining knowledge and developing personality. Although digital media has become popular, books continue to play a valuable role in education and personal growth. They help readers improve their language skills, expand their vocabulary, and develop the ability to think clearly. Reading also increases concentration because it requires sustained attention, unlike short videos or social media posts that encourage constant switching between different topics.\n\nBooks expose readers to new ideas, cultures, and experiences. Biographies inspire people by sharing the struggles and achievements of successful individuals. Fiction develops creativity and imagination, while non-fiction provides practical knowledge about science, history, business, and other subjects. Regular reading also improves writing skills because readers naturally learn sentence structure, grammar, and effective ways of expressing ideas.\n\nDespite these benefits, many people read less than before due to the growing use of smartphones and entertainment platforms. They often believe they do not have enough time to read, even though they spend several hours each day scrolling through social media. This habit reduces attention span and limits opportunities for meaningful learning.\n\nDeveloping a reading habit does not require spending long hours with a book. Reading for even twenty to thirty minutes every day can make a significant difference over time. Schools, parents, and libraries should encourage children to read from an early age by providing access to interesting books and creating a positive reading environment. A strong reading habit not only improves knowledge and communication skills but also helps people become more thoughtful, confident, and lifelong learners.\"",
-      "modelAnswer": "Title: Importance of Reading\n\nReading books helps people gain knowledge, improve language skills, and develop clear thinking. It also increases creativity, concentration, and writing ability. Books introduce readers to new ideas and valuable life experiences. However, many people spend more time on smartphones than reading, which affects learning and attention. Reading for a short time every day can build a strong habit. Schools and parents should encourage reading because it helps people become knowledgeable, confident, and lifelong learners.",
+      "text": "",
+      "modelAnswer": "",
+      "label": "Read the passage and write a precis in 80-100 words.\n\n\"Reading books h…",
       "wordLimit": "80-100 words",
       "marks": 10,
       "difficulty": "easy",
       "active": true,
       "mockNo": null,
-      "productIds": []
+      "productIds": [
+        "NICLAO"
+      ]
     },
     {
       "id": "q_precis_5",
       "examId": "sbi_po",
       "type": "precis",
-      "text": "Read the passage and write a precis in 80-100 words.\n\n\"Environmental conservation has become one of the greatest challenges of the modern world. Rapid industrial growth, urbanization, and increasing consumption of natural resources have improved living standards but have also caused serious damage to the environment. Air and water pollution, deforestation, loss of biodiversity, and climate change are affecting the health and well-being of people across the world. If these problems continue unchecked, future generations may face shortages of clean water, fertile land, and other essential resources.\n\nProtecting the environment requires the combined efforts of governments, businesses, and ordinary citizens. Governments should enforce strict environmental laws, encourage the use of renewable energy, and promote sustainable development. Industries must adopt cleaner technologies, reduce waste, and use resources responsibly. At the same time, individuals can make a significant difference through small daily actions such as saving electricity, reducing plastic use, recycling waste, planting trees, and using public transport whenever possible.\n\nEducation also plays a vital role in environmental conservation. Schools and colleges should teach students about the importance of protecting nature and encourage them to adopt eco-friendly habits from an early age. Public awareness campaigns can further inspire people to take responsibility for their surroundings.\n\nEconomic development and environmental protection should not be viewed as opposing goals. With proper planning and responsible policies, both can progress together. A healthy environment supports agriculture, public health, tourism, and overall economic growth. By working together and making sustainable choices, society can protect natural resources and ensure a better quality of life for present and future generations.\"",
-      "modelAnswer": "Title: Importance of Environmental Conservation\n\nEnvironmental conservation is essential for a healthy and sustainable future. Pollution, deforestation, and overuse of natural resources are harming the environment and creating problems for future generations. Governments, industries, and individuals must work together to protect nature by reducing pollution, saving resources, and using eco-friendly practices. Education and public awareness can encourage responsible behaviour. Balancing economic development with environmental protection is possible and will help improve public health, support growth, and ensure a better future for everyone.",
+      "text": "",
+      "modelAnswer": "",
+      "label": "Read the passage and write a precis in 80-100 words.\n\n\"Environmental c…",
       "wordLimit": "80-100 words",
       "marks": 10,
       "difficulty": "easy",
       "active": true,
       "mockNo": null,
-      "productIds": []
+      "productIds": [
+        "NICLAO"
+      ]
     },
     {
       "id": "q_precis_6",
       "examId": "sbi_po",
       "type": "precis",
-      "text": "Read the passage and write a precis in 80-100 words.\n\nThe habit of continuous learning has become increasingly important in today's rapidly changing world. New technologies, changing industries, and evolving job requirements mean that the knowledge people gain during their formal education is often not enough for an entire career. Those who stop learning may find it difficult to adapt to new situations, while those who regularly update their skills are more likely to succeed both professionally and personally.\n\nContinuous learning does not always require enrolling in expensive courses or earning additional degrees. People can improve their knowledge by reading books, attending workshops, watching educational videos, listening to podcasts, or learning from experienced colleagues. Even daily experiences and mistakes can become valuable lessons if individuals are willing to reflect and improve. Curiosity, discipline, and an open mind are more important than age or educational background.\n\nEmployers also value workers who are eager to learn because they can quickly adapt to new responsibilities and changing technologies. Such employees often perform better, solve problems more effectively, and contribute innovative ideas to their organizations. At the same time, continuous learning increases self-confidence by helping people develop new abilities and overcome challenges.\n\nEducational institutions and workplaces should create an environment that encourages lifelong learning by providing training opportunities and access to learning resources. However, the responsibility for personal growth ultimately lies with each individual. Learning should not end after completing school or college but should continue throughout life. People who make learning a lifelong habit are better prepared to face change, achieve their goals, and contribute positively to society.",
-      "modelAnswer": "Title: Importance of Continuous Learning\n\nContinuous learning helps people keep up with changes in technology and work. It does not always require expensive courses, as people can learn through books, workshops, videos, and daily experiences. Employers value employees who are willing to learn because they adapt quickly and perform better. Schools and workplaces should support lifelong learning, but individuals must take responsibility for their own growth. Regular learning builds confidence, improves skills, and helps people succeed in life.",
+      "text": "",
+      "modelAnswer": "",
+      "label": "Read the passage and write a precis in 80-100 words.\n\nThe habit of con…",
       "wordLimit": "80-100 words",
       "marks": 10,
       "difficulty": "easy",
       "active": true,
       "mockNo": 1,
-      "productIds": []
+      "productIds": [
+        "NICLAO"
+      ]
     },
     {
       "id": "q_precis_7",
@@ -1208,14 +1226,17 @@
       "id": "q_1788172166237",
       "examId": "sbi_po",
       "type": "precis",
-      "text": "Read the following passage carefully and write a precis in 80-100 words.\n\nFinancial inclusion has traditionally been understood as providing people with access to basic banking services such as savings accounts, credit, insurance and payment facilities. In India, several government and banking initiatives have helped bring millions of people into the formal financial system. However, opening a bank account alone does not ensure meaningful financial inclusion. People must also be able to use financial services safely, regularly and according to their needs.\nDigital banking has significantly changed the way financial services reach underserved communities. Mobile banking, UPI and internet banking have made payments faster and reduced the need to visit bank branches. Small businesses and rural customers can now receive and transfer money with greater convenience. Digital records can also improve transparency and help financial institutions understand customers’ needs. However, digital inclusion has not progressed equally across all sections of society.\nLimited digital literacy, poor internet connectivity, fear of online fraud and lack of confidence in using mobile applications continue to discourage many people, particularly senior citizens and those living in remote areas. In some cases, customers depend on others to conduct digital transactions, which can expose them to financial fraud. Therefore, simply promoting digital services without educating users can create new risks instead of solving existing problems.\nBanks need to adopt a balanced approach. They should continue expanding digital services while ensuring that customers understand how to use them securely. Awareness programmes, simple interfaces, customer support and financial education can help bridge the digital divide. Physical branches and assisted banking services should also remain available for people who cannot easily use digital platforms.\nTrue financial inclusion is achieved when individuals not only have access to financial services but can use them confidently, safely and independently. The future of inclusive banking, therefore, depends not merely on technology but on combining technological progress with customer awareness and support.",
-      "modelAnswer": "Title: Financial Inclusion through Digital Literacy\n\nFinancial inclusion is not limited to opening bank accounts; people must be able to use financial services safely and effectively. Digital banking through UPI, mobile banking and internet banking has improved convenience and access, especially for underserved communities. However, digital illiteracy, poor connectivity, fear of fraud and lack of confidence prevent many people from benefiting fully. Banks must therefore combine technological expansion with customer education and support. Awareness programmes, simple digital platforms, customer assistance and financial education can reduce these barriers. Physical branches should also remain available for those unable to use digital services. Thus, inclusive banking requires both technology and informed, confident users.",
+      "text": "",
+      "modelAnswer": "",
+      "label": "Read the following passage carefully and write a precis in 80-100 word…",
       "wordLimit": "80-100 words",
       "marks": 10,
       "difficulty": "medium",
       "active": true,
       "mockNo": 2,
-      "productIds": []
+      "productIds": [
+        "NICLAO"
+      ]
     },
     {
       "id": "q_1788417921719",
@@ -1257,14 +1278,17 @@
       "id": "q_1788418253137",
       "examId": "sbi_po",
       "type": "precis",
-      "text": "Write a précis of the passage in about 100 words.\n\nThe rapid advancement of technology has significantly transformed human life in the past few decades. From the internet to artificial intelligence, innovations have reshaped communication, education, healthcare, and commerce. One of the most profound impacts has been on the way people access and share information. With smartphones and high-speed internet, knowledge is available instantly, making learning more flexible and accessible. Students can now attend virtual classes, professionals can upskill through online courses, and individuals from remote areas can connect with the rest of the world without leaving their homes.\nHealthcare too has witnessed revolutionary changes. Telemedicine allows patients to consult doctors online, reducing the burden on hospitals and making healthcare more accessible in rural areas. Artificial intelligence aids in diagnosing diseases and personalising treatments, improving patient outcomes. Similarly, businesses have embraced e-commerce and digital payment systems, enabling global reach and financial inclusion. Small enterprises now have opportunities to compete with larger corporations by reaching customers worldwide through digital platforms.\nHowever, these benefits come with challenges. The digital divide continues to exclude sections of society without internet access or digital literacy. Privacy concerns and cybercrime pose significant risks, as personal data can be misused. Moreover, overreliance on technology may lead to reduced human interaction, affecting mental health and social skills. Automation also threatens traditional jobs, raising concerns about unemployment and inequality.\nDespite these drawbacks, technology’s role in human progress cannot be denied. The key lies in using it responsibly, bridging the digital gap, and ensuring that ethical considerations guide its application. If managed wisely, technology has the potential to create a more inclusive, efficient, and prosperous world.",
-      "modelAnswer": "Title: Technology as a Driver of Inclusive Development\n\nTechnological advancements have revolutionised communication, education, healthcare, and commerce. The internet and smartphones have democratised access to information, enabling online learning and global connectivity. Telemedicine and artificial intelligence have improved healthcare, while e-commerce has expanded opportunities for businesses worldwide. Yet, challenges persist in the form of the digital divide, privacy risks, cybercrime, job losses, and declining social interaction. Despite these issues, technology remains vital for progress. Its benefits can be maximised by responsible use, bridging inequalities, and adhering to ethical principles, ensuring it serves as a driver of inclusive and sustainable development.",
+      "text": "",
+      "modelAnswer": "",
+      "label": "Write a précis of the passage in about 100 words.\n\nThe rapid advanceme…",
       "wordLimit": "80-100 words",
       "marks": 10,
       "difficulty": "medium",
       "active": true,
       "mockNo": 3,
-      "productIds": []
+      "productIds": [
+        "NICLAO"
+      ]
     },
     {
       "id": "q_1788895676751",
@@ -1309,14 +1333,17 @@
       "id": "q_1788896058076",
       "examId": "sbi_po",
       "type": "precis",
-      "text": "Read the following passage carefully and write a precis in 80-100 words.\n\nRenewable energy has grown steadily more important as countries try to meet rising energy demand while cutting down environmental damage. Traditional energy sources such as coal and oil have powered industrial growth for years, but they also generate significant greenhouse gas emissions. Renewable sources like solar, wind, hydropower, and biomass offer cleaner alternatives.\nExpanding renewable energy can bring a range of economic benefits. It can create jobs across manufacturing, installation, maintenance, research, and related services, and it can also ease dependence on imported fuels while improving energy security. In rural areas, decentralized solar systems and other renewable solutions can supply electricity where large power networks are hard to set up.\nThe transition isn't straightforward, though. Renewable energy projects often demand heavy upfront investment, and solar and wind generation can depend heavily on weather conditions, creating challenges for a steady supply. Strong transmission networks, energy storage, better technology, and skilled workers are therefore all necessary.\nGovernments have a major role in backing this transition. Clear policies, suitable incentives, research support, and quicker approval processes can encourage private investment, while financial institutions can help by funding clean energy projects appropriately. At the same time, environmental standards need to be upheld so that projects get developed responsibly.\nBusinesses can trim energy costs by boosting efficiency and switching to cleaner sources, and consumers can pitch in by adopting energy-saving appliances and responsible consumption habits. Public awareness matters here too, since sustainable development calls for changes in everyday behaviour as much as large investments.\nThe shift to renewable energy should also account for workers and communities tied to traditional energy industries — new job opportunities and skill-development programmes can help them adjust to changing economic conditions.\nRenewable energy isn't just an environmental fix — it's also a chance to build a more resilient economy. A balanced approach can bring together economic growth, energy security, employment, and environmental protection, and long-term planning along with cooperation among governments, businesses, financial institutions, researchers, and citizens is necessary to get there.\nThe energy system of the future will need cleaner generation, efficient use, reliable infrastructure, and responsible investment. If these pieces come together, renewable energy can support sustainable growth while cutting the risks that climate change brings, helping countries achieve cleaner growth over the long run.",
-      "modelAnswer": "Title: Renewable Energy for Sustainable Development\n\nRenewable energy offers cleaner alternatives to coal and oil while helping countries meet rising energy demand and reduce environmental damage. Its expansion can create employment, improve energy security, and reduce dependence on imported fuels. However, high initial costs, weather-dependent generation, storage needs, and infrastructure challenges can slow the transition. Governments can support renewable energy through clear policies, incentives, research, and faster approvals, while financial institutions can provide suitable funding. Businesses and consumers can contribute through energy efficiency and responsible consumption. Workers dependent on traditional energy industries should receive opportunities for reskilling and employment. A balanced approach can combine economic growth, environmental protection, and energy security. Long-term planning and cooperation among governments, businesses, researchers, financial institutions, and citizens are essential for sustainable development.",
+      "text": "",
+      "modelAnswer": "",
+      "label": "Read the following passage carefully and write a precis in 80-100 word…",
       "wordLimit": "80-100 words",
       "marks": 10,
       "difficulty": "medium",
       "active": true,
       "mockNo": 4,
-      "productIds": []
+      "productIds": [
+        "NICLAO"
+      ]
     },
     {
       "id": "q_1789020683071",
@@ -1361,14 +1388,17 @@
       "id": "q_1789021851317",
       "examId": "sbi_po",
       "type": "precis",
-      "text": "Read the following passage carefully and write a precis in 80-100 words.\n\nBringing everyone into the formal banking fold matters greatly for a country's economic progress, since it lets people from every walk of life tap into useful financial services. For a long time, low-income households, rural residents, small traders, and workers in the informal sector stayed outside the reach of formal banks. Being far from a branch, not having proper documents, having little awareness of finance, and earning irregular income all kept such people from opening or maintaining bank accounts.\nThe spread of banking networks has since improved matters. Basic savings accounts, easier procedures, and government schemes have drawn more people into the formal financial fold. Direct benefit transfers have also let citizens receive subsidies and welfare payments straight into their accounts, cutting delays, boosting transparency, and shrinking the scope for leakages.\nTechnology has pushed financial inclusion further still. Mobile banking, UPI, banking correspondents, and digital payment systems let customers use services without frequent branch visits. Small businesses can take digital payments while individuals move money quickly and safely — a real boon in places where regular banking infrastructure is thin.\nYet access on its own isn't the whole story. Customers also need to understand how to use accounts, digital payments, loans, insurance, and other products sensibly, which is where financial literacy comes in. Those unfamiliar with interest rates, repayment terms, fraud risks, or investment products can end up making poor financial choices.\nCybersecurity poses another serious worry. New users can fall prey to phishing, fake calls, and fraudulent payment requests, so banks and authorities need to offer simple safety guidance along with fast complaint channels. Rural connectivity and digital literacy also call for improvement.\nFinancial inclusion has the power to build stronger communities by encouraging savings, backing entrepreneurship, and opening up access to formal credit. It can cut reliance on informal lenders and strengthen financial stability. For this reason, banks, governments, technology providers, and communities must all pull together to keep financial services affordable, safe, simple, and within everyone's reach — with banks and governments continuing to widen access while keeping services secure and inclusive everywhere.",
-      "modelAnswer": "Precis Title: Financial Inclusion and Accessible Banking\n\nFinancial inclusion connects underserved people with banking through accounts, direct benefit transfers, digital payments, and banking correspondents. These services improve access, reduce dependence on informal lenders, and support savings and entrepreneurship. However, access alone is insufficient because customers also need financial literacy to understand loans, insurance, interest, and investments. Cybersecurity is another concern, especially for users who may face phishing and fraud. Banks and authorities should provide safety guidance and complaint mechanisms. Improving rural connectivity is equally important. Overall, financial inclusion requires cooperation among banks, governments, technology providers, and communities to make financial services affordable, safe, simple, and accessible to people.",
+      "text": "",
+      "modelAnswer": "",
+      "label": "Read the following passage carefully and write a precis in 80-100 word…",
       "wordLimit": "80-100 words",
       "marks": 10,
       "difficulty": "medium",
       "active": true,
       "mockNo": 5,
-      "productIds": []
+      "productIds": [
+        "NICLAO"
+      ]
     },
     {
       "id": "q_1789461021674",
@@ -1398,7 +1428,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -1415,7 +1446,8 @@
       "mockNo": 6,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -1432,7 +1464,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -1449,7 +1482,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -1466,7 +1500,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -1483,7 +1518,8 @@
       "mockNo": 1,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -1500,7 +1536,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -1517,7 +1554,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -1534,7 +1572,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -1551,7 +1590,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -1568,7 +1608,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -1602,7 +1643,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -1619,7 +1661,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -1636,7 +1679,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -1653,7 +1697,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -1670,7 +1715,8 @@
       "mockNo": 7,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -1687,7 +1733,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -1704,7 +1751,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -1874,7 +1922,8 @@
       "mockNo": 8,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -1891,7 +1940,8 @@
       "mockNo": 3,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -1908,7 +1958,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -1925,7 +1976,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -1959,7 +2011,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -1976,7 +2029,8 @@
       "mockNo": 10,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -1993,7 +2047,8 @@
       "mockNo": 9,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2010,7 +2065,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2027,7 +2083,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2044,7 +2101,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2061,7 +2119,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2078,7 +2137,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2094,7 +2154,8 @@
       "active": true,
       "mockNo": null,
       "productIds": [
-        "IBPSPO"
+        "IBPSPO",
+        "NICLAO"
       ]
     },
     {
@@ -2110,7 +2171,8 @@
       "active": true,
       "mockNo": null,
       "productIds": [
-        "IBPSPO"
+        "IBPSPO",
+        "NICLAO"
       ]
     },
     {
@@ -2127,7 +2189,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2144,7 +2207,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2160,7 +2224,8 @@
       "active": true,
       "mockNo": null,
       "productIds": [
-        "IBPSPO"
+        "IBPSPO",
+        "NICLAO"
       ]
     },
     {
@@ -2177,7 +2242,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2194,7 +2260,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2211,7 +2278,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2228,7 +2296,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2245,7 +2314,8 @@
       "mockNo": 5,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2262,7 +2332,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2279,7 +2350,8 @@
       "mockNo": 4,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2296,7 +2368,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2313,7 +2386,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2330,7 +2404,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2347,7 +2422,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2364,7 +2440,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2483,7 +2560,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2500,7 +2578,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2517,7 +2596,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2534,7 +2614,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2553,7 +2634,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2572,7 +2654,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2591,7 +2674,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2610,7 +2694,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2629,7 +2714,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2648,7 +2734,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2667,7 +2754,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2686,7 +2774,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2705,7 +2794,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2724,7 +2814,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2743,7 +2834,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2762,7 +2854,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2781,7 +2874,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2800,7 +2894,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2819,7 +2914,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2838,7 +2934,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2857,7 +2954,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2876,7 +2974,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2895,7 +2994,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2914,7 +3014,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2933,7 +3034,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2952,7 +3054,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2971,7 +3074,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -2990,7 +3094,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -3009,7 +3114,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -3028,7 +3134,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -3047,7 +3154,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -3066,7 +3174,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
@@ -3085,7 +3194,8 @@
       "mockNo": null,
       "productIds": [
         "IBPSPO",
-        "IBPSSO"
+        "IBPSSO",
+        "NICLAO"
       ]
     },
     {
