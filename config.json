@@ -147,7 +147,10 @@
         "essay",
         "precis",
         "comprehension"
-      ]
+      ],
+      "essayCard": {
+        "enabled": true
+      }
     }
   ],
   "questions": [
