@@ -768,6 +768,12 @@ Q: Which of these is an input device?
       <div id="pg-secs" class="pg">
         <div class="ph"><div class="ph-ey">Content</div><div class="ph-ti">Section Types</div><div class="ph-su">Email, Situation, Report, Precis, Essay, Comprehension — manage all here</div></div>
         <div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button class="btn bp" onclick="openSM()"><span class="ic" style="width:12px;height:12px"><svg width="12" height="12" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>Add Section</button></div>
+        <div class="card" style="margin-bottom:14px"><div class="cb">
+          <div style="font-weight:700;font-size:.85rem;margin-bottom:4px">Practice card order (home page)</div>
+          <div style="font-size:.75rem;color:var(--t2);margin-bottom:10px;line-height:1.55">Use the arrows to set the order of the cards in the Practice section. The student site follows this order after you press Publish.</div>
+          <div id="pco-list"></div>
+          <div style="display:flex;gap:8px;margin-top:10px"><button class="btn bo sm" onclick="pcoReset()">Reset to default order</button></div>
+        </div></div>
         <div class="card"><div class="cb" style="padding:0"><table class="dt"><thead><tr><th>Name</th><th>Key</th><th>Word Limit</th><th>Timer</th><th>Marks</th><th>No-timer</th><th>Actions</th></tr></thead><tbody id="sec-tb"></tbody></table></div></div>
       </div>
 
@@ -1913,6 +1919,35 @@ async function baApply(){
   t(done+' question(s) updated'+(failed.length?'. '+failed.length+' not changed: '+failed.slice(0,3).join('; '):'. Press Publish to put it live.'),failed.length?'er':'ok');
 }
 
+
+// ── PRACTICE CARD ORDER ──
+const PCO_DEFAULT=['quiz','essaylib','so','sec:essay','sec:precis','sec:comprehension','typing','sec:email','sec:situation','sec:report'];
+function pcoAll(){
+  const d=D(),names={quiz:'Computer Quiz Course',essaylib:'Essay Library',so:'Essay Writing (IBPS SO)',typing:'Typing Speed Test'};
+  (d.sectionTypes||[]).forEach(function(x){names['sec:'+x.id]=x.name;});
+  const saved=Array.isArray((d.siteSettings||{}).practiceOrder)?d.siteSettings.practiceOrder:[];
+  const defs=PCO_DEFAULT.concat((d.sectionTypes||[]).map(function(x){return 'sec:'+x.id;}));
+  const seen={},out=[];
+  saved.concat(defs).forEach(function(k){if(names[k]&&!seen[k]){seen[k]=1;out.push({key:k,name:names[k]});}});
+  return out;
+}
+function rPCO(){
+  const el=document.getElementById('pco-list');if(!el)return;
+  const list=pcoAll();
+  el.innerHTML=list.map(function(it,i){return '<div style="display:flex;align-items:center;gap:8px;padding:6px 10px;margin-bottom:5px;background:var(--bg3);border:1px solid var(--b);border-radius:var(--rs);font-size:.8rem"><span style="width:20px;color:var(--t2);font-family:\'JetBrains Mono\',monospace;font-size:.7rem">'+(i+1)+'</span><span style="flex:1;font-weight:600">'+esc(it.name)+'</span><button class="btn bo sm" '+(i===0?'disabled':'')+' onclick="pcoMove(\''+esc(it.key)+'\',-1)">&#9650;</button><button class="btn bo sm" '+(i===list.length-1?'disabled':'')+' onclick="pcoMove(\''+esc(it.key)+'\',1)">&#9660;</button></div>';}).join('');
+}
+function pcoMove(key,dir){
+  const keys=pcoAll().map(function(x){return x.key;}),i=keys.indexOf(key),j=i+dir;
+  if(i<0||j<0||j>=keys.length)return;
+  const tmp=keys[i];keys[i]=keys[j];keys[j]=tmp;
+  const d=D();d.siteSettings=d.siteSettings||{};d.siteSettings.practiceOrder=keys;SD(d);rPCO();
+  t('Order saved. Press Publish to put it live.','ok');
+}
+function pcoReset(){
+  const d=D();d.siteSettings=d.siteSettings||{};delete d.siteSettings.practiceOrder;SD(d);rPCO();
+  t('Back to the default order. Press Publish to put it live.','ok');
+}
+
 // ── QUESTIONS ──
 function rQP(){const d=D();document.getElementById('qs-ft').innerHTML='<option value="">All Types</option>'+d.sectionTypes.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');document.getElementById('qs-fe').innerHTML='<option value="">All Exams</option>'+d.exams.map(e=>`<option value="${e.id}">${e.name}</option>`).join('');renderQT();}
 function renderQT(){const d=D(),s=(document.getElementById('qs-s')||{}).value||'',ft=(document.getElementById('qs-ft')||{}).value||'',fe=(document.getElementById('qs-fe')||{}).value||'';const tm={};d.sectionTypes.forEach(s=>tm[s.id]=s.name);const em={};d.exams.forEach(e=>em[e.id]=e.name);const qs=d.questions.filter(q=>!q.soPostId&&(ft?q.type===ft:true)&&(fe?q.examId===fe:true)&&(s?q.text.toLowerCase().includes(s.toLowerCase()):true));
@@ -1988,7 +2023,7 @@ function saveExam(){const d=D(),name=document.getElementById('em-name').value.tr
 function delExam(id){if(!confirm('Delete exam?'))return;const d=D();d.exams=d.exams.filter(e=>e.id!==id);SD(d);rExams();t('Deleted','ok');}
 
 // ── SECTIONS ──
-function rSecs(){const d=D();document.getElementById('sec-tb').innerHTML=d.sectionTypes.map(s=>`<tr><td style="font-weight:600">${s.name}</td><td style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--accent)">${s.id}</td><td style="font-size:.75rem;color:var(--t2)">${s.wordLimit}</td><td style="font-family:'JetBrains Mono',monospace;font-size:.72rem">${s.timer}m</td><td style="font-family:'JetBrains Mono',monospace;font-size:.72rem">${s.marks}</td><td><span class="bge ${s.noTimer?'bg-g':'bg-r'}">${s.noTimer?'Yes':'No'}</span></td><td><div class="tda"><button class="btn bo sm" onclick="openSM('${s.id}')">Edit</button><button class="btn bd sm" onclick="delSec('${s.id}')">Del</button></div></td></tr>`).join('');}
+function rSecs(){rPCO();const d=D();document.getElementById('sec-tb').innerHTML=d.sectionTypes.map(s=>`<tr><td style="font-weight:600">${s.name}</td><td style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--accent)">${s.id}</td><td style="font-size:.75rem;color:var(--t2)">${s.wordLimit}</td><td style="font-family:'JetBrains Mono',monospace;font-size:.72rem">${s.timer}m</td><td style="font-family:'JetBrains Mono',monospace;font-size:.72rem">${s.marks}</td><td><span class="bge ${s.noTimer?'bg-g':'bg-r'}">${s.noTimer?'Yes':'No'}</span></td><td><div class="tda"><button class="btn bo sm" onclick="openSM('${s.id}')">Edit</button><button class="btn bd sm" onclick="delSec('${s.id}')">Del</button></div></td></tr>`).join('');}
 function openSM(id){const d=D();if(id){const s=d.sectionTypes.find(x=>x.id===id);if(!s)return;document.getElementById('sm-t').textContent='Edit Section';document.getElementById('sm-name').value=s.name;document.getElementById('sm-key').value=s.id;document.getElementById('sm-wl').value=s.wordLimit;document.getElementById('sm-marks').value=s.marks;document.getElementById('sm-timer').value=s.timer;document.getElementById('sm-nt').checked=s.noTimer;document.getElementById('sm-id').value=s.id;}else{document.getElementById('sm-t').textContent='Add Section';['sm-name','sm-key','sm-wl','sm-id'].forEach(i=>document.getElementById(i).value='');document.getElementById('sm-marks').value=15;document.getElementById('sm-timer').value=10;document.getElementById('sm-nt').checked=true;}om('sm');}
 function saveSec(){const d=D(),name=document.getElementById('sm-name').value.trim(),key=document.getElementById('sm-key').value.trim();if(!name||!key){t('Name and key required','er');return;}const s={id:document.getElementById('sm-id').value||key,name,wordLimit:document.getElementById('sm-wl').value,marks:parseInt(document.getElementById('sm-marks').value)||15,timer:parseInt(document.getElementById('sm-timer').value)||10,noTimer:document.getElementById('sm-nt').checked};const idx=d.sectionTypes.findIndex(x=>x.id===s.id);if(idx>=0)d.sectionTypes[idx]=s;else d.sectionTypes.push(s);SD(d);cm('sm');rSecs();t('Saved','ok');}
 function delSec(id){if(!confirm('Delete?'))return;const d=D();d.sectionTypes=d.sectionTypes.filter(s=>s.id!==id);SD(d);rSecs();t('Deleted','ok');}
