@@ -3343,6 +3343,22 @@
       "productIds": [
         "NICLAO"
       ]
+    },
+    {
+      "id": "q_1797018308316",
+      "examId": "exam_1796830158877",
+      "type": "essay",
+      "text": "",
+      "modelAnswer": "",
+      "label": "What Is LIC? Why Does It Dominate the Insurance Sector in India?",
+      "wordLimit": "250",
+      "marks": 10,
+      "difficulty": "medium",
+      "active": true,
+      "mockNo": null,
+      "productIds": [
+        "NICLAO"
+      ]
     }
   ],
   "typingParas": [
@@ -5967,7 +5983,7 @@
       "image": "https://i.postimg.cc/6pvN7vr6/lic-2-sixteen-nine.jpg",
       "body": "Life Insurance Corporation of India (LIC) is one of the largest and most trusted life insurance companies in the country. It was established in 1956 following the nationalisation of life insurance business in India. Its primary objective is to provide financial protection to individuals and encourage long-term savings.\n\nLIC has maintained a dominant position in the Indian life insurance market for several decades. One of the main reasons behind its popularity is public trust. Being a government-owned corporation, it has built a strong reputation among people, especially those who prefer traditional and long-term financial products.\n\nAnother important reason is its extensive distribution network. LIC has a large number of agents and branches across the country, including rural and remote areas. This wide network allows it to reach customers who may not have easy access to private insurance companies.\n\nLIC also offers a variety of insurance products, including term insurance, endowment plans, pension products and group insurance. Its long history and experience have helped it understand the financial needs of different sections of society.\n\nMoreover, LIC has a strong customer base and receives a significant amount of renewal premiums from existing policyholders. Its large investment portfolio and extensive presence in the insurance market further strengthen its position.\n\nAccording to LIC's FY 2026 corporate presentation, it maintained approximately 56.66% market share in the life insurance industry based on first-year premium income.\n\nHowever, LIC now faces increasing competition from private insurance companies that offer innovative products and digital services. Therefore, it must continue improving its technology and customer experience.\n\nIn conclusion, LIC dominates the Indian life insurance sector because of its public trust, wide network, long history and strong market presence. Its continued focus on innovation and customer satisfaction will be important for maintaining its position.",
       "structure": [],
-      "practiceQuestionId": null,
+      "practiceQuestionId": "q_1797018308316",
       "active": true
     },
     {
