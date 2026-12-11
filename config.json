@@ -3407,6 +3407,22 @@
       "productIds": [
         "NICLAO"
       ]
+    },
+    {
+      "id": "q_1797018680035",
+      "examId": "exam_1796830158877",
+      "type": "essay",
+      "text": "",
+      "modelAnswer": "",
+      "label": "Electric Vehicles (EVs) and Motor Insurance Underwriting",
+      "wordLimit": "250",
+      "marks": 10,
+      "difficulty": "medium",
+      "active": true,
+      "mockNo": null,
+      "productIds": [
+        "NICLAO"
+      ]
     }
   ],
   "typingParas": [
@@ -6075,7 +6091,7 @@
       "image": "https://i.postimg.cc/xTK17hZ1/why-is-car-insurance-for-electric-vehicles-expensive.webp",
       "body": "Electric vehicles are becoming increasingly popular in India because they reduce dependence on fossil fuels and help control air pollution. Government support, rising fuel costs and environmental awareness have encouraged people to shift towards electric mobility. However, the growth of electric vehicles has also created new challenges for the motor insurance industry.\n\nMotor insurance underwriting refers to the process through which insurance companies assess risks and decide the terms and premiums of an insurance policy. Traditional vehicles mainly involve risks related to engines, fuel systems and mechanical components. Electric vehicles, on the other hand, have specialised components such as battery packs, electric motors and advanced electronic systems.\n\nOne of the biggest challenges is the high replacement cost of EV batteries. In many cases, damage to the battery may require expensive repairs or even complete replacement. Moreover, battery overheating, charging-related accidents, water damage and fire hazards create additional risks for insurers.\n\nAnother challenge is the limited availability of trained technicians and specialised repair facilities. Insurance companies also have relatively less historical data on EV accidents and battery performance, making risk assessment more difficult.\n\nTo address these challenges, insurers need specialised underwriting models. They should consider factors such as battery condition, vehicle usage, charging habits, repair costs and the availability of authorised service centres. Insurance companies should also develop suitable add-on covers for batteries and charging equipment.\n\nFurthermore, collaboration between vehicle manufacturers, insurance companies and repair providers can improve risk assessment and claim settlement.\n\nIn conclusion, electric vehicles represent an important step towards sustainable transportation. However, their unique risks require changes in traditional motor insurance practices. By developing specialised products and modern underwriting methods, insurers can support the growth of India's electric vehicle industry.",
       "structure": [],
-      "practiceQuestionId": null,
+      "practiceQuestionId": "q_1797018680035",
       "active": true
     },
     {
