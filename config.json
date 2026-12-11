@@ -3106,22 +3106,6 @@
       ]
     },
     {
-      "id": "q_1797011997082",
-      "examId": "exam_1796830158877",
-      "type": "essay",
-      "text": "",
-      "modelAnswer": "",
-      "label": "Importance of Health Insurance in India",
-      "wordLimit": "250 words",
-      "marks": 10,
-      "difficulty": "medium",
-      "active": true,
-      "mockNo": 1,
-      "productIds": [
-        "NICLAO"
-      ]
-    },
-    {
       "id": "q_1797012469679",
       "examId": "exam_1796830158877",
       "type": "essay",
@@ -3144,6 +3128,22 @@
       "text": "",
       "modelAnswer": "",
       "label": "Importance of Life Insurance for Families",
+      "wordLimit": "250",
+      "marks": 10,
+      "difficulty": "medium",
+      "active": true,
+      "mockNo": null,
+      "productIds": [
+        "NICLAO"
+      ]
+    },
+    {
+      "id": "q_1797012632871",
+      "examId": "exam_1796830158877",
+      "type": "essay",
+      "text": "",
+      "modelAnswer": "",
+      "label": "Insurance Awareness in Rural India",
       "wordLimit": "250",
       "marks": 10,
       "difficulty": "medium",
