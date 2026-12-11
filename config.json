@@ -3328,6 +3328,54 @@
       "productIds": [
         "NICLAO"
       ]
+    },
+    {
+      "id": "q_1797016700062",
+      "examId": "exam_1796830158877",
+      "type": "essay",
+      "text": "",
+      "modelAnswer": "",
+      "label": "Write About Financial Awareness Among People.",
+      "wordLimit": "250",
+      "marks": 10,
+      "difficulty": "medium",
+      "active": true,
+      "mockNo": null,
+      "productIds": [
+        "NICLAO"
+      ]
+    },
+    {
+      "id": "q_1797016739862",
+      "examId": "exam_1796830158877",
+      "type": "essay",
+      "text": "",
+      "modelAnswer": "",
+      "label": "Marketing Practices in the Insurance Sector: Good or Bad?",
+      "wordLimit": "250",
+      "marks": 10,
+      "difficulty": "medium",
+      "active": true,
+      "mockNo": null,
+      "productIds": [
+        "NICLAO"
+      ]
+    },
+    {
+      "id": "q_1797016782432",
+      "examId": "exam_1796830158877",
+      "type": "essay",
+      "text": "",
+      "modelAnswer": "",
+      "label": "How Can We Provide Insurance to All? (Universal Health Care)",
+      "wordLimit": "250",
+      "marks": 10,
+      "difficulty": "medium",
+      "active": true,
+      "mockNo": null,
+      "productIds": [
+        "NICLAO"
+      ]
     }
   ],
   "typingParas": [
