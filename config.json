@@ -89,21 +89,17 @@
     {
       "id": "essay",
       "name": "Essay Writing",
-      "wordLimit": "250-300 words",
-      "marks": 15,
-      "timer": 18,
-      "noTimer": true,
-      "key": "essay",
-      "icon": "🖋️"
+      "wordLimit": "250 words",
+      "marks": 10,
+      "timer": 10,
+      "noTimer": true
     },
     {
       "id": "comprehension",
       "name": "Comprehension",
-      "key": "comprehension",
       "wordLimit": "30-50 words per answer",
       "marks": 10,
-      "timer": 12,
-      "icon": "📖",
+      "timer": 10,
       "noTimer": true
     }
   ],
