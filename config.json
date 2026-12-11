@@ -1780,7 +1780,7 @@
     },
     {
       "id": "q_1789549178897",
-      "examId": "ibps_po",
+      "examId": "exam_1796830158877",
       "type": "comprehension",
       "text": "",
       "modelAnswer": "",
@@ -1789,7 +1789,7 @@
       "marks": 10,
       "difficulty": "medium",
       "active": true,
-      "mockNo": null,
+      "mockNo": 4,
       "productIds": [
         "IBPSPO",
         "IBPSSO",
@@ -3502,7 +3502,7 @@
       "marks": 10,
       "difficulty": "medium",
       "active": true,
-      "mockNo": null,
+      "mockNo": 4,
       "productIds": [
         "NICLAO"
       ]
@@ -3654,6 +3654,22 @@
       "productIds": [
         "IBPSPO",
         "IBPSSO",
+        "NICLAO"
+      ]
+    },
+    {
+      "id": "q_1797023314186",
+      "examId": "exam_1796830158877",
+      "type": "precis",
+      "text": "",
+      "modelAnswer": "",
+      "label": "Before School",
+      "wordLimit": "80-100 words",
+      "marks": 10,
+      "difficulty": "medium",
+      "active": true,
+      "mockNo": 4,
+      "productIds": [
         "NICLAO"
       ]
     }
@@ -3868,6 +3884,17 @@
       "examId": "exam_1796830158877",
       "mockNo": 3,
       "title": "Mock 03",
+      "active": true,
+      "status": "active",
+      "productIds": [
+        "NICLAO"
+      ]
+    },
+    {
+      "id": "exam_1796830158877_mock_4",
+      "examId": "exam_1796830158877",
+      "mockNo": 4,
+      "title": "Mock 04",
       "active": true,
       "status": "active",
       "productIds": [
