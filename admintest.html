@@ -769,6 +769,11 @@ Q: Which of these is an input device?
         <div class="ph"><div class="ph-ey">Content</div><div class="ph-ti">Section Types</div><div class="ph-su">Email, Situation, Report, Precis, Essay, Comprehension — manage all here</div></div>
         <div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button class="btn bp" onclick="openSM()"><span class="ic" style="width:12px;height:12px"><svg width="12" height="12" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>Add Section</button></div>
         <div class="card" style="margin-bottom:14px"><div class="cb">
+          <div style="font-weight:700;font-size:.85rem;margin-bottom:4px">Essay Writing section per exam</div>
+          <div style="font-size:.75rem;color:var(--t2);margin-bottom:10px;line-height:1.55">Turn this on for an exam (for example NICL AO) to give it its own Essay Writing card on the home page. Every active <b>Essay Writing</b> question you assign to that exam becomes an individual test there. Paid questions stay locked to their packages.</div>
+          <div id="exe-list"></div>
+        </div></div>
+        <div class="card" style="margin-bottom:14px"><div class="cb">
           <div style="font-weight:700;font-size:.85rem;margin-bottom:4px">Practice card order (home page)</div>
           <div style="font-size:.75rem;color:var(--t2);margin-bottom:10px;line-height:1.55">Use the arrows to set the order of the cards in the Practice section. The student site follows this order after you press Publish.</div>
           <div id="pco-list"></div>
@@ -1920,13 +1925,36 @@ async function baApply(){
 }
 
 
+
+// ── ESSAY WRITING SECTION PER EXAM ──
+function rEXE(){
+  const el=document.getElementById('exe-list');if(!el)return;
+  const d=D();
+  el.innerHTML=(d.exams||[]).map(function(e){
+    const c=e.essayCard||{},n=(d.questions||[]).filter(function(q){return q.examId===e.id&&q.type==='essay'&&!q.soPostId;}).length;
+    return '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;margin-bottom:6px;background:var(--bg3);border:1px solid var(--b);border-radius:var(--rs);font-size:.8rem">'
+      +'<label class="tgl" style="margin:0"><label class="tgl-sw"><input type="checkbox" '+(c.enabled?'checked':'')+' onchange="exeSet(\''+esc(e.id)+'\',\'enabled\',this.checked)"/><span class="tgl-tr"></span></label></label>'
+      +'<span style="font-weight:600;min-width:130px">'+esc(e.name)+'</span>'
+      +'<span style="color:var(--t2);font-size:.72rem">'+n+' essay question'+(n===1?'':'s')+'</span>'
+      +'<input type="text" placeholder="Card title (default: Essay Writing ('+esc(e.name)+'))" value="'+esc(c.title||'')+'" onchange="exeSet(\''+esc(e.id)+'\',\'title\',this.value.trim())" style="flex:1;min-width:200px;background:var(--bg2);border:1px solid var(--b);border-radius:var(--rs);padding:6px 10px;color:var(--t);font-size:.76rem;outline:none"/>'
+      +'</div>';
+  }).join('')||'<em style="font-size:.75rem;color:var(--t2)">No exams yet.</em>';
+}
+function exeSet(id,field,val){
+  const d=D(),e=(d.exams||[]).find(function(x){return x.id===id;});if(!e)return;
+  e.essayCard=Object.assign({},e.essayCard||{});e.essayCard[field]=val;
+  SD(d);rPCO();
+  t(field==='enabled'?('Essay Writing card '+(val?'turned on':'turned off')+' for '+e.name+'. Press Publish.'):'Title saved. Press Publish.','ok');
+}
+
 // ── PRACTICE CARD ORDER ──
 const PCO_DEFAULT=['quiz','essaylib','so','sec:essay','sec:precis','sec:comprehension','typing','sec:email','sec:situation','sec:report'];
 function pcoAll(){
   const d=D(),names={quiz:'Computer Quiz Course',essaylib:'Essay Library',so:'Essay Writing (IBPS SO)',typing:'Typing Speed Test'};
   (d.sectionTypes||[]).forEach(function(x){names['sec:'+x.id]=x.name;});
+  const exKeys=[];(d.exams||[]).forEach(function(e){if(e.essayCard&&e.essayCard.enabled){names['exess:'+e.id]=e.essayCard.title||('Essay Writing ('+e.name+')');exKeys.push('exess:'+e.id);}});
   const saved=Array.isArray((d.siteSettings||{}).practiceOrder)?d.siteSettings.practiceOrder:[];
-  const defs=PCO_DEFAULT.concat((d.sectionTypes||[]).map(function(x){return 'sec:'+x.id;}));
+  const defs=['quiz','essaylib','so'].concat(exKeys,PCO_DEFAULT.slice(3)).concat((d.sectionTypes||[]).map(function(x){return 'sec:'+x.id;}));
   const seen={},out=[];
   saved.concat(defs).forEach(function(k){if(names[k]&&!seen[k]){seen[k]=1;out.push({key:k,name:names[k]});}});
   return out;
@@ -2023,7 +2051,7 @@ function saveExam(){const d=D(),name=document.getElementById('em-name').value.tr
 function delExam(id){if(!confirm('Delete exam?'))return;const d=D();d.exams=d.exams.filter(e=>e.id!==id);SD(d);rExams();t('Deleted','ok');}
 
 // ── SECTIONS ──
-function rSecs(){rPCO();const d=D();document.getElementById('sec-tb').innerHTML=d.sectionTypes.map(s=>`<tr><td style="font-weight:600">${s.name}</td><td style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--accent)">${s.id}</td><td style="font-size:.75rem;color:var(--t2)">${s.wordLimit}</td><td style="font-family:'JetBrains Mono',monospace;font-size:.72rem">${s.timer}m</td><td style="font-family:'JetBrains Mono',monospace;font-size:.72rem">${s.marks}</td><td><span class="bge ${s.noTimer?'bg-g':'bg-r'}">${s.noTimer?'Yes':'No'}</span></td><td><div class="tda"><button class="btn bo sm" onclick="openSM('${s.id}')">Edit</button><button class="btn bd sm" onclick="delSec('${s.id}')">Del</button></div></td></tr>`).join('');}
+function rSecs(){rEXE();rPCO();const d=D();document.getElementById('sec-tb').innerHTML=d.sectionTypes.map(s=>`<tr><td style="font-weight:600">${s.name}</td><td style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--accent)">${s.id}</td><td style="font-size:.75rem;color:var(--t2)">${s.wordLimit}</td><td style="font-family:'JetBrains Mono',monospace;font-size:.72rem">${s.timer}m</td><td style="font-family:'JetBrains Mono',monospace;font-size:.72rem">${s.marks}</td><td><span class="bge ${s.noTimer?'bg-g':'bg-r'}">${s.noTimer?'Yes':'No'}</span></td><td><div class="tda"><button class="btn bo sm" onclick="openSM('${s.id}')">Edit</button><button class="btn bd sm" onclick="delSec('${s.id}')">Del</button></div></td></tr>`).join('');}
 function openSM(id){const d=D();if(id){const s=d.sectionTypes.find(x=>x.id===id);if(!s)return;document.getElementById('sm-t').textContent='Edit Section';document.getElementById('sm-name').value=s.name;document.getElementById('sm-key').value=s.id;document.getElementById('sm-wl').value=s.wordLimit;document.getElementById('sm-marks').value=s.marks;document.getElementById('sm-timer').value=s.timer;document.getElementById('sm-nt').checked=s.noTimer;document.getElementById('sm-id').value=s.id;}else{document.getElementById('sm-t').textContent='Add Section';['sm-name','sm-key','sm-wl','sm-id'].forEach(i=>document.getElementById(i).value='');document.getElementById('sm-marks').value=15;document.getElementById('sm-timer').value=10;document.getElementById('sm-nt').checked=true;}om('sm');}
 function saveSec(){const d=D(),name=document.getElementById('sm-name').value.trim(),key=document.getElementById('sm-key').value.trim();if(!name||!key){t('Name and key required','er');return;}const s={id:document.getElementById('sm-id').value||key,name,wordLimit:document.getElementById('sm-wl').value,marks:parseInt(document.getElementById('sm-marks').value)||15,timer:parseInt(document.getElementById('sm-timer').value)||10,noTimer:document.getElementById('sm-nt').checked};const idx=d.sectionTypes.findIndex(x=>x.id===s.id);if(idx>=0)d.sectionTypes[idx]=s;else d.sectionTypes.push(s);SD(d);cm('sm');rSecs();t('Saved','ok');}
 function delSec(id){if(!confirm('Delete?'))return;const d=D();d.sectionTypes=d.sectionTypes.filter(s=>s.id!==id);SD(d);rSecs();t('Deleted','ok');}
