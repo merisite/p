@@ -1386,7 +1386,7 @@
     },
     {
       "id": "q_1789466342083",
-      "examId": "ibps_po",
+      "examId": "exam_1796830158877",
       "type": "essay",
       "text": "",
       "modelAnswer": "",
@@ -1395,7 +1395,7 @@
       "marks": 15,
       "difficulty": "medium",
       "active": true,
-      "mockNo": null,
+      "mockNo": 1,
       "productIds": [
         "IBPSPO",
         "IBPSSO"
@@ -3103,6 +3103,54 @@
       "productIds": [
         "IBPSPO",
         "IBPSSO"
+      ]
+    },
+    {
+      "id": "q_1797011997082",
+      "examId": "exam_1796830158877",
+      "type": "essay",
+      "text": "",
+      "modelAnswer": "",
+      "label": "Importance of Health Insurance in India",
+      "wordLimit": "250 words",
+      "marks": 10,
+      "difficulty": "medium",
+      "active": true,
+      "mockNo": 1,
+      "productIds": [
+        "NICLAO"
+      ]
+    },
+    {
+      "id": "q_1797012469679",
+      "examId": "exam_1796830158877",
+      "type": "essay",
+      "text": "",
+      "modelAnswer": "",
+      "label": "Role of Insurance in Financial Inclusion",
+      "wordLimit": "250",
+      "marks": 15,
+      "difficulty": "medium",
+      "active": true,
+      "mockNo": null,
+      "productIds": [
+        "NICLAO"
+      ]
+    },
+    {
+      "id": "q_1797012544776",
+      "examId": "exam_1796830158877",
+      "type": "essay",
+      "text": "",
+      "modelAnswer": "",
+      "label": "Importance of Life Insurance for Families",
+      "wordLimit": "250",
+      "marks": 10,
+      "difficulty": "medium",
+      "active": true,
+      "mockNo": null,
+      "productIds": [
+        "NICLAO"
       ]
     }
   ],
