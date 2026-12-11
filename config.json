@@ -3391,6 +3391,22 @@
       "productIds": [
         "NICLAO"
       ]
+    },
+    {
+      "id": "q_1797018586991",
+      "examId": "exam_1796830158877",
+      "type": "essay",
+      "text": "",
+      "modelAnswer": "",
+      "label": "Impact of InsurTech on PSU Insurers",
+      "wordLimit": "250",
+      "marks": 10,
+      "difficulty": "medium",
+      "active": true,
+      "mockNo": null,
+      "productIds": [
+        "NICLAO"
+      ]
     }
   ],
   "typingParas": [
@@ -6048,7 +6064,7 @@
       "image": "https://i.postimg.cc/sfLjvyk1/images.jpg",
       "body": "InsurTech refers to the use of modern technology to improve insurance products, services and business operations. It combines insurance with technologies such as Artificial Intelligence (AI), machine learning, big data, cloud computing and mobile applications.\n\nThe growth of InsurTech has changed the way insurance companies operate. Private insurance companies and financial technology firms are using digital platforms to offer faster services, simplify policy purchases and improve claim settlement. This has created pressure on Public Sector Insurance Companies (PSUs) to modernise their operations.\n\nTraditionally, many public sector insurers have depended on physical branches, paperwork and older technology systems. Although these companies have extensive experience and strong customer networks, they need faster and more efficient digital systems to compete in the changing market.\n\nInsurTech can help PSU insurers in several ways. Digital platforms can make policy purchases and renewals easier. Artificial Intelligence can identify suspicious claims and help speed up claim processing. Data analytics can improve risk assessment and help companies develop products according to customer requirements.\n\nThe government has also recognised the importance of digital transformation. In May 2025, the Finance Minister emphasised the need for digitalisation across public sector general insurance companies. The meeting also highlighted the use of AI-based claim settlement systems, particularly in motor and health insurance.\n\nHowever, digital transformation also brings challenges, such as high implementation costs, cybersecurity threats and the need to train employees. PSU insurers must ensure that technology does not exclude customers who are unfamiliar with digital services.\n\nIn conclusion, InsurTech offers significant opportunities for public sector insurers. By adopting modern technology while maintaining their customer-focused approach, these companies can improve efficiency, reduce costs and remain competitive in the insurance industry.",
       "structure": [],
-      "practiceQuestionId": null,
+      "practiceQuestionId": "q_1797018586991",
       "active": true
     },
     {
