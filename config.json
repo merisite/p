@@ -3310,7 +3310,7 @@
       "marks": 10,
       "difficulty": "medium",
       "active": true,
-      "mockNo": 4,
+      "mockNo": null,
       "productIds": [
         "NICLAO"
       ]
@@ -3634,7 +3634,7 @@
       "marks": 10,
       "difficulty": "medium",
       "active": true,
-      "mockNo": 4,
+      "mockNo": null,
       "productIds": [
         "NICLAO"
       ]
@@ -3650,7 +3650,7 @@
       "marks": 10,
       "difficulty": "medium",
       "active": true,
-      "mockNo": 4,
+      "mockNo": null,
       "productIds": [
         "IBPSPO",
         "IBPSSO",
@@ -3868,17 +3868,6 @@
       "examId": "exam_1796830158877",
       "mockNo": 3,
       "title": "Mock 03",
-      "active": true,
-      "status": "active",
-      "productIds": [
-        "NICLAO"
-      ]
-    },
-    {
-      "id": "exam_1796830158877_mock_4",
-      "examId": "exam_1796830158877",
-      "mockNo": 4,
-      "title": "Mock 04",
       "active": true,
       "status": "active",
       "productIds": [
