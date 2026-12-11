@@ -1365,7 +1365,7 @@ header .h-brand:hover{background:var(--brut-tint);}
       <div id="r-mock-sections"></div>
     </div>
     <div class="ract">
-      <button class="btn bg" id="r-try-btn" onclick="if(CQ&&CQ.soPostId){goSO();}else{showS('qselect');}">Try Another</button>
+      <button class="btn bg" id="r-try-btn" onclick="if(CQ&&CQ.soPostId){goSO();}else if(CQ&&CQ.examId&&_exEssFrom===CQ.examId){goExEssay(CQ.examId);}else{showS('qselect');}">Try Another</button>
       <button class="btn bp" onclick="showS('home')">Home</button>
     </div>
   </div>
@@ -2123,6 +2123,14 @@ function renderHome(){
   const cardMap={};
   allSections.forEach((sec,i)=>{cardMap['sec:'+sec.id]=sectionCardsArr[i];});
   cardMap.essaylib=essayLibCardHTML;
+  activeExams.forEach(function(ex){
+    const ec=exEssayCfg(ex);
+    if(ec.enabled)cardMap["exess:"+ex.id]=`<div class="hcard" onclick="goExEssay('${ex.id}')">
+      <div class="hc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg></div>
+      <div class="hc-title">${escapeHTML(ec.title)}</div>
+      <div class="hc-desc">${escapeHTML(ec.desc)}</div>
+    </div>`;
+  });
   const soC=soCfg();
   if(soC.enabled){
     cardMap.so=`<div class="hcard" onclick="goSO()">
@@ -2139,13 +2147,14 @@ function renderHome(){
   </div>`;
   cardMap.typing=typingCardHTML;cardMap.quiz=computerQuizCardHTML;
   // Order: set from the admin panel (Section Types -> Practice card order); any card not listed there keeps its default place.
-  const defaultOrder=["quiz","essaylib","so","sec:essay","sec:precis","sec:comprehension","typing","sec:email","sec:situation","sec:report"].concat(allSections.map(x=>"sec:"+x.id),["typing"]);
+  const exessKeys=Object.keys(cardMap).filter(k=>k.indexOf("exess:")===0);
+  const defaultOrder=["quiz","essaylib","so"].concat(exessKeys,["sec:essay","sec:precis","sec:comprehension","typing","sec:email","sec:situation","sec:report"],allSections.map(x=>"sec:"+x.id),["typing"]);
   const saved=Array.isArray(cfg.practiceOrder)?cfg.practiceOrder:[];
   const seen={},finalOrder=[];
   saved.concat(defaultOrder).forEach(k=>{if(cardMap[k]&&!seen[k]){seen[k]=1;finalOrder.push(k);}});
   document.getElementById("sec-practice-cards").innerHTML=finalOrder.map(k=>cardMap[k]).join("");
 }
-function goSec(t,opts){renderQS(t);showS("qselect",{skipHash:opts&&opts.skipHash,hash:"qselect-"+t});}
+function goSec(t,opts){_exEssFrom=null;renderQS(t);showS("qselect",{skipHash:opts&&opts.skipHash,hash:"qselect-"+t});}
 
 /* ============================================================
    ESSAY LIBRARY
@@ -6144,9 +6153,25 @@ function soCfg(){
   const c=D().ibpsSO||{};
   return{enabled:!!c.enabled,title:c.title||'Essay Writing (IBPS SO)',desc:c.desc||'Post-wise essay tests for IBPS SO',posts:(c.posts||[]).filter(function(p){return p.active!==false;})};
 }
-function goSO(){showS("soessay");renderSO();}
+var _exEss=null,_exEssFrom=null;
+function goSO(){_exEss=null;_exEssFrom=null;showS("soessay");renderSO();}
+function goExEssay(examId){_exEss=examId;_exEssFrom=examId;showS("soessay");renderSO();}
+function exEssayCfg(ex){const c=(ex&&ex.essayCard)||{};return{enabled:!!c.enabled&&ex.status==="active",title:c.title||("Essay Writing ("+(ex&&ex.name||"")+")"),desc:c.desc||("Essay tests for "+(ex&&ex.name||""))};}
+function renderExamEssays(){
+  const d=D(),ex=(d.exams||[]).find(function(e){return e.id===_exEss;}),c=exEssayCfg(ex);
+  const tabsEl=document.getElementById("so-post-tabs"),cardsEl=document.getElementById("so-cards"),emptyEl=document.getElementById("so-empty");
+  document.getElementById("so-head").textContent=c.title;
+  document.getElementById("so-sub").textContent=c.desc;
+  tabsEl.innerHTML="";
+  if(!ex||!c.enabled){cardsEl.innerHTML="";emptyEl.style.display="block";emptyEl.textContent="This section is not available right now.";return;}
+  const qs=(d.questions||[]).filter(function(q){return q.examId===ex.id&&q.type==="essay"&&!q.soPostId&&q.active&&hasUsableContent(q);});
+  if(!qs.length){cardsEl.innerHTML="";emptyEl.style.display="block";emptyEl.textContent="Tests for this section will be added soon. Check back!";return;}
+  emptyEl.style.display="none";
+  cardsEl.innerHTML=qs.map(soTestCard).join("");
+}
 function setSOPost(id){_soPost=id;renderSO();}
 function renderSO(){
+  if(_exEss){renderExamEssays();return;}
   const d=D(),c=soCfg();
   const tabsEl=document.getElementById("so-post-tabs"),cardsEl=document.getElementById("so-cards"),emptyEl=document.getElementById("so-empty");
   document.getElementById("so-head").textContent=c.title;
@@ -6161,7 +6186,9 @@ function renderSO(){
   const qs=live.filter(function(q){return q.soPostId===_soPost;});
   emptyEl.style.display="none";
   if(!qs.length){cardsEl.innerHTML='<div style="grid-column:1/-1;color:var(--t2);font-size:.82rem;padding:18px 0">No tests for this post yet. Check back soon!</div>';return;}
-  cardsEl.innerHTML=qs.map(function(q,i){
+  cardsEl.innerHTML=qs.map(soTestCard).join("");
+}
+function soTestCard(q,i){
     const last=getLastPracticeAttempt(q.id),locked=!isPracticeQuestionUnlocked(q);
     let cta,view='';
     if(locked){
@@ -6175,7 +6202,6 @@ function renderSO(){
       +'<button onclick="event.stopPropagation();copyShareLink(\'question-'+q.id+'\',this)" title="Copy direct link to this test" style="flex-shrink:0;display:flex;align-items:center;gap:4px;font-size:.62rem;font-family:var(--font);font-weight:600;padding:3px 8px;border-radius:999px;border:1px solid var(--b);background:var(--bg2);color:var(--t2);cursor:pointer">'+QZ_ICON_LINK+'Copy Link</button></div>'
       +'<div style="margin-bottom:12px"><span class="chip">'+escapeHTML(q.difficulty||'medium')+'</span></div>'
       +'<div style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">'+cta+view+'</div></div>';
-  }).join("");
 }
 var _qzSec=null;
 var QZ_SECTIONS=[['pyq','Previous Year Questions'],['mock','Mock Tests']];
