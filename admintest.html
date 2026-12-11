@@ -318,7 +318,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);min-heig
           <input style="flex:1;min-width:140px;background:var(--bg3);border:1px solid var(--b);border-radius:var(--rs);padding:7px 11px;color:var(--t);font-size:.78rem;outline:none;font-family:'Inter',sans-serif" placeholder="Search…" oninput="renderQT()" id="qs-s"/>
           <select style="background:var(--bg3);border:1px solid var(--b);border-radius:var(--rs);padding:7px 11px;color:var(--t);font-size:.78rem;outline:none;font-family:'Inter',sans-serif" id="qs-fe" onchange="renderQT()"><option value="">All Exams</option></select>
           <select style="background:var(--bg3);border:1px solid var(--b);border-radius:var(--rs);padding:7px 11px;color:var(--t);font-size:.78rem;outline:none;font-family:'Inter',sans-serif" id="qs-ft" onchange="renderQT()"><option value="">All Types</option></select>
-          <button class="btn bp" onclick="openQM()"><span class="ic" style="width:12px;height:12px"><svg width="12" height="12" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>Add Question</button>
+          <button class="btn bo" onclick="baOpen()">Bulk assign to package</button><button class="btn bp" onclick="openQM()"><span class="ic" style="width:12px;height:12px"><svg width="12" height="12" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>Add Question</button>
         </div>
         <div class="card"><div class="cb" style="padding:0"><table class="dt"><thead><tr><th>Question</th><th>Exam</th><th>Type</th><th>Mock #</th><th>Marks</th><th>Words</th><th>Status</th><th>Actions</th></tr></thead><tbody id="q-tb"></tbody></table></div></div>
       </div>
@@ -1199,6 +1199,23 @@ Q: Which of these is an input device?
   </div>
 </div>
 
+<div class="ov" id="ba-modal">
+  <div class="mo" style="max-width:620px">
+    <div class="mh"><div class="mt">Bulk assign questions to a package</div><button class="mc" onclick="cm('ba-modal')">×</button></div>
+    <div class="mb">
+      <div style="font-size:.75rem;color:var(--t2);line-height:1.6;margin-bottom:12px">Pick the kind of questions, then the package(s). Every matching <b>paid</b> question is added to (or removed from) those packages in one go. Free questions are skipped, because they have no protected text.</div>
+      <div class="fr c2">
+        <div class="ff"><label>Question type</label><select id="ba-type" onchange="baPreview()"></select></div>
+        <div class="ff"><label>From exam (optional)</label><select id="ba-exam" onchange="baPreview()"></select></div>
+      </div>
+      <div class="ff"><label>Action</label><select id="ba-act" onchange="baPreview()"><option value="add">Add to the packages below</option><option value="remove">Remove from the packages below</option></select></div>
+      <div class="ff"><label>Packages</label><div id="ba-prods" style="display:flex;flex-wrap:wrap;gap:6px"></div></div>
+      <div id="ba-prev" style="font-size:.78rem;background:var(--bg3);border:1px solid var(--b);border-radius:var(--rs);padding:10px 12px;line-height:1.6"></div>
+    </div>
+    <div class="mf"><button class="btn bo" onclick="cm('ba-modal')">Cancel</button><button class="btn bp" id="ba-go" onclick="baApply()">Apply</button></div>
+  </div>
+</div>
+
 <!-- OFFER MODAL -->
 <div class="ov" id="offer-modal">
   <div class="mo" style="max-width:520px">
@@ -1834,6 +1851,68 @@ function rDash(){const d=D(),tot=d.questions.length,act=d.questions.filter(q=>q.
   const tm={};d.sectionTypes.forEach(s=>tm[s.id]={name:s.name,count:0});d.questions.forEach(q=>{if(tm[q.type])tm[q.type].count++;});
   document.getElementById('d-by-type').innerHTML=Object.values(tm).map(x=>`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-size:.8rem"><span style="color:var(--t2)">${x.name}</span><span class="bge bg-b">${x.count}</span></div>`).join('');}
 
+
+// ── BULK ASSIGN QUESTIONS TO PACKAGES ──
+async function baOpen(){
+  const d=D();
+  if(!window.FB||!window.FB.auth||!window.FB.auth.currentUser){t('Sign in under Paid Content first, so package access can be updated','er');return;}
+  document.getElementById('ba-type').innerHTML=d.sectionTypes.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');
+  document.getElementById('ba-exam').innerHTML='<option value="">All exams</option>'+d.exams.map(e=>'<option value="'+esc(e.id)+'">'+esc(e.name)+'</option>').join('')+'<option value="__so">IBPS SO (all posts)</option>';
+  document.getElementById('ba-prods').innerHTML='<em style="font-size:.75rem;color:var(--t2)">Loading packages…</em>';
+  document.getElementById('ba-prev').innerHTML='';
+  om('ba-modal');
+  try{
+    const snap=await window.FB.getDocs(window.FB.collection(window.FB.db,'products'));
+    _pcProducts=[];snap.forEach(function(x){_pcProducts.push(Object.assign({id:x.id},x.data()));});
+  }catch(e){document.getElementById('ba-prods').innerHTML='<span style="color:var(--red);font-size:.75rem">Could not load packages: '+esc(e&&e.message||'')+'</span>';return;}
+  document.getElementById('ba-prods').innerHTML=_pcProducts.map(function(p){return '<label style="display:inline-flex;align-items:center;gap:6px;font-size:.78rem;background:var(--bg3);border:1px solid var(--b);border-radius:var(--rs);padding:6px 11px;cursor:pointer"><input type="checkbox" class="ba-pc" value="'+esc(p.id)+'" onchange="baPreview()"/>'+esc(p.name||p.id)+'</label>';}).join('')||'<em style="font-size:.75rem;color:var(--t2)">No packages yet.</em>';
+  baPreview();
+}
+function baMatches(){
+  const d=D(),ty=document.getElementById('ba-type').value,ex=document.getElementById('ba-exam').value;
+  return d.questions.filter(function(q){
+    if(q.type!==ty)return false;
+    if(ex==='__so')return !!q.soPostId||q.examId==='__so';
+    if(ex)return q.examId===ex&&!q.soPostId;
+    return true;
+  });
+}
+function baPicked(){return Array.from(document.querySelectorAll('.ba-pc:checked')).map(function(c){return c.value;});}
+function baPreview(){
+  const el=document.getElementById('ba-prev');if(!el)return;
+  const m=baMatches(),paid=m.filter(function(q){return q.productIds&&q.productIds.length;}),free=m.length-paid.length,pk=baPicked(),add=document.getElementById('ba-act').value==='add';
+  const change=paid.filter(function(q){return add?pk.some(function(id){return !q.productIds.includes(id);}):pk.some(function(id){return q.productIds.includes(id);});});
+  el.innerHTML='<b>'+m.length+'</b> matching question'+(m.length===1?'':'s')+': <b>'+paid.length+'</b> paid'+(free?', <b>'+free+'</b> free (will be skipped)':'')+'.<br>'+(pk.length?('<b>'+change.length+'</b> will be '+(add?'added to':'removed from')+' the '+pk.length+' selected package'+(pk.length===1?'':'s')+'.'):'Tick at least one package.');
+  document.getElementById('ba-go').disabled=!pk.length||!change.length;
+}
+async function baApply(){
+  const d=D(),pk=baPicked(),add=document.getElementById('ba-act').value==='add';
+  if(!pk.length)return;
+  if(!window.FB||!window.FB.auth.currentUser){t('Sign in under Paid Content first','er');return;}
+  const targets=baMatches().filter(function(q){return q.productIds&&q.productIds.length&&(add?pk.some(function(id){return !q.productIds.includes(id);}):pk.some(function(id){return q.productIds.includes(id);}));});
+  if(!targets.length)return;
+  if(!confirm((add?'Add ':'Remove ')+targets.length+' question(s) '+(add?'to':'from')+' '+pk.length+' package(s)?'))return;
+  const btn=document.getElementById('ba-go');btn.disabled=true;btn.textContent='Working…';
+  let done=0;const failed=[],newIds={};
+  for(const q of targets){
+    let ids=add?Array.from(new Set(q.productIds.concat(pk))):q.productIds.filter(function(id){return !pk.includes(id);});
+    if(!ids.length){failed.push(q.id+' (it would end up in no package — remove it with Edit instead)');continue;}
+    try{
+      const ref=window.FB.doc(window.FB.db,'paidContent',q.id);
+      const snap=await window.FB.getDoc(ref);
+      if(!snap.exists())throw new Error('protected text not found');
+      await window.FB.setDoc(ref,Object.assign({},snap.data(),{allowedProducts:ids,updatedAt:Date.now()}));
+      newIds[q.id]=ids;done++;
+    }catch(e){failed.push(q.id+' ('+(e&&e.message||'error')+')');}
+  }
+  // only questions whose protected record was really updated change in the site data
+  const d2=D();d2.questions.forEach(function(q){if(newIds[q.id])q.productIds=newIds[q.id];});
+  SD(d2);
+  btn.textContent='Apply';
+  cm('ba-modal');renderQT();
+  t(done+' question(s) updated'+(failed.length?'. '+failed.length+' not changed: '+failed.slice(0,3).join('; '):'. Press Publish to put it live.'),failed.length?'er':'ok');
+}
+
 // ── QUESTIONS ──
 function rQP(){const d=D();document.getElementById('qs-ft').innerHTML='<option value="">All Types</option>'+d.sectionTypes.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');document.getElementById('qs-fe').innerHTML='<option value="">All Exams</option>'+d.exams.map(e=>`<option value="${e.id}">${e.name}</option>`).join('');renderQT();}
 function renderQT(){const d=D(),s=(document.getElementById('qs-s')||{}).value||'',ft=(document.getElementById('qs-ft')||{}).value||'',fe=(document.getElementById('qs-fe')||{}).value||'';const tm={};d.sectionTypes.forEach(s=>tm[s.id]=s.name);const em={};d.exams.forEach(e=>em[e.id]=e.name);const qs=d.questions.filter(q=>!q.soPostId&&(ft?q.type===ft:true)&&(fe?q.examId===fe:true)&&(s?q.text.toLowerCase().includes(s.toLowerCase()):true));
@@ -1845,17 +1924,27 @@ async function openQM(id){_qmLoadFailed=false;const d=D();document.getElementByI
     // what was actually published, instead of the blank placeholder stored in config.json.
     document.getElementById('qm-text').value='Loading…';
     document.getElementById('qm-ans').value='Loading…';
+    const signedIn=!!(window.FB&&window.FB.auth&&window.FB.auth.currentUser);
     try{
+      if(!signedIn)throw Object.assign(new Error('not signed in'),{code:'not-signed-in'});
       const snap=await window.FB.getDoc(window.FB.doc(window.FB.db,'paidContent',q.id));
-      const data=snap.exists()?snap.data():null;
-      if(!data)throw new Error('not found');
-      document.getElementById('qm-text').value=data.question||'';
-      document.getElementById('qm-ans').value=data.modelAnswer||'';
+      if(snap.exists()){
+        const data=snap.data();
+        document.getElementById('qm-text').value=data.question||'';
+        document.getElementById('qm-ans').value=data.modelAnswer||'';
+      }else{
+        // Nothing is stored for this question, so there is nothing to overwrite: let the admin type it in.
+        document.getElementById('qm-text').value='';
+        document.getElementById('qm-ans').value='';
+        document.getElementById('qm-text').placeholder='No protected text is stored for this question yet. Type the question text here and press Save.';
+        t('No protected text was stored for this question yet — enter it and save','ok');
+      }
     }catch(e){
       _qmLoadFailed=true;
-      document.getElementById('qm-text').value='⚠ The protected text could not be loaded. Sign in under Paid Content, then reopen this question. Saving is blocked so the real text is never overwritten.';
+      const why=!signedIn?'You are not signed in under Paid Content.':'Firestore said: '+(e&&(e.code||e.message)||'unknown error')+'.';
+      document.getElementById('qm-text').value='⚠ The protected text could not be loaded. '+why+' Sign in under Paid Content, then reopen this question. Saving is blocked so the real text is never overwritten.';
       document.getElementById('qm-ans').value='';
-      t('Could not load the protected text — sign in under Paid Content and reopen this question','er');
+      t('Could not load the protected text. '+why,'er');
     }
   }else{
     document.getElementById('qm-text').value=q.text;
