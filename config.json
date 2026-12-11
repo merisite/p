@@ -3423,6 +3423,22 @@
       "productIds": [
         "NICLAO"
       ]
+    },
+    {
+      "id": "q_1797018764934",
+      "examId": "exam_1796830158877",
+      "type": "essay",
+      "text": "",
+      "modelAnswer": "",
+      "label": "Cyber Risk Insurance: From Luxury to Necessity",
+      "wordLimit": "250",
+      "marks": 10,
+      "difficulty": "medium",
+      "active": true,
+      "mockNo": null,
+      "productIds": [
+        "NICLAO"
+      ]
     }
   ],
   "typingParas": [
@@ -6102,7 +6118,7 @@
       "image": "https://i.postimg.cc/XYJtFy9Y/images.jpg",
       "body": "The rapid growth of digital technology has changed the way people and businesses operate. Online banking, digital payments, e-commerce and cloud-based services have made life more convenient. However, increased digital dependence has also created new risks, including cyberattacks, data theft, identity fraud and online financial scams.\n\nCyber risk insurance is a type of insurance that provides financial protection against certain losses caused by cyber incidents. Earlier, it was mainly considered important for large companies and technology-based businesses. Today, it is becoming increasingly relevant for small businesses and individual users as well.\n\nFor businesses, a cyberattack can result in financial losses, theft of confidential information, disruption of operations and damage to reputation. Cyber insurance policies may cover expenses related to data recovery, legal assistance, investigation, customer notification and business interruption, depending on their terms and conditions.\n\nIndividuals can also benefit from personal cyber insurance. Such policies may provide protection against certain types of online fraud, identity theft and unauthorised digital transactions. However, the coverage and exclusions vary across insurance providers.\n\nThe increasing use of Artificial Intelligence has made cyber threats more complex. Fraudsters can now use advanced tools to create convincing fake messages, phishing attempts and digital identities. Recent industry analysis has highlighted the need for more advanced, intelligence-based risk assessment by cyber insurers.\n\nTo address these challenges, insurance companies should develop affordable cyber policies and improve customer awareness. Businesses must also strengthen their security systems through regular software updates, strong passwords, data backups and employee training.\n\nHowever, cyber insurance should not be treated as a replacement for cybersecurity measures.\n\nIn conclusion, cyber risk insurance is gradually becoming an important part of financial protection in the digital age. As technology advances, individuals and businesses must understand cyber risks and take appropriate steps to protect themselves.",
       "structure": [],
-      "practiceQuestionId": null,
+      "practiceQuestionId": "q_1797018764934",
       "active": true
     }
   ],
