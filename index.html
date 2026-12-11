@@ -2120,16 +2120,16 @@ function renderHome(){
       <div class="hc-title">Essay Library</div>
       <div class="hc-desc">Browse model essays by topic — read free, get inspired</div>
     </div>`;
-  const essayInsertIdx=allSections.findIndex(s=>s.id==="essay"||s.id==="comprehension");
-  if(essayInsertIdx>=0)sectionCardsArr.splice(essayInsertIdx,0,essayLibCardHTML);
+  const cardMap={};
+  allSections.forEach((sec,i)=>{cardMap['sec:'+sec.id]=sectionCardsArr[i];});
+  cardMap.essaylib=essayLibCardHTML;
   const soC=soCfg();
   if(soC.enabled){
-    const soCardHTML=`<div class="hcard" onclick="goSO()">
+    cardMap.so=`<div class="hcard" onclick="goSO()">
       <div class="hc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg></div>
       <div class="hc-title">${escapeHTML(soC.title)}</div>
       <div class="hc-desc">${escapeHTML(soC.desc)}</div>
     </div>`;
-    sectionCardsArr.splice(essayInsertIdx>=0?essayInsertIdx+1:sectionCardsArr.length,0,soCardHTML);
   }
   const quizBadge=quizCourseIsUpcoming()?'<span style="font-size:.6rem;font-weight:700;color:var(--amber);background:rgba(217,119,6,.12);border:1px solid rgba(217,119,6,.35);border-radius:999px;padding:2px 7px;vertical-align:middle">COMING SOON</span>':'';
   const computerQuizCardHTML=`<div class="hcard" onclick="showS('quizlist');renderQuizList()" id="qz-home-card">
@@ -2137,7 +2137,13 @@ function renderHome(){
     <div class="hc-title">Computer Quiz Course <span id="qz-home-badge">${quizBadge}</span></div>
     <div class="hc-desc">Timed MCQ practice sets by topic, with instant scoring &amp; explanations</div>
   </div>`;
-  document.getElementById("sec-practice-cards").innerHTML=typingCardHTML+computerQuizCardHTML+sectionCardsArr.join("");
+  cardMap.typing=typingCardHTML;cardMap.quiz=computerQuizCardHTML;
+  // Order: set from the admin panel (Section Types -> Practice card order); any card not listed there keeps its default place.
+  const defaultOrder=["quiz","essaylib","so","sec:essay","sec:precis","sec:comprehension","typing","sec:email","sec:situation","sec:report"].concat(allSections.map(x=>"sec:"+x.id),["typing"]);
+  const saved=Array.isArray(cfg.practiceOrder)?cfg.practiceOrder:[];
+  const seen={},finalOrder=[];
+  saved.concat(defaultOrder).forEach(k=>{if(cardMap[k]&&!seen[k]){seen[k]=1;finalOrder.push(k);}});
+  document.getElementById("sec-practice-cards").innerHTML=finalOrder.map(k=>cardMap[k]).join("");
 }
 function goSec(t,opts){renderQS(t);showS("qselect",{skipHash:opts&&opts.skipHash,hash:"qselect-"+t});}
 
