@@ -3359,6 +3359,22 @@
       "productIds": [
         "NICLAO"
       ]
+    },
+    {
+      "id": "q_1797018391479",
+      "examId": "exam_1796830158877",
+      "type": "essay",
+      "text": "",
+      "modelAnswer": "",
+      "label": "What Are the Steps Taken by the Government to Increase Insurance Penetration in the Country?",
+      "wordLimit": "250",
+      "marks": 10,
+      "difficulty": "medium",
+      "active": true,
+      "mockNo": null,
+      "productIds": [
+        "NICLAO"
+      ]
     }
   ],
   "typingParas": [
@@ -5994,7 +6010,7 @@
       "image": "https://i.postimg.cc/2j1mpM1r/The-Insurance-Regulatory-and-Development-Authority-1685722869186-1691485849570.jpg",
       "body": "Insurance penetration refers to the ratio of insurance premiums collected in a country to its Gross Domestic Product (GDP). It indicates the level of development of the insurance sector and the extent to which people use insurance services.\n\nAlthough India's insurance industry has grown considerably, insurance penetration remains relatively low. It stood at 3.7% in FY 2024–25, showing that a large section of the population still lacks adequate insurance coverage.\n\nThe government has introduced several initiatives to increase insurance awareness and accessibility.\n\nOne major initiative is the Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY), which provides life insurance coverage of ₹2 lakh at an affordable annual premium. Similarly, the Pradhan Mantri Suraksha Bima Yojana (PMSBY) provides accident insurance coverage at a low cost. These schemes mainly aim to protect economically weaker sections of society.\n\nAnother important initiative is Ayushman Bharat PM-JAY, which provides health insurance coverage to eligible families. The expansion of this scheme to all senior citizens aged 70 years and above has further increased health protection.\n\nThe government has also increased the FDI limit in insurance companies to 100% under the 2025 amendment. This is expected to attract investment, improve technology and encourage competition.\n\nFurthermore, IRDAI has introduced the Bima Trinity initiative, which aims to improve insurance accessibility through digital platforms, bundled insurance products and women-led distribution channels.\n\nThe government is also promoting digital insurance services, financial literacy and simpler claim settlement procedures.\n\nIn conclusion, increasing insurance penetration requires more than launching new schemes. Affordable premiums, public awareness, easy access and efficient claim settlement are equally important. Government efforts, combined with responsible participation from insurance companies, can help achieve the vision of insurance for all.",
       "structure": [],
-      "practiceQuestionId": null,
+      "practiceQuestionId": "q_1797018391479",
       "active": true
     },
     {
