@@ -1397,7 +1397,8 @@
       "active": true,
       "mockNo": null,
       "productIds": [
-        "NICLAO"
+        "IBPSPO",
+        "IBPSSO"
       ]
     },
     {
