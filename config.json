@@ -616,15 +616,19 @@
     },
     {
       "id": "q_precis_7",
-      "examId": "sbi_po",
+      "examId": "exam_1796830158877",
       "type": "precis",
-      "text": "Read the passage and write a precis in 80-100 words.\n\n\"Self-help groups have emerged as a powerful vehicle for women's financial empowerment in rural India, enabling members to pool savings and access collective credit without traditional collateral. Beyond financial inclusion, these groups have fostered leadership skills, social cohesion, and greater participation of women in household and community decision-making. Banks have increasingly partnered with SHGs through linkage programmes, extending credit at favourable terms based on the group's savings track record. However, sustaining group cohesion and ensuring equitable benefit distribution among members remain ongoing challenges for many SHG networks.\"",
-      "modelAnswer": "Self-help groups have empowered rural Indian women financially by enabling pooled savings and collective credit access without collateral, while also building leadership skills and boosting women's participation in decision-making. Banks have partnered with SHGs through linkage programmes offering favourable credit terms based on savings history. However, sustaining group cohesion and ensuring equitable benefit distribution remain ongoing challenges.",
+      "text": "",
+      "modelAnswer": "",
+      "label": "Read the passage and write a precis in 80-100 words.There is a growi…",
       "wordLimit": "80-100 words",
-      "marks": 15,
+      "marks": 10,
       "difficulty": "easy",
-      "active": false,
-      "mockNo": null
+      "active": true,
+      "mockNo": null,
+      "productIds": [
+        "NICLAO"
+      ]
     },
     {
       "id": "q_precis_8",
