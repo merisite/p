@@ -1718,44 +1718,67 @@ function mmOpenPicker(examId,mockNo,secType){
   const d=D();
   const tm={};d.sectionTypes.forEach(s=>tm[s.id]=s);
   const secName=(tm[secType]?.name)||secType;
+  const exName={};d.exams.forEach(e=>exName[e.id]=e.name);
+  const soName={};((d.ibpsSO&&d.ibpsSO.posts)||[]).forEach(p=>soName[p.id]=p.name);
   document.getElementById('mm-qpick-title').textContent=`Add ${secName} question to Mock ${mockNo}`;
-  // Already assigned to THIS mock
-  const assigned=d.questions.filter(q=>q.examId===examId&&q.mockNo===mockNo&&q.type===secType).map(q=>q.id);
-  // All available: same exam + type, not already assigned to this mock (regardless of mockNo)
-  const available=d.questions.filter(q=>q.examId===examId&&q.type===secType&&q.active&&!assigned.includes(q.id));
+  const hereIds=d.questions.filter(q=>q.examId===examId&&q.mockNo===mockNo&&q.type===secType).map(q=>q.id);
+  // every shown question of this type, from ANY exam (a new exam has no questions of its own yet)
+  const pool=d.questions.filter(q=>q.type===secType&&q.active&&!hereIds.includes(q.id));
+  const movable=pool.filter(q=>!q.mockNo&&!q.soPostId);      // not in any mock yet -> can be moved here
+  const copyable=pool.filter(q=>q.mockNo||q.soPostId);       // already used somewhere -> a COPY is added, the original stays
   const sub=document.getElementById('mm-qpick-sub');
-  sub.textContent=`${available.length} question${available.length!==1?'s':''} available. Currently assigned: ${assigned.length}. Selecting will tag the question to Mock #${mockNo}.`;
+  sub.textContent=`${movable.length+copyable.length} ${secName} question${movable.length+copyable.length!==1?'s':''} found across all exams. ${hereIds.length} already in this mock.`;
+  const showText=q=>{const t0=(q.text&&q.text.trim())?q.text:(q.label||'(protected text — paid question)');return esc(t0.substring(0,150))+(t0.length>150?'…':'');};
+  const source=q=>q.soPostId?('IBPS SO · '+esc(soName[q.soPostId]||'post')):esc(exName[q.examId]||q.examId||'no exam');
+  const chip=(txt,color)=>`<div style="font-size:.7rem;font-weight:700;font-family:'JetBrains Mono',monospace;color:${color};border:1px solid ${color};border-radius:4px;padding:3px 8px;margin:0 6px 7px 0;display:inline-block">${txt}</div>`;
+  const card=(q,mode)=>{
+    const paid=q.productIds&&q.productIds.length?chip('PAID','var(--accent)'):'';
+    const where=mode==='move'
+      ?chip('Not in any mock yet','#57606a')
+      :chip(q.soPostId?'IBPS SO test — will be COPIED':('In Mock #'+q.mockNo+' — will be COPIED (original stays)'),'#d97706');
+    return `<div style="background:var(--bg2);border:1px solid var(--b);border-radius:var(--rs);padding:11px 13px;cursor:pointer" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--b)'" onclick="mmAssignQ('${q.id}','${mode}')">
+      <div style="margin-bottom:2px">${chip('From: '+source(q),'var(--t2)')}${paid}${where}</div>
+      <div style="font-size:.78rem;color:var(--t);line-height:1.6">${showText(q)}</div>
+      <div style="margin-top:6px;font-size:.7rem;color:var(--accent);font-weight:600">→ Click to ${mode==='move'?'assign to':'copy into'} Mock #${mockNo}</div>
+    </div>`;
+  };
   const list=document.getElementById('mm-qpick-list');
-  if(!available.length){
-    list.innerHTML=`<div style="color:var(--t2);font-size:.8rem;padding:12px 0">All ${secName} questions are already assigned to this mock, or none exist. Go to Questions to add more.</div>`;
-  } else {
-    list.innerHTML=available.map(q=>{
-      const currentMock=q.mockNo
-        ? `<div style="font-size:.72rem;font-weight:700;font-family:'JetBrains Mono',monospace;color:#d97706;background:rgba(217,119,6,.12);border:1px solid rgba(217,119,6,.35);border-radius:4px;padding:4px 8px;margin-bottom:7px;display:inline-block">⚠ Currently assigned to Mock #${q.mockNo} — picking this will move it here</div>`
-        : `<div style="font-size:.72rem;font-weight:600;font-family:'JetBrains Mono',monospace;color:#57606a;background:#f0f2f5;border:1px solid #d0d7de;border-radius:4px;padding:4px 8px;margin-bottom:7px;display:inline-block">Unassigned</div>`;
-      return `<div style="background:var(--bg2);border:1px solid var(--b);border-radius:var(--rs);padding:11px 13px;cursor:pointer;transition:border-color .15s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--b)'" onclick="mmAssignQ('${q.id}')">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px">
-          <span style="font-size:.65rem;font-family:'JetBrains Mono',monospace;color:var(--accent);text-transform:uppercase;letter-spacing:.06em">${secName}</span>
-        </div>
-        ${currentMock}
-        <div style="font-size:.78rem;color:var(--t);line-height:1.6">${q.text.substring(0,150)}${q.text.length>150?'…':''}</div>
-        <div style="margin-top:6px;font-size:.7rem;color:var(--accent);font-weight:600">→ Click to assign to Mock #${mockNo}</div>
-      </div>`;
-    }).join('');
+  if(!movable.length&&!copyable.length){
+    list.innerHTML=`<div style="color:var(--t2);font-size:.8rem;padding:12px 0">No ${secName} questions exist yet. Add some under Questions first.</div>`;
+  }else{
+    const head=t=>`<div style="font-size:.66rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--t2);margin:6px 0 8px">${t}</div>`;
+    list.innerHTML=(movable.length?head('Not in any mock yet ('+movable.length+')')+movable.map(q=>card(q,'move')).join(''):'')
+      +(copyable.length?head('Already used elsewhere — a copy will be added ('+copyable.length+')')+copyable.map(q=>card(q,'copy')).join(''):'');
   }
   document.getElementById('mm-qpick-ov').classList.add('op');
 }
 
-function mmAssignQ(qid){
+async function mmAssignQ(qid,mode){
   const d=D();
   const q=d.questions.find(x=>x.id===qid);
   if(!q)return;
-  q.mockNo=_mmPickMockNo;
+  if(mode==='copy'){
+    const copy=Object.assign({},q,{id:'q_'+Date.now()+'_'+Math.floor(Math.random()*1000),examId:_mmPickExam,mockNo:_mmPickMockNo});
+    delete copy.soPostId;delete copy.title;
+    if(q.productIds&&q.productIds.length){
+      // a paid question's real text lives in Firestore, so copy that document too
+      if(!window.FB||!window.FB.auth.currentUser){t('This is a paid question — sign in under Paid Content first so its protected text can be copied','er');return;}
+      try{
+        const snap=await window.FB.getDoc(window.FB.doc(window.FB.db,'paidContent',q.id));
+        if(!snap.exists())throw new Error('the protected text of the original was not found');
+        await window.FB.setDoc(window.FB.doc(window.FB.db,'paidContent',copy.id),Object.assign({},snap.data(),{updatedAt:Date.now()}));
+      }catch(e){t('Could not copy the protected text: '+(e&&e.message?e.message:'please try again'),'er');return;}
+    }
+    d.questions.push(copy);
+  }else{
+    // move: only the exam and mock number change — the text, answer and everything else are left untouched
+    q.examId=_mmPickExam;q.mockNo=_mmPickMockNo;
+  }
   SD(d);
   cm('mm-qpick-ov');
   mmRenderSections();
   renderMocks();
-  t(`Question assigned to Mock #${_mmPickMockNo}`,'ok');
+  t(mode==='copy'?`Copy added to Mock #${_mmPickMockNo}`:`Question assigned to Mock #${_mmPickMockNo}`,'ok');
 }
 
 function mmRemoveQ(qid){
@@ -1815,7 +1838,8 @@ function rDash(){const d=D(),tot=d.questions.length,act=d.questions.filter(q=>q.
 function rQP(){const d=D();document.getElementById('qs-ft').innerHTML='<option value="">All Types</option>'+d.sectionTypes.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');document.getElementById('qs-fe').innerHTML='<option value="">All Exams</option>'+d.exams.map(e=>`<option value="${e.id}">${e.name}</option>`).join('');renderQT();}
 function renderQT(){const d=D(),s=(document.getElementById('qs-s')||{}).value||'',ft=(document.getElementById('qs-ft')||{}).value||'',fe=(document.getElementById('qs-fe')||{}).value||'';const tm={};d.sectionTypes.forEach(s=>tm[s.id]=s.name);const em={};d.exams.forEach(e=>em[e.id]=e.name);const qs=d.questions.filter(q=>!q.soPostId&&(ft?q.type===ft:true)&&(fe?q.examId===fe:true)&&(s?q.text.toLowerCase().includes(s.toLowerCase()):true));
   document.getElementById('q-tb').innerHTML=qs.length===0?'<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--t2)">No questions found.</td></tr>':qs.map(q=>{const isPaid=q.productIds&&q.productIds.length;const preview=isPaid?('🔒 '+(q.label||'Paid question — click Edit to view/edit')):(q.text?(q.text.substring(0,70)+(q.text.length>70?'…':'')):'<span style="color:var(--red)">(No question text yet)</span>');return `<tr><td class="td-p">${preview}</td><td style="font-size:.72rem;color:var(--t2)">${em[q.examId]||'<span style=\'color:var(--red)\'>Unassigned</span>'}</td><td style="font-size:.72rem;color:var(--t2)">${tm[q.type]||q.type}</td><td style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--t2)">${q.mockNo||'—'}</td><td style="font-family:'JetBrains Mono',monospace;font-size:.72rem">${q.marks}</td><td style="font-size:.72rem;color:var(--t2)">${q.wordLimit}</td><td><span class="bge ${q.active?'bg-g':'bg-r'}">${q.active?'Active':'Hidden'}</span></td><td><div class="tda"><button class="btn bo sm" onclick="openQM('${q.id}')">Edit</button><button class="btn bd sm" onclick="delQ('${q.id}')">Del</button></div></td></tr>`;}).join('');}
-async function openQM(id){const d=D();document.getElementById('qm-type').innerHTML='<option value="">Select…</option>'+d.sectionTypes.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');document.getElementById('qm-exam').innerHTML=d.exams.map(e=>`<option value="${e.id}">${e.name}</option>`).join('')||'<option value="">No exams yet</option>';let existingProductIds=[];if(id){const q=d.questions.find(x=>x.id===id);if(!q)return;document.getElementById('qm-t').textContent='Edit Question';document.getElementById('qm-type').value=q.type;document.getElementById('qm-exam').value=q.examId||d.exams[0]?.id||'';document.getElementById('qm-marks').value=q.marks;document.getElementById('qm-wl').value=q.wordLimit;document.getElementById('qm-mockno').value=q.mockNo||'';document.getElementById('qm-diff').value=q.difficulty||'medium';document.getElementById('qm-active').checked=q.active;document.getElementById('qm-id').value=q.id;document.getElementById('qm-label').value=q.label||'';existingProductIds=q.productIds||[];
+var _qmLoadFailed=false;
+async function openQM(id){_qmLoadFailed=false;const d=D();document.getElementById('qm-type').innerHTML='<option value="">Select…</option>'+d.sectionTypes.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');document.getElementById('qm-exam').innerHTML=d.exams.map(e=>`<option value="${e.id}">${e.name}</option>`).join('')||'<option value="">No exams yet</option>';let existingProductIds=[];if(id){const q=d.questions.find(x=>x.id===id);if(!q)return;document.getElementById('qm-t').textContent='Edit Question';document.getElementById('qm-type').value=q.type;if(q.examId&&!d.exams.some(e=>e.id===q.examId)){document.getElementById('qm-exam').insertAdjacentHTML('beforeend',`<option value="${q.examId}">${q.examId} (not in your exam list)</option>`);}document.getElementById('qm-exam').value=q.examId||d.exams[0]?.id||'';document.getElementById('qm-marks').value=q.marks;document.getElementById('qm-wl').value=q.wordLimit;document.getElementById('qm-mockno').value=q.mockNo||'';document.getElementById('qm-diff').value=q.difficulty||'medium';document.getElementById('qm-active').checked=q.active;document.getElementById('qm-id').value=q.id;document.getElementById('qm-label').value=q.label||'';existingProductIds=q.productIds||[];
   if(existingProductIds.length){
     // Paid question — its real text lives in Firestore, not here. Fetch it so editing shows
     // what was actually published, instead of the blank placeholder stored in config.json.
@@ -1824,18 +1848,21 @@ async function openQM(id){const d=D();document.getElementById('qm-type').innerHT
     try{
       const snap=await window.FB.getDoc(window.FB.doc(window.FB.db,'paidContent',q.id));
       const data=snap.exists()?snap.data():null;
-      document.getElementById('qm-text').value=data?data.question||'':'';
-      document.getElementById('qm-ans').value=data?data.modelAnswer||'':'';
+      if(!data)throw new Error('not found');
+      document.getElementById('qm-text').value=data.question||'';
+      document.getElementById('qm-ans').value=data.modelAnswer||'';
     }catch(e){
-      document.getElementById('qm-text').value='';
+      _qmLoadFailed=true;
+      document.getElementById('qm-text').value='⚠ The protected text could not be loaded. Sign in under Paid Content, then reopen this question. Saving is blocked so the real text is never overwritten.';
       document.getElementById('qm-ans').value='';
+      t('Could not load the protected text — sign in under Paid Content and reopen this question','er');
     }
   }else{
     document.getElementById('qm-text').value=q.text;
     document.getElementById('qm-ans').value=q.modelAnswer;
   }
 }else{document.getElementById('qm-t').textContent='Add Question';['qm-text','qm-ans','qm-wl','qm-id','qm-mockno','qm-label'].forEach(i=>document.getElementById(i).value='');document.getElementById('qm-marks').value=20;document.getElementById('qm-active').checked=true;document.getElementById('qm-exam').value=d.exams[0]?.id||'';}document.getElementById('qm-paid').checked=!!existingProductIds.length;renderProductChecklist('qm-products-checklist','qm-product-check',existingProductIds);document.getElementById('qm-products-wrap').style.display=existingProductIds.length?'':'none';om('qm');}
-async function saveQ(){const d=D(),type=document.getElementById('qm-type').value,text=document.getElementById('qm-text').value.trim(),ans=document.getElementById('qm-ans').value.trim();if(!type||!text||!ans){t('Fill all fields','er');return;}const examIdEl=document.getElementById('qm-exam');const examId=examIdEl?examIdEl.value:'';const mockNoVal=document.getElementById('qm-mockno').value;const isPaid=document.getElementById('qm-paid').checked;const productIds=isPaid?Array.from(document.querySelectorAll('.qm-product-check:checked')).map(el=>el.value):[];if(isPaid&&!productIds.length){t('Check at least one product, or turn off "Paid question"','er');return;}
+async function saveQ(){if(_qmLoadFailed){t('Not saved: the protected text did not load, so saving would erase it. Sign in under Paid Content and reopen the question.','er');return;}const d=D(),type=document.getElementById('qm-type').value,text=document.getElementById('qm-text').value.trim(),ans=document.getElementById('qm-ans').value.trim();if(!type||!text||!ans){t('Fill all fields','er');return;}const examIdEl=document.getElementById('qm-exam');const examId=examIdEl?examIdEl.value:'';const mockNoVal=document.getElementById('qm-mockno').value;const isPaid=document.getElementById('qm-paid').checked;const productIds=isPaid?Array.from(document.querySelectorAll('.qm-product-check:checked')).map(el=>el.value):[];if(isPaid&&!productIds.length){t('Check at least one product, or turn off "Paid question"','er');return;}
   // Internal label always survives in config.json, even for Paid questions whose real
   // text/answer get blanked out below — this is what lets you identify/search/link a
   // paid question later without needing to fetch its protected Firestore content first.
