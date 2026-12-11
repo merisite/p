@@ -3518,7 +3518,7 @@
       "marks": 10,
       "difficulty": "medium",
       "active": true,
-      "mockNo": null,
+      "mockNo": 3,
       "productIds": [
         "NICLAO"
       ]
@@ -3583,6 +3583,40 @@
       "difficulty": "medium",
       "active": true,
       "mockNo": 1,
+      "productIds": [
+        "IBPSPO",
+        "IBPSSO",
+        "NICLAO"
+      ]
+    },
+    {
+      "id": "q_1797022553323_870",
+      "examId": "exam_1796830158877",
+      "type": "precis",
+      "text": "",
+      "modelAnswer": "",
+      "label": "Read the following passage carefully and write a precis in 80-100 word…",
+      "wordLimit": "80-100 words",
+      "marks": 10,
+      "difficulty": "medium",
+      "active": true,
+      "mockNo": 3,
+      "productIds": [
+        "NICLAO"
+      ]
+    },
+    {
+      "id": "q_1797022601665_633",
+      "examId": "exam_1796830158877",
+      "type": "comprehension",
+      "text": "",
+      "modelAnswer": "",
+      "label": "18 Read the passage and answer the questions that follow in your own words",
+      "wordLimit": "150 words (30-40 words per answer)",
+      "marks": 10,
+      "difficulty": "medium",
+      "active": true,
+      "mockNo": 3,
       "productIds": [
         "IBPSPO",
         "IBPSSO",
@@ -3789,6 +3823,17 @@
       "examId": "exam_1796830158877",
       "mockNo": 2,
       "title": "Mock 02",
+      "active": true,
+      "status": "active",
+      "productIds": [
+        "NICLAO"
+      ]
+    },
+    {
+      "id": "exam_1796830158877_mock_3",
+      "examId": "exam_1796830158877",
+      "mockNo": 3,
+      "title": "Mock 03",
       "active": true,
       "status": "active",
       "productIds": [
