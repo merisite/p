@@ -929,6 +929,23 @@ header .h-brand:hover{background:var(--brut-tint);}
 .festive-tricolor-bar{position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#FF9933 0 33.33%,#FFFFFF 33.33% 66.66%,#138808 66.66% 100%);opacity:.85;z-index:2;}
 .festive-badge{display:none;position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;align-items:center;justify-content:center;background:var(--bg2);box-shadow:0 2px 6px rgba(0,0,0,.12),0 0 0 1px var(--b);z-index:2;pointer-events:none;}
 @media(max-width:640px){.festive-badge{width:32px;height:32px;top:10px;right:10px;}}
+/* Christmas: snowflakes, holly leaves and Santa hats drift down; a holly garland runs along the top */
+.festive-layer .fp.fx{border-radius:0;box-shadow:none;background:none;top:-30px;opacity:.95;line-height:0;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.28));}
+.festive-layer .fp.fx svg{display:block;width:100%;height:100%;}
+.festive-layer .fp.fx-snow{animation-name:festiveFallSpin;}
+.festive-layer .fp.fx-leaf,.festive-layer .fp.fx-hat{animation-name:festiveFallSway;}
+@keyframes festiveFallSpin{
+  0%{transform:translateY(0) translateX(0) rotate(0deg);opacity:0;}
+  8%{opacity:.95;}
+  100%{transform:translateY(285px) translateX(var(--drift,12px)) rotate(360deg);opacity:0;}
+}
+@keyframes festiveFallSway{
+  0%{transform:translateY(0) translateX(0) rotate(-14deg);opacity:0;}
+  8%{opacity:.95;}
+  50%{transform:translateY(142px) translateX(calc(var(--drift,12px)*.4)) rotate(14deg);}
+  100%{transform:translateY(285px) translateX(var(--drift,12px)) rotate(-14deg);opacity:0;}
+}
+.festive-garland{position:absolute;top:0;left:0;right:0;height:34px;background-repeat:repeat-x;background-size:auto 34px;pointer-events:none;z-index:2;}
 @media(prefers-reduced-motion:reduce){
   .festive-layer .fp{animation:none!important;opacity:0!important;}
 }
@@ -943,7 +960,8 @@ header .h-brand:hover{background:var(--brut-tint);}
 [data-mode="light"] #qz-home-card{--qzb:#2563eb;--qzb-dim:#DCEBFF;--qzb-fill:#8EC5FF;--qzb-ink:#16213A}
 [data-mode="dark"] #qz-home-card{--qzb:#6EB1FF;--qzb-dim:#14243E;--qzb-fill:#6EB1FF;--qzb-ink:#0F1420}
 #home #qz-home-card{background:var(--qzb-dim)}
-#home #qz-home-card .hc-icon{background:var(--qzb-fill);color:var(--qzb-ink);border-color:var(--b)}
+#home #qz-home-card .hc-icon{background:#FFE600;color:#000;border-color:var(--b)}
+#home #qz-home-card:hover .hc-icon{background:#FFE600;color:#000}
 
 /* Comprehension: passage on the left, writing area on the right (desktop). Phones stay stacked. */
 @media(min-width:901px){
@@ -1945,11 +1963,30 @@ const FESTIVE_ICONS={
   rakhi:'<svg width="17" height="17" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#D6382C" stroke-width="2.4"/><circle cx="12" cy="12" r="4.2" fill="#FFD700"/><circle cx="12" cy="12" r="1.7" fill="#D6382C"/><path d="M12 4v-2M12 22v-2M4 12H2M22 12h-2" stroke="#FF9933" stroke-width="1.6" stroke-linecap="round"/></svg>',
   kite:'<svg width="17" height="17" viewBox="0 0 24 24"><path d="M12 2.5l7.5 9L12 21 4.5 11.5z" fill="#FFC107"/><path d="M12 2.5l7.5 9H12z" fill="#FF9933"/><path d="M12 2.5v18.5" stroke="#4CAF50" stroke-width="1"/><path d="M12 21l3.5 3M12 21l-3.5 3" stroke="#4CAF50" stroke-width="1.6" stroke-linecap="round"/></svg>',
 };
+const XMAS_LEAF_D="M12 1.5 L13.4 4.2 L16.2 3.4 L15.6 6.4 L19 6.6 L17.4 9.2 L20.4 11 L17.2 12.6 L18.8 15.4 L15.4 15 L13.8 18 L12 22.5 L10.2 18 L8.6 15 L5.2 15.4 L6.8 12.6 L3.6 11 L6.6 9.2 L5 6.6 L8.4 6.4 L7.8 3.4 L10.6 4.2 Z";
+const XMAS={
+  snow:'<svg viewBox="0 0 24 24" fill="none" stroke="#6FB1EA" stroke-width="1.7" stroke-linecap="round"><path d="M12 12L12.0 2.0M12.0 5.8L14.3 3.3M12.0 5.8L9.7 3.3M12.0 3.2L13.5 1.6M12.0 3.2L10.5 1.6M12 12L20.7 7.0M17.4 8.9L20.7 9.6M17.4 8.9L18.4 5.7M19.6 7.6L21.8 8.1M19.6 7.6L20.3 5.5M12 12L20.7 17.0M17.4 15.1L18.4 18.3M17.4 15.1L20.7 14.4M19.6 16.4L20.3 18.5M19.6 16.4L21.8 15.9M12 12L12.0 22.0M12.0 18.2L9.7 20.7M12.0 18.2L14.3 20.7M12.0 20.8L10.5 22.4M12.0 20.8L13.5 22.4M12 12L3.3 17.0M6.6 15.1L3.3 14.4M6.6 15.1L5.6 18.3M4.4 16.4L2.2 15.9M4.4 16.4L3.7 18.5M12 12L3.3 7.0M6.6 8.9L5.6 5.7M6.6 8.9L3.3 9.6M4.4 7.6L3.7 5.5M4.4 7.6L2.2 8.1"/></svg>',
+  leaf:'<svg viewBox="0 0 24 24"><path d="'+XMAS_LEAF_D+'" fill="#3A9D4A" stroke="#1B5E20" stroke-width="1" stroke-linejoin="round"/><path d="M12 3.2V20.5M12 8L16 6M12 8L8 6M12 12.5L17 10.5M12 12.5L7 10.5" stroke="#1B5E20" stroke-width=".9" stroke-linecap="round" fill="none"/></svg>',
+  leafb:'<svg viewBox="0 0 24 24"><path d="'+XMAS_LEAF_D+'" fill="#3A9D4A" stroke="#1B5E20" stroke-width="1" stroke-linejoin="round"/><path d="M12 3.2V17" stroke="#1B5E20" stroke-width=".9" stroke-linecap="round" fill="none"/><circle cx="10.4" cy="18.2" r="1.9" fill="#D6382C" stroke="#962019" stroke-width=".6"/><circle cx="13.6" cy="18.2" r="1.9" fill="#D6382C" stroke="#962019" stroke-width=".6"/></svg>',
+  hat:FESTIVE_ICONS.santahat
+};
+// Holly garland tile (repeats along the top of the hero): wavy vine, holly leaves and red berries
+function xmasGarland(){
+  const leaf=function(x,y,a,sc){return '<g transform="translate('+x+' '+y+') rotate('+a+') scale('+sc+') translate(-12 -22.5)"><path d="'+XMAS_LEAF_D+'" fill="#3A9D4A" stroke="#1B5E20" stroke-width="1.2" stroke-linejoin="round"/></g>';};
+  const berries=function(x,y){return '<circle cx="'+(x-2.4)+'" cy="'+y+'" r="2" fill="#D6382C" stroke="#962019" stroke-width=".5"/><circle cx="'+(x+2.4)+'" cy="'+y+'" r="2" fill="#D6382C" stroke="#962019" stroke-width=".5"/><circle cx="'+x+'" cy="'+(y+2.2)+'" r="2" fill="#D6382C" stroke="#962019" stroke-width=".5"/>';};
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="96" height="34" viewBox="0 0 96 34">'
+    +'<path d="M0 7 Q24 19 48 7 T96 7" fill="none" stroke="#2E7D32" stroke-width="2.4" stroke-linecap="round"/>'
+    +leaf(24,13,148,.55)+leaf(24,13,212,.55)+berries(24,14.5)
+    +leaf(72,2,148,.55)+leaf(72,2,212,.55)+berries(72,3.5)
+    +leaf(48,7,180,.4)+leaf(0,7,180,.4)+leaf(96,7,180,.4)
+    +'</svg>';
+  return 'url("data:image/svg+xml;utf8,'+encodeURIComponent(svg)+'")';
+}
 const FESTIVE_THEMES={
   tricolor:{type:'bar'},
   holi:{type:'dots',colors:['#FF4D6D','#FFC107','#4CAF50','#2196F3','#E040FB','#FF7043'],size:[5,9],count:12},
   diwali:{type:'spark',colors:['#FFD700','#FFA500','#FFEB99'],size:[4,7],count:8,icon:'diya'},
-  christmas:{type:'dots',colors:['#FFFFFF','#BFE0FF'],size:[4,7],count:14,icon:'santahat'},
+  christmas:{type:'xmas'},
   newyear:{type:'dots',colors:['#FFD700','#FFFFFF','#C0C0C0','#E2B714'],size:[4,8],count:12},
   eid:{type:'spark',colors:['#00A86B','#FFD700','#E8F5E9'],size:[4,7],count:8,icon:'crescent'},
   rakhi:{type:'dots',colors:['#D6382C','#FFD700','#FF9933'],size:[4,7],count:10,icon:'rakhi'},
@@ -1989,6 +2026,23 @@ function renderFestiveTheme(theme){
     particles.innerHTML=mkParticle(cfgT.colors,cfgT.size,cfgT.count,false);
   }else if(cfgT.type==='spark'&&!reduced){
     particles.innerHTML=mkParticle(cfgT.colors,cfgT.size,cfgT.count,true);
+  }else if(cfgT.type==='xmas'){
+    // holly garland always shows; the falling pieces are skipped when the visitor prefers reduced motion
+    let html='<div class="festive-garland" style="background-image:'+xmasGarland()+'"></div>';
+    if(!reduced){
+      const kinds=[['snow','fx-snow',13,[10,18],[7,12]],['leaf','fx-leaf',5,[15,21],[8,13]],['leafb','fx-leaf',3,[16,22],[8,13]],['hat','fx-hat',4,[20,27],[9,14]]];
+      kinds.forEach(function(k){
+        for(let i=0;i<k[2];i++){
+          const size=(k[3][0]+Math.random()*(k[3][1]-k[3][0])).toFixed(1);
+          const left=(Math.random()*96).toFixed(1);
+          const dur=(k[4][0]+Math.random()*(k[4][1]-k[4][0])).toFixed(1);
+          const delay=(Math.random()*8).toFixed(1);
+          const drift=Math.round((Math.random()*44)-22);
+          html+='<span class="fp fx '+k[1]+'" style="left:'+left+'%;width:'+size+'px;height:'+size+'px;animation-duration:'+dur+'s;animation-delay:'+delay+'s;--drift:'+drift+'px">'+XMAS[k[0]]+'</span>';
+        }
+      });
+    }
+    particles.innerHTML=html;
   }
 }
 function renderHomeNotice(n){
@@ -2079,7 +2133,7 @@ function renderHome(){
   }
   const quizBadge=quizCourseIsUpcoming()?'<span style="font-size:.6rem;font-weight:700;color:var(--amber);background:rgba(217,119,6,.12);border:1px solid rgba(217,119,6,.35);border-radius:999px;padding:2px 7px;vertical-align:middle">COMING SOON</span>':'';
   const computerQuizCardHTML=`<div class="hcard" onclick="showS('quizlist');renderQuizList()" id="qz-home-card">
-    <div class="hc-icon" id="qz-home-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+    <div class="hc-icon" id="qz-home-icon"><svg width="14" height="24" viewBox="5.2 0.6 13.6 23.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="9" width="10" height="14" rx="5"/><line x1="9" y1="14.5" x2="17" y2="14.5"/><line x1="12" y1="9" x2="12" y2="14.5"/><path d="M12 9V7.2a1.6 1.6 0 0 1 1.6-1.6h.6a1.4 1.4 0 0 0 1.4-1.4V1.5"/></svg></div>
     <div class="hc-title">Computer Quiz Course <span id="qz-home-badge">${quizBadge}</span></div>
     <div class="hc-desc">Timed MCQ practice sets by topic, with instant scoring &amp; explanations</div>
   </div>`;
@@ -4458,7 +4512,7 @@ Follow the steps in the system instructions in order: extract task requirements 
 // EVAL_VERSION whenever the marking logic/prompt changes so old cached marks are discarded.
 const EVAL_VERSION="2026-10-essay-calib-2";
 const EVAL_CACHE_KEY="dpt_eval_cache";
-const EVAL_CACHE_MAX=40;
+const EVAL_CACHE_MAX=12;
 function _fnv(str,seed){let h=seed>>>0;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h.toString(36);}
 function evalCacheKey(q,ans){
   const norm=String(ans||"").trim().replace(/\s+/g," ");
@@ -5256,6 +5310,19 @@ function attemptBadgeHTML(scoreText,inline,compact){
     +'<span class="attempt-tip">Last score: '+label+'</span>'
     +'</span>';
 }
+// Writes the history list; if the browser storage is full it first drops the heavy AI text of the OLDEST
+// entries (keeping their scores), then the oldest entries themselves — so the newest result is never lost.
+function safeSetProgress(list){
+  for(let attempt=0;attempt<4;attempt++){
+    try{localStorage.setItem(PROG_KEY,JSON.stringify(list));return true;}catch(e){}
+    try{localStorage.removeItem('dpt_eval_cache');}catch(e){}
+    try{localStorage.setItem(PROG_KEY,JSON.stringify(list));return true;}catch(e){}
+    if(attempt<2){list.forEach(function(en,i){if(i>=25){delete en.aiResult;delete en.answerFull;}});}
+    else list.length=Math.max(5,Math.floor(list.length/2));
+  }
+  console.warn('Could not save progress: browser storage is full');
+  return false;
+}
 function saveProgress(entry){
   const list = getProgress();
   entry.id = entry.id || (Date.now()+'_'+Math.random().toString(36).slice(2,9));
@@ -5264,7 +5331,7 @@ function saveProgress(entry){
   entry.ownerUid = (window.FB && window.FB.auth.currentUser) ? window.FB.auth.currentUser.uid : entry.ownerUid || null;
   list.unshift(entry);
   if(list.length > 200) list.length = 200;
-  localStorage.setItem(PROG_KEY, JSON.stringify(list));
+  safeSetProgress(list);
   updateProgCard();
   cloudSaveProgress(entry);
   return entry.id;
