@@ -568,7 +568,7 @@
     },
     {
       "id": "q_precis_4",
-      "examId": "sbi_po",
+      "examId": "exam_1796830158877",
       "type": "precis",
       "text": "",
       "modelAnswer": "",
@@ -577,7 +577,7 @@
       "marks": 10,
       "difficulty": "easy",
       "active": true,
-      "mockNo": null,
+      "mockNo": 1,
       "productIds": [
         "NICLAO"
       ]
@@ -3322,7 +3322,7 @@
       "marks": 10,
       "difficulty": "medium",
       "active": true,
-      "mockNo": null,
+      "mockNo": 1,
       "productIds": [
         "NICLAO"
       ]
@@ -3566,6 +3566,24 @@
       "productIds": [
         "NICLAO"
       ]
+    },
+    {
+      "id": "q_1797020405239_64",
+      "examId": "exam_1796830158877",
+      "type": "comprehension",
+      "text": "",
+      "modelAnswer": "",
+      "label": "17 Read the passage and answer the questions that follow in your own words.",
+      "wordLimit": "150 words (30-40 words per answer)",
+      "marks": 10,
+      "difficulty": "medium",
+      "active": true,
+      "mockNo": 1,
+      "productIds": [
+        "IBPSPO",
+        "IBPSSO",
+        "NICLAO"
+      ]
     }
   ],
   "typingParas": [
@@ -3749,6 +3767,17 @@
       "status": "active",
       "productIds": [
         "IBPSPO"
+      ]
+    },
+    {
+      "id": "exam_1796830158877_mock_1",
+      "examId": "exam_1796830158877",
+      "mockNo": 1,
+      "title": "Mock 01",
+      "active": true,
+      "status": "active",
+      "productIds": [
+        "NICLAO"
       ]
     }
   ],
