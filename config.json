@@ -1385,23 +1385,6 @@
       "productIds": []
     },
     {
-      "id": "q_1789466342083",
-      "examId": "exam_1796830158877",
-      "type": "essay",
-      "text": "",
-      "modelAnswer": "",
-      "label": "Social Media: Empowering the People or Polarising the Polity?",
-      "wordLimit": "250-300 words",
-      "marks": 15,
-      "difficulty": "medium",
-      "active": true,
-      "mockNo": 1,
-      "productIds": [
-        "IBPSPO",
-        "IBPSSO"
-      ]
-    },
-    {
       "id": "q_1789466468350",
       "examId": "ibps_po",
       "type": "essay",
@@ -3128,22 +3111,6 @@
       "text": "",
       "modelAnswer": "",
       "label": "Insurance Awareness in Rural India",
-      "wordLimit": "250",
-      "marks": 10,
-      "difficulty": "medium",
-      "active": true,
-      "mockNo": null,
-      "productIds": [
-        "NICLAO"
-      ]
-    },
-    {
-      "id": "q_1797015050872",
-      "examId": "sbi_po",
-      "type": "essay",
-      "text": "",
-      "modelAnswer": "",
-      "label": "Role of Insurance in Economic Development",
       "wordLimit": "250",
       "marks": 10,
       "difficulty": "medium",
@@ -5835,7 +5802,7 @@
       "image": "https://i.postimg.cc/pdnWnpHq/609-by-334-02-Should-You-Get-Health-Insurance-Apart-from-You.jpg",
       "body": "Health is one of the most valuable assets in human life. However, medical treatment has become increasingly expensive in India. A sudden illness, accident or serious disease can put a heavy financial burden on a family. In such situations, health insurance plays an important role in providing financial security.\n\nHealth insurance is an agreement between an individual and an insurance company in which the company covers medical expenses in return for a regular premium. It helps people manage the cost of hospitalisation, medicines, surgeries and other medical services. Thus, people do not have to depend entirely on their savings during medical emergencies.\n\nIn India, many families still struggle to afford quality healthcare. Health insurance makes medical facilities more accessible, especially for middle-class and low-income families. It also encourages people to seek timely medical treatment instead of ignoring health problems due to a lack of money. Moreover, government initiatives such as Ayushman Bharat aim to provide health coverage to economically weaker sections of society.\n\nAnother important benefit of health insurance is that it reduces financial stress during difficult times. Some policies also cover preventive health check-ups, which encourage people to take better care of their health. However, people should carefully compare different policies and understand their terms and conditions before purchasing one.\n\nDespite its benefits, awareness about health insurance remains limited in many parts of India. People must understand that health insurance is not an unnecessary expense but an important investment in their future.\n\nIn conclusion, health insurance is essential for building a financially secure and healthy society. Every individual should consider having suitable health insurance to protect themselves and their families from unexpected medical expenses.",
       "structure": [],
-      "practiceQuestionId": null,
+      "practiceQuestionId": "q_1797016028438",
       "active": true
     },
     {
@@ -5846,7 +5813,7 @@
       "image": "https://i.postimg.cc/QCgVKVcn/1-j-Qhvz-Hkr9u9WHEHx-Qk010g.jpg",
       "body": "Financial inclusion means providing affordable financial services to every section of society, especially poor and weaker sections. It ensures that everyone has access to banking, savings, loans and insurance facilities. In this regard, insurance plays an important role in making financial inclusion successful.\n\nInsurance provides financial protection against unexpected events such as illness, accidents, death and natural disasters. Many poor families do not have enough savings to deal with such situations. As a result, they may fall into debt or poverty. Insurance helps them manage these risks by providing financial support during difficult times.\n\nIn India, the government has introduced several schemes to make insurance available to common people. The Pradhan Mantri Jeevan Jyoti Bima Yojana provides life insurance, while the Pradhan Mantri Suraksha Bima Yojana offers accident insurance at a low premium. Similarly, the Ayushman Bharat scheme provides health insurance coverage to eligible families. These schemes help economically weaker sections get financial protection at an affordable cost.\n\nInsurance also encourages people to become a part of the formal financial system. It creates awareness about financial planning and promotes a habit of saving for the future. Moreover, digital services and bank-linked insurance schemes have made insurance services more accessible, particularly in rural areas.\n\nHowever, many people are still unaware of insurance benefits. Lack of financial literacy, low income and limited access to services remain major challenges.\n\nIn conclusion, insurance is an essential part of financial inclusion. It protects people from financial risks and helps them live with greater security. The government, banks and insurance companies must work together to increase awareness and make insurance affordable and accessible to all. **True financial inclusion is possible only when every individual has access to financial protection.",
       "structure": [],
-      "practiceQuestionId": null,
+      "practiceQuestionId": "q_1797016104772",
       "active": true
     },
     {
@@ -5857,7 +5824,7 @@
       "image": "https://i.postimg.cc/0jtGKtYS/20-58-08-485-1280.webp",
       "body": "Life insurance plays an important role in protecting families from financial difficulties. Life is uncertain, and no one knows what may happen in the future. Therefore, it is important to make proper financial arrangements to protect our loved ones. Life insurance is one such arrangement that provides financial security to families in difficult times.\n\nThe main purpose of life insurance is to provide financial support to the family after the death of the earning member. In such a situation, the family may face problems in managing daily expenses, paying school fees, clearing loans and meeting other financial needs. The money received from a life insurance policy can help the family manage these expenses and maintain its standard of living.\n\nLife insurance also helps people plan for their future goals. Some policies offer savings and investment benefits along with insurance protection. These benefits can help families save money for children's education, marriage and retirement. Moreover, having life insurance gives people peace of mind because they know that their family will have financial support even in their absence.\n\nIn India, awareness about life insurance is increasing, but many people still do not understand its importance. Some people consider it an unnecessary expense, while others delay buying a policy. However, choosing a suitable life insurance policy at an early age can be beneficial because premiums are generally lower.\n\nIn conclusion, life insurance is not just a financial product but also a way of showing responsibility towards our family. Every earning member should consider having adequate life insurance to protect their loved ones. It helps families face unexpected situations with greater financial confidence and security.",
       "structure": [],
-      "practiceQuestionId": null,
+      "practiceQuestionId": "q_1797012544776",
       "active": true
     },
     {
@@ -5868,7 +5835,7 @@
       "image": "https://i.postimg.cc/J0JDMPT5/20260413074107-image.jpg",
       "body": "Insurance awareness in rural India is important for the financial security and overall development of the country. A large part of India's population lives in villages, where people often depend on agriculture, small businesses and daily wages for their livelihood. They face several risks, such as crop failure, natural disasters, accidents and health emergencies. Insurance can help them deal with such unexpected situations.\n\nHowever, many people in rural areas are still unaware of the benefits of insurance. Some consider it an unnecessary expense, while others do not understand how insurance policies work. As a result, they often depend on loans or their savings during emergencies, which can create a financial burden on their families.\n\nThe government has introduced several schemes to increase insurance coverage in rural areas. Schemes such as Pradhan Mantri Fasal Bima Yojana, Pradhan Mantri Jeevan Jyoti Bima Yojana and Pradhan Mantri Suraksha Bima Yojana aim to provide financial protection to farmers and common citizens at affordable rates.\n\nTo improve insurance awareness, banks, insurance companies and government agencies must work together. Financial literacy programmes should be organised in villages. Local authorities, self-help groups and banking correspondents can also educate people about different insurance products. Information should be provided in simple local languages so that everyone can understand it.\n\nIn conclusion, insurance awareness is essential for building a financially secure rural India. It not only protects families from financial difficulties but also promotes economic stability. Greater awareness, easy access and affordable insurance services can help rural people lead a safer and more secure life.",
       "structure": [],
-      "practiceQuestionId": null,
+      "practiceQuestionId": "q_1797012632871",
       "active": true
     },
     {
@@ -5879,7 +5846,7 @@
       "image": "https://i.postimg.cc/hvggQsDg/growth-global-24877-49249.avif",
       "body": "Insurance plays an important role in the economic development of a country. It provides financial protection to individuals, businesses and industries against unexpected losses. It also helps people manage risks and gives them confidence to invest in different activities.\n\nOne of the major roles of insurance is to provide financial security. Life insurance protects families against financial difficulties after the death of an earning member, while health insurance helps people manage the high cost of medical treatment. Similarly, crop insurance protects farmers from losses caused by natural disasters such as floods, droughts and heavy rainfall.\n\nInsurance also supports business growth. Businesses face several risks, including fire, accidents, theft and natural disasters. Insurance reduces the financial burden of such losses and encourages entrepreneurs to start new businesses. It also helps industries expand their operations without fear of unexpected financial damage.\n\nAnother important contribution of insurance is that it encourages savings and investment. Insurance companies collect premiums from people and invest these funds in government securities, infrastructure projects and other productive activities. In this way, insurance helps mobilise savings and provides funds for economic development.\n\nMoreover, insurance creates employment opportunities in sectors such as banking, finance, healthcare and insurance services. It also supports financial inclusion by providing affordable insurance products to people from different income groups.\n\nHowever, low awareness, high premiums and limited access to insurance services remain major challenges in India. The government and insurance companies should work together to increase awareness and make insurance more affordable and accessible.\n\nIn conclusion, insurance is not just a tool for financial protection; it is also an important driver of economic growth. A strong insurance sector can help build a financially secure, stable and developed economy.",
       "structure": [],
-      "practiceQuestionId": null,
+      "practiceQuestionId": "q_1797016177154",
       "active": true
     },
     {
@@ -5890,7 +5857,7 @@
       "image": "https://i.postimg.cc/wvjQx8JM/25-Apr-2023-Top-general-insurance-companies-in-India-13.png",
       "body": "The insurance sector plays an important role in the economic development of a country. It provides financial protection to individuals and businesses against unexpected risks. In India, the insurance sector has grown significantly over the years. However, it still faces several challenges that affect its growth and development.\n\nOne of the biggest challenges is the **low level of insurance awareness** among people. Many individuals, especially in rural areas, do not understand the importance of insurance. As a result, a large section of the population remains uninsured. Another major challenge is the **high cost of insurance policies**, which makes them difficult to afford for people with low incomes.\n\nThe sector also faces problems related to **mis-selling and lack of transparency**. Some agents provide incorrect information or hide important policy conditions to achieve their sales targets. This reduces public trust in insurance companies. Moreover, the complicated claim settlement process and delays in receiving payments create difficulties for policyholders.\n\nAnother concern is the **lack of proper infrastructure and skilled employees**, particularly in rural and remote areas. Insurance companies also face increasing competition, rising operational costs and the growing threat of online fraud and cyberattacks.\n\nTo overcome these challenges, the government and insurance companies must work together. They should increase public awareness, simplify policy documents, improve claim settlement services and use technology to reach more people. Strict rules should also be implemented to prevent fraud and mis-selling.\n\nIn conclusion, the Indian insurance sector has great potential, but several challenges need to be addressed. A transparent, affordable and customer-friendly insurance system can help achieve the goal of providing insurance protection to every citizen.",
       "structure": [],
-      "practiceQuestionId": null,
+      "practiceQuestionId": "q_1797016227492",
       "active": true
     },
     {
