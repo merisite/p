@@ -5534,14 +5534,14 @@ function renderAccountSubscription(){
     const name=p?(p.name||pid):pid;
     const v=productValidity(pid);
     let badge='<span style="color:var(--green);font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;flex-shrink:0">Active</span>';
-    let line='Lifetime access',lcol='var(--t2)';
+    let line=v.days>0?(v.days+'-day course · start date not recorded yet'):'Lifetime access',lcol='var(--t2)';
     if(v.until){
       const left=Math.max(0,Math.ceil((v.until-Date.now())/86400000));
       if(v.expired){
         badge='<span style="color:var(--red);font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;flex-shrink:0">Expired</span>';
-        line='Expired on '+fmtValidDate(v.until);lcol='var(--red)';
+        line=v.days+'-day course · expired on '+fmtValidDate(v.until);lcol='var(--red)';
       }else{
-        line='Valid till '+fmtValidDate(v.until)+' · '+left+' day'+(left===1?'':'s')+' left';
+        line=v.days+'-day course · started '+fmtValidDate(v.until-v.days*86400000)+' · valid till '+fmtValidDate(v.until)+' · '+left+' day'+(left===1?'':'s')+' left';
         if(left<=7)lcol='var(--amber)';
       }
     }
