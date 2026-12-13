@@ -42,16 +42,22 @@
     "practiceOrder": [
       "quiz",
       "essaylib",
-      "sec:essay",
+      "niclessays",
       "exess:exam_1796830158877",
       "sec:precis",
       "sec:comprehension",
+      "sec:essay",
       "typing",
       "so",
       "sec:email",
       "sec:situation",
       "sec:report"
-    ]
+    ],
+    "practiceCardText": {
+      "niclessays": {
+        "desc": "Library"
+      }
+    }
   },
   "sectionTypes": [
     {
