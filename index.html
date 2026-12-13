@@ -1191,7 +1191,7 @@ header .h-brand:hover{background:var(--brut-tint);}
   <div class="sec-divider"></div>
   <div class="sec-lbl" style="display:flex;align-items:center;justify-content:space-between">
     <span style="display:inline-flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>Essay Library</span>
-    <span onclick="showS('essays');renderEssayLibrary()" style="font-size:.74rem;color:var(--accent);font-weight:600;cursor:pointer;text-transform:none;letter-spacing:0">Browse All →</span>
+    <span onclick="_esTag=null;showS('essays');renderEssayLibrary()" style="font-size:.74rem;color:var(--accent);font-weight:600;cursor:pointer;text-transform:none;letter-spacing:0">Browse All →</span>
   </div>
   <div id="home-essay-cards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:26px"></div>
   <div class="sec-divider"></div>
@@ -1202,7 +1202,7 @@ header .h-brand:hover{background:var(--brut-tint);}
       <div class="hc-title" id="typ-card-t">Typing Speed Test</div>
       <div class="hc-desc" id="typ-card-d">Check your WPM and accuracy with a countdown timer</div>
     </div>
-    <div class="hcard" onclick="showS('essays');renderEssayLibrary()">
+    <div class="hcard" onclick="_esTag=null;showS('essays');renderEssayLibrary()">
       <div class="hc-icon" style="background:var(--adim);border-color:var(--aborder);color:var(--accent)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
       <div class="hc-title">Essay Library</div>
       <div class="hc-desc">Browse model essays by topic — read free, practice writing your own</div>
@@ -1233,7 +1233,7 @@ header .h-brand:hover{background:var(--brut-tint);}
     <button class="back-btn" onclick="showS('home')"><svg width="13" height="13" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Back to Home</button>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:3px">
       <div style="font-size:1rem;font-weight:700" id="qs-head">SBI PO Mains 2026</div>
-      <span id="qs-essay-link" onclick="showS('essays');renderEssayLibrary()" style="display:none;font-size:.72rem;color:var(--accent);font-weight:600;cursor:pointer;white-space:nowrap">Need inspiration? Browse our Essay Library →</span>
+      <span id="qs-essay-link" onclick="_esTag=null;showS('essays');renderEssayLibrary()" style="display:none;font-size:.72rem;color:var(--accent);font-weight:600;cursor:pointer;white-space:nowrap">Need inspiration? Browse our Essay Library →</span>
     </div>
     <div style="color:var(--t2);font-size:.78rem;margin-bottom:16px" id="qs-sub">Select a section and question</div>
     <div class="sec-tabs" id="sec-tabs"></div>
@@ -2115,7 +2115,7 @@ function renderHome(){
       <div class="hc-desc">${s.wordLimit} &middot; ${s.marks} marks</div>
     </div>`);
   const essayLibCardHTML=`
-    <div class="hcard" onclick="showS('essays');renderEssayLibrary()" style="border-color:var(--aborder);background:var(--adim)">
+    <div class="hcard" onclick="_esTag=null;showS('essays');renderEssayLibrary()" style="border-color:var(--aborder);background:var(--adim)">
       <div class="hc-icon" style="background:var(--adim);border-color:var(--aborder);color:var(--accent)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
       <div class="hc-title">Essay Library</div>
       <div class="hc-desc">Browse model essays by topic — read free, get inspired</div>
@@ -2123,6 +2123,11 @@ function renderHome(){
   const cardMap={};
   allSections.forEach((sec,i)=>{cardMap['sec:'+sec.id]=sectionCardsArr[i];});
   cardMap.essaylib=essayLibCardHTML;
+  cardMap.niclessays=`<div class="hcard" onclick="goNiclEssays()">
+    <div class="hc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+    <div class="hc-title">NICL AO essays</div>
+    <div class="hc-desc">All insurance-category essays from the Essay Library in one place</div>
+  </div>`;
   activeExams.forEach(function(ex){
     const ec=exEssayCfg(ex);
     if(ec.enabled)cardMap["exess:"+ex.id]=`<div class="hcard" onclick="goExEssay('${ex.id}')">
@@ -2148,11 +2153,19 @@ function renderHome(){
   cardMap.typing=typingCardHTML;cardMap.quiz=computerQuizCardHTML;
   // Order: set from the admin panel (Section Types -> Practice card order); any card not listed there keeps its default place.
   const exessKeys=Object.keys(cardMap).filter(k=>k.indexOf("exess:")===0);
-  const defaultOrder=["quiz","essaylib","so"].concat(exessKeys,["sec:essay","sec:precis","sec:comprehension","typing","sec:email","sec:situation","sec:report"],allSections.map(x=>"sec:"+x.id),["typing"]);
+  const defaultOrder=["quiz","essaylib","niclessays","so"].concat(exessKeys,["sec:essay","sec:precis","sec:comprehension","typing","sec:email","sec:situation","sec:report"],allSections.map(x=>"sec:"+x.id),["typing"]);
   const saved=Array.isArray(cfg.practiceOrder)?cfg.practiceOrder:[];
   const seen={},finalOrder=[];
   saved.concat(defaultOrder).forEach(k=>{if(cardMap[k]&&!seen[k]){seen[k]=1;finalOrder.push(k);}});
-  document.getElementById("sec-practice-cards").innerHTML=finalOrder.map(k=>cardMap[k]).join("");
+  // Admin can rename any card (title and description) from Section Types -> Practice card order.
+  const ov=cfg.practiceCardText||{};
+  const withText=function(k,html){
+    const o=ov[k];if(!o)return html;
+    if(o.title)html=html.replace(/(<div class="hc-title"[^>]*>)[^<]*/,function(m,a){return a+escapeHTML(o.title)+(/<div class="hc-title"[^>]*>[^<]*<span/.test(html)?" ":"");});
+    if(o.desc)html=html.replace(/(<div class="hc-desc"[^>]*>)[^<]*/,function(m,a){return a+escapeHTML(o.desc);});
+    return html;
+  };
+  document.getElementById("sec-practice-cards").innerHTML=finalOrder.map(k=>withText(k,cardMap[k])).join("");
 }
 function goSec(t,opts){_exEssFrom=null;renderQS(t);showS("qselect",{skipHash:opts&&opts.skipHash,hash:"qselect-"+t});}
 
@@ -2166,7 +2179,7 @@ function renderFeaturedEssays(){
   if(!el)return;
   if(!essays.length){el.innerHTML='';return;}
   el.innerHTML=essays.map(e=>`
-    <div onclick="showS('essays');renderEssayLibrary();selectEssay('${e.id}')" style="cursor:pointer;background:var(--bg2);border:1px solid var(--b);border-radius:var(--r);overflow:hidden">
+    <div onclick="_esTag=null;showS('essays');renderEssayLibrary();selectEssay('${e.id}')" style="cursor:pointer;background:var(--bg2);border:1px solid var(--b);border-radius:var(--r);overflow:hidden">
       ${e.image?`<img src="${escapeHTML(e.image)}" style="width:100%;height:100px;object-fit:cover;display:block"/>`:`<div style="width:100%;height:100px;background:var(--adim)"></div>`}
       <div style="padding:10px 12px">
         <div style="font-size:.6rem;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.04em">${escapeHTML(e.category||'')}</div>
@@ -2174,12 +2187,18 @@ function renderFeaturedEssays(){
       </div>
     </div>`).join('');
 }
+var _esTag=null; // when set (e.g. "insurance"), the Essay Library only shows essays whose category or tags match
+function esMatchesTag(e,tag){const t=String(tag||'').toLowerCase();if(!t)return true;return String(e.category||'').toLowerCase().indexOf(t)>-1||(e.tags||[]).some(function(x){return String(x).toLowerCase().indexOf(t)>-1;});}
+function goNiclEssays(){_esTag='insurance';_esCategory='all';_esSelectedId=null;showS('essays');renderEssayLibrary();}
 let _esSelectedId=null;
 let _esCategory='all';
 let _esViewMode='essay'; // 'essay' | 'breakdown'
 function renderEssayLibrary(){
   const d=D();
-  const essays=(d.essays||[]).filter(e=>e.active!==false);
+  const hd=document.querySelector('#essays .ph-ti'),sb=document.querySelector('#essays .ph-su');
+  if(hd)hd.textContent=_esTag?'NICL AO essays':'Essay Library';
+  if(sb)sb.textContent=_esTag?'All insurance-category essays — read free, then practise writing your own.':'Browse model essays by topic — free to read, practice writing your own anytime.';
+  const essays=(d.essays||[]).filter(e=>e.active!==false&&(!_esTag||esMatchesTag(e,_esTag)));
   const cats=Array.from(new Set(essays.map(e=>e.category).filter(Boolean)));
   document.getElementById('es-cat-pills').innerHTML=
     `<button class="chip-btn ${_esCategory==='all'?'on':''}" onclick="setEsCategory('all')">All</button>`+
@@ -2193,10 +2212,11 @@ function filterEssays(){
   const d=D();
   const q=(document.getElementById('es-search').value||'').toLowerCase().trim();
   const essays=(d.essays||[]).filter(e=>e.active!==false)
+    .filter(e=>!_esTag||esMatchesTag(e,_esTag))
     .filter(e=>_esCategory==='all'||e.category===_esCategory)
     .filter(e=>!q||(e.title||'').toLowerCase().includes(q)||(e.tags||[]).join(' ').toLowerCase().includes(q)||(e.category||'').toLowerCase().includes(q));
   const listEl=document.getElementById('es-list');
-  if(!essays.length){listEl.innerHTML='<div style="color:var(--t2);font-size:.82rem;padding:16px 4px">No essays found.</div>';return;}
+  if(!essays.length){listEl.innerHTML='<div style="color:var(--t2);font-size:.82rem;padding:16px 4px">'+(_esTag?'No insurance essays yet. Tag an essay with "Insurance" in the admin and it will appear here.':'No essays found.')+'</div>';return;}
   listEl.innerHTML=essays.map(e=>{
     const isSelected=_esSelectedId===e.id;
     return `<div class="q-item" onclick="selectEssay('${e.id}')" style="flex-direction:row;align-items:center;gap:10px;padding:10px;${isSelected?'border-color:var(--aborder);background:var(--adim)':''}">
