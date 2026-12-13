@@ -1948,13 +1948,13 @@ function exeSet(id,field,val){
 }
 
 // ── PRACTICE CARD ORDER ──
-const PCO_DEFAULT=['quiz','essaylib','so','sec:essay','sec:precis','sec:comprehension','typing','sec:email','sec:situation','sec:report'];
+const PCO_DEFAULT=['quiz','essaylib','niclessays','so','sec:essay','sec:precis','sec:comprehension','typing','sec:email','sec:situation','sec:report'];
 function pcoAll(){
-  const d=D(),names={quiz:'Computer Quiz Course',essaylib:'Essay Library',so:'Essay Writing (IBPS SO)',typing:'Typing Speed Test'};
+  const d=D(),names={quiz:'Computer Quiz Course',essaylib:'Essay Library',niclessays:'NICL AO essays',so:'Essay Writing (IBPS SO)',typing:'Typing Speed Test'};
   (d.sectionTypes||[]).forEach(function(x){names['sec:'+x.id]=x.name;});
   const exKeys=[];(d.exams||[]).forEach(function(e){if(e.essayCard&&e.essayCard.enabled){names['exess:'+e.id]=e.essayCard.title||('Essay Writing ('+e.name+')');exKeys.push('exess:'+e.id);}});
   const saved=Array.isArray((d.siteSettings||{}).practiceOrder)?d.siteSettings.practiceOrder:[];
-  const defs=['quiz','essaylib','so'].concat(exKeys,PCO_DEFAULT.slice(3)).concat((d.sectionTypes||[]).map(function(x){return 'sec:'+x.id;}));
+  const defs=['quiz','essaylib','niclessays','so'].concat(exKeys,PCO_DEFAULT.slice(4)).concat((d.sectionTypes||[]).map(function(x){return 'sec:'+x.id;}));
   const seen={},out=[];
   saved.concat(defs).forEach(function(k){if(names[k]&&!seen[k]){seen[k]=1;out.push({key:k,name:names[k]});}});
   return out;
@@ -1962,7 +1962,19 @@ function pcoAll(){
 function rPCO(){
   const el=document.getElementById('pco-list');if(!el)return;
   const list=pcoAll();
-  el.innerHTML=list.map(function(it,i){return '<div style="display:flex;align-items:center;gap:8px;padding:6px 10px;margin-bottom:5px;background:var(--bg3);border:1px solid var(--b);border-radius:var(--rs);font-size:.8rem"><span style="width:20px;color:var(--t2);font-family:\'JetBrains Mono\',monospace;font-size:.7rem">'+(i+1)+'</span><span style="flex:1;font-weight:600">'+esc(it.name)+'</span><button class="btn bo sm" '+(i===0?'disabled':'')+' onclick="pcoMove(\''+esc(it.key)+'\',-1)">&#9650;</button><button class="btn bo sm" '+(i===list.length-1?'disabled':'')+' onclick="pcoMove(\''+esc(it.key)+'\',1)">&#9660;</button></div>';}).join('');
+  const ov=((D().siteSettings||{}).practiceCardText)||{};
+  const inp='background:var(--bg2);border:1px solid var(--b);border-radius:var(--rs);padding:5px 8px;color:var(--t);font-size:.74rem;outline:none;';
+  el.innerHTML=list.map(function(it,i){const o=ov[it.key]||{};return '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;margin-bottom:5px;background:var(--bg3);border:1px solid var(--b);border-radius:var(--rs);font-size:.8rem"><span style="width:20px;color:var(--t2);font-family:\'JetBrains Mono\',monospace;font-size:.7rem">'+(i+1)+'</span><span style="flex:1;min-width:150px;font-weight:600">'+esc(it.name)+'</span><input type="text" placeholder="Card name" value="'+esc(o.title||'')+'" onchange="pcoText(\''+esc(it.key)+'\',\'title\',this.value)" style="'+inp+'width:170px"/><input type="text" placeholder="Card description" value="'+esc(o.desc||'')+'" onchange="pcoText(\''+esc(it.key)+'\',\'desc\',this.value)" style="'+inp+'width:220px"/><button class="btn bo sm" '+(i===0?'disabled':'')+' onclick="pcoMove(\''+esc(it.key)+'\',-1)">&#9650;</button><button class="btn bo sm" '+(i===list.length-1?'disabled':'')+' onclick="pcoMove(\''+esc(it.key)+'\',1)">&#9660;</button></div>';}).join('');
+}
+function pcoText(key,field,val){
+  const d=D();d.siteSettings=d.siteSettings||{};
+  const all=Object.assign({},d.siteSettings.practiceCardText||{});
+  const o=Object.assign({},all[key]||{});
+  val=String(val||'').trim();
+  if(val)o[field]=val;else delete o[field];
+  if(o.title||o.desc)all[key]=o;else delete all[key];
+  d.siteSettings.practiceCardText=all;SD(d);
+  t('Saved. Leave a box empty to use the original text. Press Publish.','ok');
 }
 function pcoMove(key,dir){
   const keys=pcoAll().map(function(x){return x.key;}),i=keys.indexOf(key),j=i+dir;
