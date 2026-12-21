@@ -269,6 +269,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);min-heig
     <div class="sb">
       <div class="ng">Overview</div>
       <div class="ni on" data-p="dash" onclick="nav('dash')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>Dashboard</div>
+      <div class="ni" data-p="users" onclick="nav('users')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></span>Users</div>
       <div class="ng">Content</div>
       <div class="ni" data-p="qs" onclick="nav('qs')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>Questions</div>
       <div class="ni" data-p="exams" onclick="nav('exams')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span>Exams</div>
@@ -306,6 +307,17 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);min-heig
             </div>
           </div></div>
         </div>
+      </div>
+
+      <!-- USERS -->
+      <div id="pg-users" class="pg">
+        <div class="ph"><div class="ph-ey">Overview</div><div class="ph-ti">Users</div><div class="ph-su">Registered users, their subscriptions and sales. Read-only.</div></div>
+        <div class="sg" id="u-stats" style="margin-bottom:14px"></div>
+        <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+          <input id="u-search" placeholder="Search by name or email" oninput="rUsersTable()" style="flex:1;min-width:160px;background:var(--bg3);border:1px solid var(--b);border-radius:var(--rs);padding:7px 11px;color:var(--t);font-size:.78rem;outline:none;font-family:'Inter',sans-serif">
+          <button class="btn bo" onclick="loadUsers(true)">Refresh</button>
+        </div>
+        <div id="u-list"></div>
       </div>
 
       <!-- QUESTIONS -->
@@ -1503,7 +1515,7 @@ function toggleTheme(){
 
 // ── NAV ──
 function nav(p){document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.ni').forEach(x=>x.classList.remove('on'));document.getElementById('pg-'+p).classList.add('on');document.querySelector(`[data-p="${p}"]`).classList.add('on');rp(p);}
-function rp(p){if(p==='dash')rDash();if(p==='qs')rQP();if(p==='exams')rExams();if(p==='mocks')renderMocks();if(p==='secs')rSecs();if(p==='typing')rTypingParas();if(p==='timing')rTiming();if(p==='appear')rAppear();if(p==='content')rContent();if(p==='cfg')rCfg();if(p==='notice')rNotice();if(p==='so')rSO();if(p==='livetracker')rLiveTracker();if(p==='offers')rOffers();if(p==='platforms')rPlatforms();if(p==='essays')renderEssayList();if(p==='quizcourse'){renderQuizAdmin();qzTab(_qzTab,_qzAdd);}}
+function rp(p){if(p==='dash')rDash();if(p==='users')loadUsers();if(p==='qs')rQP();if(p==='exams')rExams();if(p==='mocks')renderMocks();if(p==='secs')rSecs();if(p==='typing')rTypingParas();if(p==='timing')rTiming();if(p==='appear')rAppear();if(p==='content')rContent();if(p==='cfg')rCfg();if(p==='notice')rNotice();if(p==='so')rSO();if(p==='livetracker')rLiveTracker();if(p==='offers')rOffers();if(p==='platforms')rPlatforms();if(p==='essays')renderEssayList();if(p==='quizcourse'){renderQuizAdmin();qzTab(_qzTab,_qzAdd);}}
 
 // ── LIVE TRACKER ──
 function rLiveTracker(){
@@ -2786,6 +2798,110 @@ function deletePlatformPreset(idx){
 function om(id){document.getElementById(id).classList.add('op');}
 function cm(id){document.getElementById(id).classList.remove('op');}
 document.addEventListener('click',e=>{if(e.target.classList.contains('ov'))e.target.classList.remove('op');});
+
+// ── USERS (phase 2, read-only) ──
+// Reads users + processedPayments + products. Needs Firestore rules allowing
+// the admin account to read users and processedPayments; until those rules are
+// published this page shows a clear message instead of breaking.
+let _usersData=null;
+function _uMs(v){
+  if(!v)return null;
+  if(typeof v==='number')return v;
+  if(typeof v==='string'){const t=Date.parse(v);return isNaN(t)?null:t;}
+  if(typeof v.toMillis==='function')return v.toMillis();
+  if(v.seconds!=null)return v.seconds*1000;
+  return null;
+}
+function _uDate(ms){return ms?new Date(ms).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'}):'—';}
+function _uEsc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function _uMoney(paise){return '₹'+Math.round((Number(paise)||0)/100).toLocaleString('en-IN');}
+async function loadUsers(force){
+  const el=document.getElementById('u-list');
+  if(!el)return;
+  if(_usersData&&!force){rUsersStats();rUsersTable();return;}
+  if(!isAdminUser()){el.innerHTML='<div class="card"><div class="cb" style="color:var(--t2);font-size:.8rem;padding:12px">Sign in with the admin Google account to see users.</div></div>';return;}
+  el.innerHTML='<div class="card"><div class="cb" style="color:var(--t2);font-size:.8rem;padding:12px">Loading users…</div></div>';
+  try{
+    const [uSnap,pSnap,prSnap]=await Promise.all([
+      window.FB.getDocs(window.FB.collection(window.FB.db,'users')),
+      window.FB.getDocs(window.FB.collection(window.FB.db,'processedPayments')),
+      window.FB.getDocs(window.FB.collection(window.FB.db,'products'))
+    ]);
+    const products={};prSnap.forEach(function(d){products[d.id]=Object.assign({id:d.id},d.data());});
+    const payments=[];pSnap.forEach(function(d){payments.push(Object.assign({id:d.id},d.data()));});
+    const users=[];uSnap.forEach(function(d){users.push(Object.assign({uid:d.id},d.data()));});
+    _usersData={users:users,payments:payments,products:products};
+    rUsersStats();rUsersTable();
+  }catch(e){
+    console.warn('Could not load users',e);
+    el.innerHTML='<div class="card"><div class="cb" style="color:var(--t2);font-size:.8rem;padding:12px;line-height:1.6">Users could not be loaded. If this is the first time, the Firestore rules that let the admin read <b>users</b> and <b>processedPayments</b> still need to be published in the Firebase console. Nothing is broken — publish those rules and press Refresh.</div></div>';
+    document.getElementById('u-stats').innerHTML='';
+  }
+}
+function rUsersStats(){
+  const el=document.getElementById('u-stats');if(!el||!_usersData)return;
+  const now=new Date();
+  const ist=function(d){return new Date(d.toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));};
+  const nIst=ist(now);
+  let todayN=0,todayAmt=0,monthN=0,monthAmt=0;
+  _usersData.payments.forEach(function(pay){
+    const ms=_uMs(pay.processedAt);if(!ms)return;
+    const d=ist(new Date(ms));
+    const amt=(_usersData.products[pay.productId]||{}).amount||0;
+    if(d.getFullYear()===nIst.getFullYear()&&d.getMonth()===nIst.getMonth()){
+      monthN++;monthAmt+=amt;
+      if(d.getDate()===nIst.getDate()){todayN++;todayAmt+=amt;}
+    }
+  });
+  const card=function(label,val,sub){
+    return '<div class="card"><div class="cb" style="padding:14px"><div style="font-size:.64rem;color:var(--t2);font-weight:700;text-transform:uppercase;letter-spacing:.05em">'+label+'</div>'
+      +'<div style="font-size:1.25rem;font-weight:800;color:var(--t);margin-top:4px">'+val+'</div>'
+      +'<div style="font-size:.7rem;color:var(--t2);margin-top:2px">'+sub+'</div></div></div>';
+  };
+  el.innerHTML=card('Total users',_usersData.users.length,'registered accounts')
+    +card('Sales today',todayN,_uMoney(todayAmt))
+    +card('Sales this month',monthN,_uMoney(monthAmt))
+    +card('All payments',_usersData.payments.length,'recorded orders');
+}
+function rUsersTable(){
+  const el=document.getElementById('u-list');if(!el||!_usersData)return;
+  const q=(document.getElementById('u-search').value||'').trim().toLowerCase();
+  const payByUid={};
+  _usersData.payments.forEach(function(pay){(payByUid[pay.uid]=payByUid[pay.uid]||[]).push(pay);});
+  let rows=_usersData.users.slice();
+  rows.sort(function(a,b){return (_uMs(b.createdAt)||0)-(_uMs(a.createdAt)||0);});
+  if(q)rows=rows.filter(function(u){
+    return (u.name||'').toLowerCase().indexOf(q)!==-1||(u.email||'').toLowerCase().indexOf(q)!==-1;
+  });
+  if(!rows.length){el.innerHTML='<div class="card"><div class="cb" style="color:var(--t2);font-size:.8rem;padding:12px">No users found.</div></div>';return;}
+  const body=rows.map(function(u){
+    const pays=(payByUid[u.uid]||[]).slice().sort(function(a,b){return (_uMs(b.processedAt)||0)-(_uMs(a.processedAt)||0);});
+    let subs;
+    if(pays.length){
+      subs=pays.map(function(pay){
+        const prod=_usersData.products[pay.productId]||{};
+        const at=_uMs(pay.processedAt);
+        const days=Number(prod.validityDays)>0?Number(prod.validityDays):0;
+        let end='lifetime';
+        if(days&&at)end=(Date.now()>at+days*86400000?'expired ':'till ')+_uDate(at+days*86400000);
+        return '<div>'+_uEsc(prod.name||pay.productId)+' · '+_uDate(at)+' · '+end+' · '+_uMoney(prod.amount)+'</div>';
+      }).join('');
+    }else if(u.purchasedProducts&&u.purchasedProducts.length){
+      subs=u.purchasedProducts.map(function(pid){
+        const prod=_usersData.products[pid]||{};
+        return '<div>'+_uEsc(prod.name||pid)+' · purchase date not recorded</div>';
+      }).join('');
+    }else{
+      subs='<span style="color:var(--t2)">No purchase</span>';
+    }
+    return '<tr><td><div style="font-weight:600">'+_uEsc(u.name||'—')+'</div><div style="font-size:.7rem;color:var(--t2)">'+_uEsc(u.email||'email not recorded yet')+'</div></td>'
+      +'<td>'+_uDate(_uMs(u.createdAt))+'</td><td style="font-size:.76rem;line-height:1.6">'+subs+'</td></tr>';
+  }).join('');
+  el.innerHTML='<div class="card" style="overflow:hidden"><div class="cb" style="padding:0"><table class="dt"><thead><tr><th>User</th><th>Joined / first seen</th><th>Subscriptions</th></tr></thead><tbody>'
+    +body+'</tbody></table></div></div>'
+    +'<div style="font-size:.7rem;color:var(--t2);margin-top:8px;line-height:1.6">Amounts use the current product price, so older sales may differ slightly. “Joined / first seen” for old users is their first login after this feature shipped.</div>';
+}
+
 function t(msg,type='ok'){const el=document.getElementById('toast');el.textContent=msg;el.className='toast '+type;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2500);}
 
 // ── ADMIN THEME & FONT ──
