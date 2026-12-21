@@ -1443,7 +1443,7 @@ let _adminInitDone=false;
 function showAdminShell(){
   document.getElementById('ls').style.display='none';
   document.getElementById('sh').style.display='block';
-  if(!_adminInitDone){_adminInitDone=true;initAdmin();}
+  if(!_adminInitDone){_adminInitDone=true;initAdmin();mergePaidQuizSetsFromFirestore();}
 }
 async function login(){
   const err=document.getElementById('lerr');
@@ -1479,6 +1479,47 @@ window.addEventListener('admin-auth-changed',function(e){
     if(err){err.textContent='This Google account is not the admin account. Sign out and use the admin account.';err.style.display='block';}
   }
 });
+
+
+// ── PHASE 3: paid quiz sets behind Firebase wall ──
+// Paid sets' questions live in paidContent/quizset_<setId>. Public config.json
+// must only ever contain stubs for them. Publish syncs full questions to
+// Firestore first, then uploads a sanitised config. If admin memory only has
+// stubs (protected copy not loaded), Firestore is left untouched.
+function _paidQuizSetNos(d){return new Set((d.quizSets||[]).filter(function(s){return s.productIds&&s.productIds.length;}).map(function(s){return s.setNo;}));}
+function _quizStub(q){const s=Object.assign({},q,{text:'',options:[],correctIndex:-1,explanation:'',productIds:['computer']});if('textHi' in s)s.textHi='';if('optionsHi' in s)s.optionsHi=[];if('explanationHi' in s)s.explanationHi='';return s;}
+function sanitiseConfigForPublish(d){
+  const paid=_paidQuizSetNos(d);const out=JSON.parse(JSON.stringify(d));
+  out.quizQuestions=(out.quizQuestions||[]).map(function(q){return (paid.has(q.setNo)||q.setNo==null)?_quizStub(q):q;});
+  return out;
+}
+async function syncPaidQuizSetsToFirestore(d){
+  const paidSets=(d.quizSets||[]).filter(function(s){return s.productIds&&s.productIds.length;});
+  for(const s of paidSets){
+    const qs=(d.quizQuestions||[]).filter(function(q){return q.setNo===s.setNo;});
+    if(!qs.length||qs.some(function(q){return !q.text;}))continue; // stubs only: never overwrite protected copy
+    const allowed=Array.from(new Set([].concat(s.productIds||[],['computer','Computer Quiz'])));
+    await window.FB.setDoc(window.FB.doc(window.FB.db,'paidContent','quizset_'+s.id),
+      {kind:'quizSet',setId:s.id,setNo:s.setNo,title:s.title,allowedProducts:allowed,questions:qs,updatedAt:Date.now()});
+  }
+}
+let _paidQuizMergeDone=false;
+async function mergePaidQuizSetsFromFirestore(){
+  if(_paidQuizMergeDone||!isAdminUser())return;_paidQuizMergeDone=true;
+  try{
+    const d=D();const paidSets=(d.quizSets||[]).filter(function(s){return s.productIds&&s.productIds.length;});
+    let changed=false;
+    for(const s of paidSets){
+      const local=(d.quizQuestions||[]).filter(function(q){return q.setNo===s.setNo;});
+      if(local.length&&local.every(function(q){return q.text;}))continue;
+      const snap=await window.FB.getDoc(window.FB.doc(window.FB.db,'paidContent','quizset_'+s.id));
+      if(!snap.exists())continue;
+      const full=(snap.data()&&snap.data().questions)||[];const byId={};full.forEach(function(q){byId[q.id]=q;});
+      d.quizQuestions=d.quizQuestions.map(function(q){return byId[q.id]||q;});changed=true;
+    }
+    if(changed){SD(d);if(typeof rp==='function')rp(document.querySelector('.ni.on')?.dataset.p);}
+  }catch(e){console.warn('Paid quiz merge failed',e);}
+}
 
 // ── DATA ──
 function D(){try{return JSON.parse(localStorage.getItem('dpt_data'))||DD();}catch{
@@ -2203,7 +2244,7 @@ function rCfg(){const d=D(),cfg=d.siteSettings||{};document.getElementById('cfg-
 function saveCfg(){const d=D();d.siteSettings.tgLink=document.getElementById('cfg-tg').value;d.siteSettings.tgText=document.getElementById('cfg-tgt').value;d.siteSettings.apiProxy=document.getElementById('cfg-proxy').value;SD(d);t('Saved','ok');}
 
 // ── DATA OPS ──
-function downloadConfig(){const blob=new Blob([JSON.stringify(D(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='config.json';a.click();t('config.json downloaded — upload it to your GitHub repo root','ok');}
+function downloadConfig(){const blob=new Blob([JSON.stringify(sanitiseConfigForPublish(D()),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='config.json';a.click();t('config.json downloaded — upload it to your GitHub repo root','ok');}
 function rOffers(){
   const d=D(),cfg=d.siteSettings||{};
   const el=document.getElementById('offers-msg-input');if(el)el.value=cfg.offersMsg||'';
@@ -2616,7 +2657,9 @@ async function publishToGitHub(){
   if(statusEl) statusEl.textContent='Publishing…';
   try{
     const data=D();
-    const content=JSON.stringify(data,null,2);
+    logPublish('Syncing paid quiz sets to protected storage…');
+    await syncPaidQuizSetsToFirestore(data);
+    const content=JSON.stringify(sanitiseConfigForPublish(data),null,2);
     const b64=btoa(unescape(encodeURIComponent(content)));
     const apiBase=`https://api.github.com/repos/${cfg.user}/${cfg.repo}/contents/config.json`;
     const headers={'Authorization':'token '+cfg.token,'Content-Type':'application/json','Accept':'application/vnd.github.v3+json'};
