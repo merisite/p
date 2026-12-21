@@ -313,6 +313,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);min-heig
       <div id="pg-users" class="pg">
         <div class="ph"><div class="ph-ey">Overview</div><div class="ph-ti">Users</div><div class="ph-su">Registered users, their subscriptions and sales. Read-only.</div></div>
         <div class="sg" id="u-stats" style="margin-bottom:14px"></div>
+        <div id="u-expiry-audit" style="margin-bottom:14px"></div>
         <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
           <input id="u-search" placeholder="Search by name or email" oninput="rUsersTable()" style="flex:1;min-width:160px;background:var(--bg3);border:1px solid var(--b);border-radius:var(--rs);padding:7px 11px;color:var(--t);font-size:.78rem;outline:none;font-family:'Inter',sans-serif">
           <button class="btn bo" onclick="loadUsers(true)">Refresh</button>
@@ -2876,7 +2877,7 @@ function _uMoney(paise){return '₹'+Math.round((Number(paise)||0)/100).toLocale
 async function loadUsers(force){
   const el=document.getElementById('u-list');
   if(!el)return;
-  if(_usersData&&!force){rUsersStats();rUsersTable();return;}
+  if(_usersData&&!force){rUsersStats();rExpiryAudit();rUsersTable();return;}
   if(!isAdminUser()){el.innerHTML='<div class="card"><div class="cb" style="color:var(--t2);font-size:.8rem;padding:12px">Sign in with the admin Google account to see users.</div></div>';return;}
   el.innerHTML='<div class="card"><div class="cb" style="color:var(--t2);font-size:.8rem;padding:12px">Loading users…</div></div>';
   try{
@@ -2889,7 +2890,7 @@ async function loadUsers(force){
     const payments=[];pSnap.forEach(function(d){payments.push(Object.assign({id:d.id},d.data()));});
     const users=[];uSnap.forEach(function(d){users.push(Object.assign({uid:d.id},d.data()));});
     _usersData={users:users,payments:payments,products:products};
-    rUsersStats();rUsersTable();
+    rUsersStats();rExpiryAudit();rUsersTable();
   }catch(e){
     console.warn('Could not load users',e);
     el.innerHTML='<div class="card"><div class="cb" style="color:var(--t2);font-size:.8rem;padding:12px;line-height:1.6">Users could not be loaded. If this is the first time, the Firestore rules that let the admin read <b>users</b> and <b>processedPayments</b> still need to be published in the Firebase console. Nothing is broken — publish those rules and press Refresh.</div></div>';
@@ -2921,6 +2922,65 @@ function rUsersStats(){
     +card('Sales this month',monthN,_uMoney(monthAmt))
     +card('All payments',_usersData.payments.length,'recorded orders');
 }
+// ── PHASE 5: expiry audit (READ-ONLY census, counts only, no personal data) ──
+// Mirrors index.html productValidity() exactly, so the numbers here are what
+// server-side enforcement would do. Writes nothing.
+function _pdType(v){
+  if(v==null)return 'missing';
+  if(typeof v==='number')return 'number';
+  if(typeof v==='string')return 'string';
+  if(typeof v.toMillis==='function'||v.seconds!=null)return 'timestamp';
+  return typeof v;
+}
+function rExpiryAudit(){
+  const el=document.getElementById('u-expiry-audit');
+  if(!el||!_usersData)return;
+  const products=_usersData.products, users=_usersData.users, payments=_usersData.payments;
+  const pids={};
+  Object.keys(products).forEach(function(id){pids[id]=true;});
+  users.forEach(function(u){(u.purchasedProducts||[]).forEach(function(id){pids[id]=true;});});
+  payments.forEach(function(pay){if(pay.productId)pids[pay.productId]=true;});
+  const payCount={}, renewals={};
+  const seen={};
+  payments.forEach(function(pay){
+    payCount[pay.productId]=(payCount[pay.productId]||0)+1;
+    const k=pay.uid+'|'+pay.productId;
+    if(seen[k])renewals[pay.productId]=(renewals[pay.productId]||0)+1;
+    seen[k]=true;
+  });
+  const rows=Object.keys(pids).sort().map(function(pid){
+    const prod=products[pid];
+    const days=(prod&&Number(prod.validityDays)>0)?Number(prod.validityDays):0;
+    let owners=0,valid=0,expired=0,noStart=0;
+    const types={};
+    users.forEach(function(u){
+      if(!(u.purchasedProducts||[]).includes(pid))return;
+      owners++;
+      const raw=(u.purchaseDates||{})[pid];
+      types[_pdType(raw)]=(types[_pdType(raw)]||0)+1;
+      if(!prod||!days){valid++;return;}
+      let at=_uMs(raw);
+      if(!at&&prod.legacyStartDate)at=Date.parse(prod.legacyStartDate+'T00:00:00+05:30');
+      if(!at){noStart++;valid++;return;}
+      if(Date.now()>at+days*86400000)expired++;else valid++;
+    });
+    const typeStr=Object.keys(types).map(function(t){return t+' '+types[t];}).join(', ')||'—';
+    const incl=(prod&&prod.includedWith&&prod.includedWith.length)?prod.includedWith.join(', '):'—';
+    const legacy=(prod&&prod.legacyStartDate)?prod.legacyStartDate:'—';
+    return '<tr><td style="font-weight:600">'+_uEsc(pid)+'</td>'
+      +'<td>'+(prod?(days?days+' days':'lifetime'):'no product doc')+'</td>'
+      +'<td>'+owners+'</td><td>'+valid+'</td><td>'+expired+'</td><td>'+noStart+'</td>'
+      +'<td style="font-size:.72rem">'+_uEsc(typeStr)+'</td>'
+      +'<td>'+_uEsc(legacy)+'</td><td style="font-size:.72rem">'+_uEsc(incl)+'</td>'
+      +'<td>'+(payCount[pid]||0)+'</td><td>'+(renewals[pid]||0)+'</td></tr>';
+  }).join('');
+  el.innerHTML='<div class="card"><div class="cb" style="padding:14px">'
+    +'<div style="font-weight:800;color:var(--t);margin-bottom:4px">Course expiry audit (read-only)</div>'
+    +'<div style="font-size:.72rem;color:var(--t2);line-height:1.6;margin-bottom:10px">Counts only — nothing is changed. “Expired” owners can still open paid content through the API today; server-side enforcement would stop exactly those. “No start date” owners are treated as lifetime, same as the website, until a legacy start date is set on the product.</div>'
+    +'<div style="overflow-x:auto"><table class="dt"><thead><tr><th>Product</th><th>Validity</th><th>Owners</th><th>Valid</th><th>Expired</th><th>No start date</th><th>purchaseDates type</th><th>Legacy start</th><th>Included with</th><th>Payments</th><th>Renewals</th></tr></thead><tbody>'
+    +rows+'</tbody></table></div></div></div>';
+}
+
 function rUsersTable(){
   const el=document.getElementById('u-list');if(!el||!_usersData)return;
   const q=(document.getElementById('u-search').value||'').trim().toLowerCase();
