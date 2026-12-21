@@ -998,7 +998,7 @@ header .h-brand:hover{background:var(--brut-tint);}
   } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
   import {
     getFirestore, doc, setDoc, getDoc, collection,
-    getDocs, serverTimestamp, deleteDoc
+    getDocs, serverTimestamp, deleteDoc, query, where
   } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
   import {
     getFunctions, httpsCallable
@@ -1025,7 +1025,7 @@ header .h-brand:hover{background:var(--brut-tint);}
     GoogleAuthProvider, signInWithPopup, signInWithRedirect,
     signInAnonymously, signOut,
     linkWithCredential, EmailAuthProvider, updateProfile,
-    doc, setDoc, getDoc, collection, getDocs, serverTimestamp, deleteDoc,
+    doc, setDoc, getDoc, collection, getDocs, serverTimestamp, deleteDoc, query, where,
     createRazorpayOrder: httpsCallable(functions, "createRazorpayOrder"),
     verifyRazorpayPayment: httpsCallable(functions, "verifyRazorpayPayment")
   };
@@ -1121,6 +1121,10 @@ header .h-brand:hover{background:var(--brut-tint);}
     <div style="border-top:1px solid var(--b);margin-bottom:10px;padding-top:10px">
       <div style="font-size:.64rem;color:var(--t2);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">My Subscription</div>
       <div id="ap-sub-list" style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px"></div>
+    </div>
+    <div style="border-top:1px solid var(--b);margin-bottom:10px;padding-top:10px">
+      <div style="font-size:.64rem;color:var(--t2);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Order History</div>
+      <div id="ap-orders" style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px"></div>
     </div>
     <a href="https://t.me/DescriptivePrep?direct" target="_blank" rel="noopener" class="btn bg" style="width:100%;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:8px;text-decoration:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>Support</a>
     <button class="btn bg" style="width:100%" onclick="doLogout()">Log out</button>
@@ -5506,6 +5510,7 @@ async function doGoogleLogin(){
     if(_pendingUnlockAfterLogin){
       const p=_pendingUnlockAfterLogin;_pendingUnlockAfterLogin=null;
       await refreshPurchasedProducts();
+          renderOrderHistory();
       const stillLocked=p.filter(function(id){ return !isProductUnlocked(id); });
       if(!stillLocked.length){
         showToast("You already have access to this — no need to buy it again!");
@@ -5578,12 +5583,84 @@ function renderAccountSubscription(){
       +'<div style="font-size:.66rem;color:'+lcol+';margin-top:3px">'+line+'</div></div>';
   }).join('');
 }
+
+// ---- Users database (phase 2): save name/email/joined on the user's own doc ----
+// Merge-write of profile fields ONLY. purchasedProducts/purchaseDates are never
+// written from the client (Firestore rules forbid it); merge setDoc leaves them
+// untouched, and the update diff then contains only the profile keys.
+let _profileCapturedFor = null;
+async function captureUserProfile(user){
+  try{
+    if(!window.FB || !user || user.isAnonymous) return;
+    if(_profileCapturedFor === user.uid) return;
+    _profileCapturedFor = user.uid;
+    const ref = window.FB.doc(window.FB.db,'users',user.uid);
+    const snap = await window.FB.getDoc(ref);
+    const cur = snap.exists() ? (snap.data()||{}) : {};
+    const patch = {};
+    if(user.displayName && cur.name !== user.displayName) patch.name = user.displayName;
+    if(user.email && cur.email !== user.email) patch.email = user.email;
+    // createdAt = first time we see this account. For old users this is their
+    // first login after this feature shipped, NOT their real join date.
+    if(!cur.createdAt) patch.createdAt = window.FB.serverTimestamp();
+    patch.lastLoginAt = window.FB.serverTimestamp();
+    await window.FB.setDoc(ref, patch, { merge:true });
+  }catch(e){ console.warn('Could not save profile',e); }
+}
+// ---- Order history: own rows from processedPayments (needs the rules addition
+// allowing a user to read payments where uid == own uid; until then this fails
+// quietly and shows the empty state). Dates: purchase = processedAt,
+// end = processedAt + product validityDays (no validityDays = lifetime).
+async function renderOrderHistory(){
+  const el=document.getElementById('ap-orders');
+  if(!el) return;
+  const user=window.FB && window.FB.auth.currentUser;
+  if(!user || user.isAnonymous){ el.innerHTML=''; return; }
+  const empty='<div style="font-size:.72rem;color:var(--t2);line-height:1.5">No orders yet.</div>';
+  try{
+    if(!_productsCache.length) await refreshProductsCache();
+    const q=window.FB.query(window.FB.collection(window.FB.db,'processedPayments'),
+      window.FB.where('uid','==',user.uid));
+    const snap=await window.FB.getDocs(q);
+    const rows=[];
+    snap.forEach(function(d){ rows.push(d.data()||{}); });
+    if(!rows.length){ el.innerHTML=empty; return; }
+    rows.sort(function(a,b){ return (_toMs(b.processedAt)||0)-(_toMs(a.processedAt)||0); });
+    el.innerHTML=rows.map(function(r){
+      const p=getProduct(r.productId);
+      const name=p?(p.name||r.productId):(r.productId||'Course');
+      const at=_toMs(r.processedAt);
+      const days=(p && Number(p.validityDays)>0)?Number(p.validityDays):0;
+      let badge='<span style="color:var(--green);font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;flex-shrink:0">Active</span>';
+      let line=at?('Purchased '+fmtValidDate(at)):'Purchase date not recorded';
+      if(days && at){
+        const until=at+days*86400000;
+        if(Date.now()>until){
+          badge='<span style="color:var(--red);font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;flex-shrink:0">Expired</span>';
+          line+=' · ended '+fmtValidDate(until);
+        }else{
+          line+=' · valid till '+fmtValidDate(until);
+        }
+      }else if(at){
+        line+=' · lifetime access';
+      }
+      return '<div style="font-size:.76rem;padding:8px 10px;border-radius:var(--rs);background:var(--bg2);border:1px solid var(--b)">'
+        +'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="color:var(--t);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+escapeHTML(name)+'</span>'+badge+'</div>'
+        +'<div style="font-size:.66rem;color:var(--t2);margin-top:3px">'+line+'</div></div>';
+    }).join('');
+  }catch(e){
+    // Rules for own-payment reads not published yet, or offline: empty state.
+    el.innerHTML=empty;
+  }
+}
 window.addEventListener('fb-auth-changed', function(e){
   const user = e.detail.user;
   updateAuthUI(user);
   if(user && !user.isAnonymous){
     if(!_priorAnonUid){ try{ _priorAnonUid = sessionStorage.getItem('dpt_prior_anon'); sessionStorage.removeItem('dpt_prior_anon'); }catch(e){} }
     mergeLocalAndCloud(user.uid, _priorAnonUid);
+    captureUserProfile(user);
+    renderOrderHistory();
     _priorAnonUid = null;
     // Purchase data loads asynchronously — the currently-visible list may have already
     // rendered as "locked" using stale/empty data before this resolves. Re-render it once
@@ -5839,6 +5916,7 @@ async function unlockProduct(productId){
           // whole page — that way they land right back where they were, not on the home/
           // library landing screen, and any in-progress state elsewhere isn't lost.
           await refreshPurchasedProducts();
+          renderOrderHistory();
           hideProcessingOverlay();
           refreshLockedContentUI();
           showToast('Payment successful — content unlocked!');
