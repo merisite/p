@@ -193,7 +193,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);min-heig
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
   import {
-    getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+    getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged
   } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
   import {
     getFirestore, doc, setDoc, getDoc, getDocs, collection, deleteDoc
@@ -213,11 +213,13 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);min-heig
   const auth = getAuth(app);
   const db = getFirestore(app);
 
-  window.FB = { auth, db, GoogleAuthProvider, signInWithPopup, signOut, doc, setDoc, getDoc, getDocs, collection, deleteDoc };
+  window.FB = { auth, db, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, doc, setDoc, getDoc, getDocs, collection, deleteDoc };
 
   onAuthStateChanged(auth, function(user){
     window.dispatchEvent(new CustomEvent("admin-auth-changed", { detail: { user: user } }));
   });
+  // Complete a redirect-based admin login (popup blocked) if one is returning.
+  getRedirectResult(auth).catch(function(e){ console.warn("Admin redirect sign-in failed", e); });
 </script>
 
 <!-- LOGIN -->
@@ -227,15 +229,10 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);min-heig
     <div class="ltitle">Admin Panel</div>
     <div class="lsub">Descriptive Prep Today</div>
     <div class="lf">
-      <label>Username</label><input type="text" id="lu" placeholder="admin"/>
-      <label>Password</label><input type="password" id="lp" placeholder="••••••••" onkeydown="if(event.key==='Enter')login()"/>
-      <button class="lbtn" onclick="login()">Sign In</button>
+      <button class="lbtn" onclick="login()">Sign in with Google</button>
+      <div style="font-size:.72rem;color:var(--t2);text-align:center;line-height:1.6;margin-top:10px">Use your admin Google account.<br>Only that account can open this panel.</div>
     </div>
-    <div class="lerr" id="lerr">Incorrect credentials.</div>
-    <div class="lhint">Default credentials: <strong style="color:var(--t)">admin</strong> / <strong style="color:var(--t)">dpt@2026</strong></div>
-    <div style="margin-top:8px;text-align:center">
-      <button onclick="resetCreds()" style="background:none;border:none;color:var(--t2);font-size:.68rem;cursor:pointer;text-decoration:underline;font-family:'Inter',sans-serif">Forgot password? Reset to default</button>
-    </div>
+    <div class="lerr" id="lerr">This Google account is not the admin account.</div>
   </div>
 </div>
 
@@ -1025,10 +1022,10 @@ Q: Which of these is an input device?
                 <div style="font-size:.72rem;color:var(--t2);line-height:1.9">
                   1. Go to <strong style="color:var(--t)">github.com</strong> → click your profile photo (top right) → <strong style="color:var(--t)">Settings</strong><br>
                   2. Scroll to bottom of left sidebar → click <strong style="color:var(--t)">Developer settings</strong><br>
-                  3. Click <strong style="color:var(--t)">Personal access tokens</strong> → <strong style="color:var(--t)">Tokens (classic)</strong><br>
-                  4. Click <strong style="color:var(--t)">Generate new token (classic)</strong><br>
-                  5. Give it a name like "DPT Admin" → set expiration to <strong style="color:var(--t)">No expiration</strong><br>
-                  6. Tick only the <strong style="color:var(--t)">repo</strong> checkbox<br>
+                  3. Click <strong style="color:var(--t)">Personal access tokens</strong> → <strong style="color:var(--t)">Fine-grained tokens</strong><br>
+                  4. Click <strong style="color:var(--t)">Generate new token</strong><br>
+                  5. Give it a name like "DPT Admin" → set an expiration (for example <strong style="color:var(--t)">90 days</strong>) — never “No expiration”<br>
+                  6. Choose <strong style="color:var(--t)">Only select repositories</strong> → your website repo, and give <strong style="color:var(--t)">Contents: Read and write</strong> permission only<br>
                   7. Click <strong style="color:var(--t)">Generate token</strong> → copy the token immediately (you won't see it again)
                 </div>
               </div>
@@ -1043,7 +1040,7 @@ Q: Which of these is an input device?
                     <input type="password" id="gh-token" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" style="padding-right:70px"/>
                     <button onclick="toggleToken()" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;border:none;color:var(--t2);font-size:.72rem;cursor:pointer;font-family:'Inter',sans-serif" id="gh-token-toggle">Show</button>
                   </div>
-                  <div class="hint">Stored only in your browser — never sent anywhere except GitHub's API.</div>
+                  <div class="hint">Kept only for this browser session (cleared when the browser closes) and sent only to GitHub's API. Use a fine-grained token limited to this one repository, with an expiry date.</div>
                 </div>
               </div>
               <div style="display:flex;gap:8px;margin-top:4px">
@@ -1094,13 +1091,9 @@ Q: Which of these is an input device?
         </div>
 
         <div class="card" style="margin-bottom:14px">
-          <div class="ch"><div class="cht">Change Password</div></div>
+          <div class="ch"><div class="cht">Admin Security</div></div>
           <div class="cb">
-            <div class="fr c2">
-              <div class="ff"><label>New username</label><input id="new-u" type="text"/></div>
-              <div class="ff"><label>New password</label><input id="new-p" type="password"/></div>
-            </div>
-            <button class="btn bp sm" onclick="changePass()">Update</button>
+<div class="hint" style="line-height:1.7">This panel now opens only with your admin Google account — there is no separate admin username or password. Keep that Google account protected with a strong password and 2-Step Verification.</div>
           </div>
         </div>
 
@@ -1426,49 +1419,54 @@ Q: Which of these is an input device?
 
 <script>
 // ── AUTH ──
-// Default credentials — always works as fallback
-const DCRED={user:'admin',pass:'dpt@2026'};
-function gc(){
-  try{
-    const stored=localStorage.getItem('dpt_creds');
-    if(stored){const parsed=JSON.parse(stored);if(parsed&&parsed.user&&parsed.pass)return parsed;}
-  }catch(e){}
-  return DCRED;
+// Real gate: only the admin Google account (the same account Firestore rules allow
+// to write products/paidContent) can open this panel. There is no username/password
+// stored in this page any more.
+const ADMIN_EMAIL='descriptivepreptoday@gmail.com';
+function isAdminUser(){
+  const u=window.FB&&window.FB.auth&&window.FB.auth.currentUser;
+  return !!(u&&u.email&&u.email.toLowerCase()===ADMIN_EMAIL);
 }
-function li(){return sessionStorage.getItem('dpt_li')==='1';}
-function login(){
-  const u=document.getElementById('lu').value.trim();
-  const p=document.getElementById('lp').value;
-  const c=gc();
+let _adminInitDone=false;
+function showAdminShell(){
+  document.getElementById('ls').style.display='none';
+  document.getElementById('sh').style.display='block';
+  if(!_adminInitDone){_adminInitDone=true;initAdmin();}
+}
+async function login(){
   const err=document.getElementById('lerr');
   err.style.display='none';
-  // Check stored creds only (default is only used as initial value when nothing is stored)
-  const matchStored=(u===c.user&&p===c.pass);
-  if(matchStored){
-    sessionStorage.setItem('dpt_li','1');
-    document.getElementById('ls').style.display='none';
-    document.getElementById('sh').style.display='block';
-    initAdmin();
-  } else {
+  if(!window.FB){err.textContent='Still loading — please wait a moment and try again.';err.style.display='block';return;}
+  const provider=new window.FB.GoogleAuthProvider();
+  provider.setCustomParameters({prompt:'select_account'});
+  try{
+    await window.FB.signInWithPopup(window.FB.auth,provider);
+  }catch(e){
+    const code=e&&e.code||'';
+    if(code==='auth/popup-blocked'||code==='auth/operation-not-supported-in-this-environment'){
+      try{await window.FB.signInWithRedirect(window.FB.auth,provider);return;}catch(e2){}
+    }
+    err.textContent='Sign-in failed. Please try again.';
     err.style.display='block';
   }
 }
-function logout(){sessionStorage.removeItem('dpt_li');location.reload();}
-function resetCreds(){
-  if(confirm('Reset admin password back to default (admin / dpt@2026)?')){
-    localStorage.removeItem('dpt_creds');
-    alert('Done. Login with: admin / dpt@2026');
+async function logout(){
+  try{await window.FB.signOut(window.FB.auth);}catch(e){}
+  sessionStorage.removeItem('dpt_li');
+  location.reload();
+}
+window.addEventListener('admin-auth-changed',function(e){
+  const user=e.detail.user;
+  const err=document.getElementById('lerr');
+  if(user&&user.email&&user.email.toLowerCase()===ADMIN_EMAIL){
+    showAdminShell();
+  }else if(user){
+    // Signed in, but not the admin account: keep the panel closed.
+    document.getElementById('ls').style.display='';
+    document.getElementById('sh').style.display='none';
+    if(err){err.textContent='This Google account is not the admin account. Sign out and use the admin account.';err.style.display='block';}
   }
-}
-function changePass(){
-  const u=document.getElementById('new-u').value.trim();
-  const p=document.getElementById('new-p').value;
-  if(!u||p.length<6){t('Username needed, password min 6 chars','er');return;}
-  localStorage.setItem('dpt_creds',JSON.stringify({user:u,pass:p}));
-  document.getElementById('new-u').value='';
-  document.getElementById('new-p').value='';
-  t('Credentials updated — use new username & password next time you log in.','ok');
-}
+});
 
 // ── DATA ──
 function D(){try{return JSON.parse(localStorage.getItem('dpt_data'))||DD();}catch{
@@ -1790,7 +1788,7 @@ async function mmAssignQ(qid,mode){
     delete copy.soPostId;delete copy.title;
     if(q.productIds&&q.productIds.length){
       // a paid question's real text lives in Firestore, so copy that document too
-      if(!window.FB||!window.FB.auth.currentUser){t('This is a paid question — sign in under Paid Content first so its protected text can be copied','er');return;}
+      if(!isAdminUser()){t('This is a paid question — sign in under Paid Content first so its protected text can be copied','er');return;}
       try{
         const snap=await window.FB.getDoc(window.FB.doc(window.FB.db,'paidContent',q.id));
         if(!snap.exists())throw new Error('the protected text of the original was not found');
@@ -1866,7 +1864,7 @@ function rDash(){const d=D(),tot=d.questions.length,act=d.questions.filter(q=>q.
 // ── BULK ASSIGN QUESTIONS TO PACKAGES ──
 async function baOpen(){
   const d=D();
-  if(!window.FB||!window.FB.auth||!window.FB.auth.currentUser){t('Sign in under Paid Content first, so package access can be updated','er');return;}
+  if(!isAdminUser()){t('Sign in under Paid Content first, so package access can be updated','er');return;}
   document.getElementById('ba-type').innerHTML=d.sectionTypes.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');
   document.getElementById('ba-exam').innerHTML='<option value="">All exams</option>'+d.exams.map(e=>'<option value="'+esc(e.id)+'">'+esc(e.name)+'</option>').join('')+'<option value="__so">IBPS SO (all posts)</option>';
   document.getElementById('ba-prods').innerHTML='<em style="font-size:.75rem;color:var(--t2)">Loading packages…</em>';
@@ -1899,7 +1897,7 @@ function baPreview(){
 async function baApply(){
   const d=D(),pk=baPicked(),add=document.getElementById('ba-act').value==='add';
   if(!pk.length)return;
-  if(!window.FB||!window.FB.auth.currentUser){t('Sign in under Paid Content first','er');return;}
+  if(!isAdminUser()){t('Sign in under Paid Content first','er');return;}
   const targets=baMatches().filter(function(q){return q.productIds&&q.productIds.length&&(add?pk.some(function(id){return !q.productIds.includes(id);}):pk.some(function(id){return q.productIds.includes(id);}));});
   if(!targets.length)return;
   if(!confirm((add?'Add ':'Remove ')+targets.length+' question(s) '+(add?'to':'from')+' '+pk.length+' package(s)?'))return;
@@ -2040,7 +2038,7 @@ async function saveQ(){if(_qmLoadFailed){t('Not saved: the protected text did no
   if(isPaid){
     // Publish the real, protected content to Firestore in this same save action —
     // no separate tab, no copying an ID by hand.
-    if(!window.FB||!window.FB.auth.currentUser){t('Sign in as admin (Paid Content tab) before saving a paid question','er');return;}
+    if(!isAdminUser()){t('Sign in as admin (Paid Content tab) before saving a paid question','er');return;}
     try{
       await window.FB.setDoc(window.FB.doc(window.FB.db,'paidContent',qId),{allowedProducts:productIds,marks,wordLimit,question:text,modelAnswer:ans,updatedAt:Date.now()});
     }catch(e){
@@ -2427,7 +2425,7 @@ function soRenderProducts(){
 }
 async function soLoadProducts(){
   if(_pcProducts&&_pcProducts.length)return;
-  if(!window.FB||!window.FB.auth||!window.FB.auth.currentUser)return;
+  if(!isAdminUser())return;
   try{
     const snap=await window.FB.getDocs(window.FB.collection(window.FB.db,'products'));
     _pcProducts=[];snap.forEach(function(x){_pcProducts.push(Object.assign({id:x.id},x.data()));});
@@ -2457,7 +2455,7 @@ async function soSaveTest(){
   const marks=parseInt(soGv('so-marks'))||15,wordLimit=soGv('so-wl')||'250 words';
   const id=soGv('so-id')||'q_'+Date.now();
   if(paid){
-    if(!window.FB||!window.FB.auth.currentUser){t('Sign in as admin (Paid Content tab) before saving a paid test','er');return;}
+    if(!isAdminUser()){t('Sign in as admin (Paid Content tab) before saving a paid test','er');return;}
     try{
       await window.FB.setDoc(window.FB.doc(window.FB.db,'paidContent',id),{allowedProducts:productIds,marks:marks,wordLimit:wordLimit,question:text,modelAnswer:ans,updatedAt:Date.now()});
     }catch(e){t('Could not publish protected content: '+(e&&e.message?e.message:'please try again'),'er');return;}
@@ -2516,7 +2514,21 @@ function soDelTest(id){
 })();
 // ── GITHUB PUBLISH ──
 function getGHConfig(){
-  try{return JSON.parse(localStorage.getItem('dpt_gh_config'))||null;}catch{return null;}
+  try{
+    const cfg=JSON.parse(localStorage.getItem('dpt_gh_config'))||null;
+    if(!cfg)return null;
+    let token=sessionStorage.getItem('dpt_gh_token')||'';
+    if(!token&&cfg.token){
+      // One-time migration: move a previously saved token into this session only,
+      // then remove it from permanent browser storage.
+      token=cfg.token;
+      try{sessionStorage.setItem('dpt_gh_token',token);}catch(e){}
+      delete cfg.token;
+      localStorage.setItem('dpt_gh_config',JSON.stringify(cfg));
+    }
+    if(!cfg.user||!cfg.repo||!token)return null;
+    return {user:cfg.user,repo:cfg.repo,token:token};
+  }catch{return null;}
 }
 function saveGHConfig(){
   const user=document.getElementById('gh-user').value.trim();
@@ -2526,13 +2538,15 @@ function saveGHConfig(){
   if(!token.startsWith('ghp_')&&!token.startsWith('github_pat_')){
     t('Token should start with ghp_ or github_pat_','er');return;
   }
-  localStorage.setItem('dpt_gh_config',JSON.stringify({user,repo,token}));
-  t('GitHub settings saved','ok');
+  localStorage.setItem('dpt_gh_config',JSON.stringify({user,repo}));
+  sessionStorage.setItem('dpt_gh_token',token);
+  t('GitHub settings saved for this browser session','ok');
   renderGHSection();
 }
 function clearGHConfig(){
   if(!confirm('Remove saved GitHub token?'))return;
   localStorage.removeItem('dpt_gh_config');
+  sessionStorage.removeItem('dpt_gh_token');
   renderGHSection();
   t('Token cleared','ok');
 }
@@ -2579,6 +2593,7 @@ function logPublish(msg,type='info'){
   log.scrollTop=log.scrollHeight;
 }
 async function publishToGitHub(){
+  if(!isAdminUser()){t('Sign in with the admin Google account before publishing','er');return;}
   const cfg=getGHConfig();
   if(!cfg){t('Set up GitHub settings first','er');return;}
   const btn=document.getElementById('gh-publish-btn');
@@ -2821,7 +2836,7 @@ function initAdmin(){
   populatePlatformDropdowns();
   nav('dash');renderGHSection();
 }
-if(li()){document.getElementById('ls').style.display='none';document.getElementById('sh').style.display='block';initAdmin();}
+// Panel opens only via the admin Google sign-in gate above.
 </script>
 <!-- ADMIN FONT PANEL -->
 <div class="fp-panel" id="adm-fp">
