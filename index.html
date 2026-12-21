@@ -992,7 +992,7 @@ header .h-brand:hover{background:var(--brut-tint);}
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
   import {
-    getAuth, GoogleAuthProvider, signInWithPopup,
+    getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
     signInAnonymously, onAuthStateChanged, signOut,
     linkWithCredential, EmailAuthProvider, updateProfile
   } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
@@ -1022,7 +1022,7 @@ header .h-brand:hover{background:var(--brut-tint);}
   // Expose the bits the classic (non-module) app script needs.
   window.FB = {
     auth, db,
-    GoogleAuthProvider, signInWithPopup,
+    GoogleAuthProvider, signInWithPopup, signInWithRedirect,
     signInAnonymously, signOut,
     linkWithCredential, EmailAuthProvider, updateProfile,
     doc, setDoc, getDoc, collection, getDocs, serverTimestamp, deleteDoc,
@@ -1036,9 +1036,19 @@ header .h-brand:hover{background:var(--brut-tint);}
 
   // Give every visitor a stable uid immediately (even before they choose to log in),
   // so progress can sync to the cloud from the very first practice attempt.
-  if(!auth.currentUser){
-    signInAnonymously(auth).catch(function(e){ console.warn("Anonymous sign-in failed", e); });
-  }
+  // Complete a redirect-based Google login first (mobile / in-app browsers where
+  // popups are blocked). Only fall back to anonymous if nobody is signed in after that,
+  // so the anonymous sign-in can never overwrite a returning Google login.
+  getRedirectResult(auth).then(function(result){
+    if(!result && !auth.currentUser){
+      signInAnonymously(auth).catch(function(e){ console.warn("Anonymous sign-in failed", e); });
+    }
+  }).catch(function(e){
+    console.warn("Redirect sign-in failed", e);
+    if(!auth.currentUser){
+      signInAnonymously(auth).catch(function(e2){ console.warn("Anonymous sign-in failed", e2); });
+    }
+  });
 </script>
 <div id="maintenance-screen" style="display:none;position:fixed;inset:0;z-index:99999;background:#0F1420;color:#F5F5F7;align-items:center;justify-content:center;text-align:center;padding:32px;font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;">
   <div style="max-width:460px;">
@@ -5473,10 +5483,24 @@ async function doGoogleLogin(){
   const errEl = document.getElementById('auth-err');
   errEl.textContent='';
   if(!window.FB){ errEl.textContent='Still loading — please wait a moment and try again.'; return; }
+  const provider = new window.FB.GoogleAuthProvider();
+  const current = window.FB.auth.currentUser;
+  _priorAnonUid = (current && current.isAnonymous) ? current.uid : null;
+  // Mobile and in-app browsers (Telegram/Instagram) often block auth popups, which left
+  // students silently anonymous and their subscription looking locked. Use the redirect
+  // flow there; keep the popup flow everywhere else. UI is unchanged.
+  const ua = navigator.userAgent || '';
+  const inApp = /Telegram|Instagram|FBAN|FBAV|Line\//i.test(ua);
+  const mobile = /Android|iPhone|iPad|iPod/i.test(ua);
+  async function redirectLogin(){
+    try{
+      if(_priorAnonUid) sessionStorage.setItem('dpt_prior_anon', _priorAnonUid);
+      if(_pendingUnlockAfterLogin) sessionStorage.setItem('dpt_pending_unlock', JSON.stringify(_pendingUnlockAfterLogin));
+    }catch(e){}
+    await window.FB.signInWithRedirect(window.FB.auth, provider);
+  }
   try{
-    const provider = new window.FB.GoogleAuthProvider();
-    const current = window.FB.auth.currentUser;
-    _priorAnonUid = (current && current.isAnonymous) ? current.uid : null;
+    if(inApp || mobile){ await redirectLogin(); return; }
     await window.FB.signInWithPopup(window.FB.auth, provider);
     closeAuthModal();
     if(_pendingUnlockAfterLogin){
@@ -5490,6 +5514,10 @@ async function doGoogleLogin(){
       }
     }
   }catch(e){
+    const code = e && e.code || '';
+    if(code==='auth/popup-blocked' || code==='auth/operation-not-supported-in-this-environment' || code==='auth/web-storage-unsupported'){
+      try{ await redirectLogin(); return; }catch(e2){ errEl.textContent = friendlyAuthError(e2); return; }
+    }
     errEl.textContent = friendlyAuthError(e);
   }
 }
@@ -5554,13 +5582,24 @@ window.addEventListener('fb-auth-changed', function(e){
   const user = e.detail.user;
   updateAuthUI(user);
   if(user && !user.isAnonymous){
+    if(!_priorAnonUid){ try{ _priorAnonUid = sessionStorage.getItem('dpt_prior_anon'); sessionStorage.removeItem('dpt_prior_anon'); }catch(e){} }
     mergeLocalAndCloud(user.uid, _priorAnonUid);
     _priorAnonUid = null;
     // Purchase data loads asynchronously — the currently-visible list may have already
     // rendered as "locked" using stale/empty data before this resolves. Re-render it once
     // the real entitlements are in, so a purchase (or just logging in) is reflected without
     // needing a manual refresh.
-    refreshPurchasedProducts().then(refreshLockedContentUI).then(markEntitlementsReady);
+    refreshPurchasedProducts().then(refreshLockedContentUI).then(markEntitlementsReady).then(async function(){
+      // Returning from a redirect login that started at a locked item: finish the same
+      // unlock check the popup flow does, so buyers are not asked to pay again.
+      let pending=null;
+      try{ pending=JSON.parse(sessionStorage.getItem('dpt_pending_unlock')||'null'); sessionStorage.removeItem('dpt_pending_unlock'); }catch(e){}
+      if(pending && pending.length){
+        const stillLocked=pending.filter(function(id){ return !isProductUnlocked(id); });
+        if(!stillLocked.length) showToast("You already have access to this — no need to buy it again!");
+        else showUnlockOptions(stillLocked);
+      }
+    });
   }else{
     _purchasedProducts = [];
     refreshLockedContentUI();
