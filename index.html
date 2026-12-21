@@ -6271,6 +6271,20 @@ function getQuizDraft(setId){
 function clearQuizDraft(setId){
   try{localStorage.removeItem('dpt_quizdraft_'+setId);}catch(e){}
 }
+
+// Phase 3: paid quiz sets live in paidContent/quizset_<setId> (allowedProducts
+// gated by Firestore rules). Public config keeps only stubs for those questions.
+async function fetchPaidQuizQuestions(set,stubQs){
+  const snap=await window.FB.getDoc(window.FB.doc(window.FB.db,'paidContent','quizset_'+set.id));
+  if(!snap.exists())throw new Error('paid quiz set not found');
+  const full=(snap.data()&&snap.data().questions)||[];
+  const byId={};full.forEach(function(q){byId[q.id]=q;});
+  return stubQs.map(function(q){return byId[q.id]||q;});
+}
+async function resolveQuizQuestions(set,qs){
+  if(!qs.some(function(q){return !q.text;}))return qs;
+  return fetchPaidQuizQuestions(set,qs);
+}
 function qzGetData(){
   const d=D();
   return {sets:(d.quizSets||[]).filter(function(s){return s.active!==false;}),questions:d.quizQuestions||[],topics:d.quizTopics||[]};
@@ -6398,12 +6412,13 @@ function renderQuizList(){
   }).join("");
 }
 let _pendingQuizSet=null,_pendingQuizQs=null,_pendingQuizDraft=null;
-function resumeQuizSet(setId){
+async function resumeQuizSet(setId){
   const data=qzGetData();
   const s=data.sets.find(function(x){return x.id===setId;});
   if(!s)return;
   if(!isQuizSetUnlocked(s)){startQuizSet(setId);return;}
-  const qs=data.questions.filter(function(q){return q.setNo===s.setNo&&q.active!==false;});
+  let qs=data.questions.filter(function(q){return q.setNo===s.setNo&&q.active!==false;});
+  try{qs=await resolveQuizQuestions(s,qs);}catch(e){alert("This set could not be loaded — please check your connection and try again.");return;}
   const draft=getQuizDraft(setId);
   if(!qs.length||!draft){startQuizSet(setId);return;}
   _pendingQuizSet=null;_pendingQuizQs=null;_pendingQuizDraft=null;
@@ -6545,7 +6560,7 @@ function quizDraftInfo(setId){
   if(!(ans>0||vis>0)||!(d.timeLeft==null||d.timeLeft>0))return null;
   return{answered:ans};
 }
-function startQuizSet(setId){
+async function startQuizSet(setId){
   if(quizCourseIsUpcoming()){alert("This course isn't open yet — check back soon!");return;}
   const data=qzGetData();
   const s=data.sets.find(function(x){return x.id===setId;});
@@ -6556,8 +6571,10 @@ function startQuizSet(setId){
     showUnlockOptions(unlockIds);
     return;
   }
-  const qs=data.questions.filter(function(q){return q.setNo===s.setNo&&q.active!==false;});
+  let qs=data.questions.filter(function(q){return q.setNo===s.setNo&&q.active!==false;});
   if(!qs.length){alert("This set has no questions yet — please check back soon.");return;}
+  try{qs=await resolveQuizQuestions(s,qs);}catch(e){alert("This set could not be loaded — please check your connection and try again.");return;}
+  if(qs.some(function(q){return !q.text;})){alert("This set could not be loaded — please check your connection and try again.");return;}
   _pendingQuizSet=s;_pendingQuizQs=qs;
   showQuizInstructions(s,qs);
 }
