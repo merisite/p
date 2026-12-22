@@ -2266,7 +2266,7 @@ function renderHome(){
       <div class="hc-desc">${escapeHTML(ec.desc)}</div>
     </div>`;
   });
-  ((cfg.customCards||[])).forEach(function(c){if(c.hidden||!c.title)return;cardMap['custom:'+c.id]=`<div class="hcard" onclick="goCustomCard(this.dataset.cid)" data-cid="${escapeHTML(c.id).replace(/"/g,'&quot;')}"><div class="hc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/></svg></div><div class="hc-title">${escapeHTML(c.title)}</div><div class="hc-desc">${escapeHTML(c.desc||'')}</div></div>`;});
+  ((cfg.customCards||[])).forEach(function(c){if(c.hidden||!c.title)return;cardMap['custom:'+c.id]=`<div class="hcard" onclick="goCustomCard(this.dataset.cid)" data-cid="${escapeHTML(c.id).replace(/"/g,'&quot;')}"><div class="hc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${c.type==='library'?'<path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>':'<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/>'}</svg></div><div class="hc-title">${escapeHTML(c.title)}</div><div class="hc-desc">${escapeHTML(c.desc||'')}</div></div>`;});
   const soC=soCfg();
   if(soC.enabled){
     cardMap.so=`<div class="hcard" onclick="goSO()">
@@ -2348,9 +2348,10 @@ function renderEssayLibrary(){
   const _qById={};(d.questions||[]).forEach(function(q){_qById[q.id]=q;});
   const essays=(d.essays||[]).filter(e=>e.active!==false&&(!_esTag||esMatchesTag(e,_esTag,_qById)));
   const cats=Array.from(new Set(essays.map(e=>e.category).filter(Boolean)));
+  const _catCount={};essays.forEach(e=>{if(e.category)_catCount[e.category]=(_catCount[e.category]||0)+1;});
   document.getElementById('es-cat-pills').innerHTML=
-    `<button class="chip-btn ${_esCategory==='all'?'on':''}" data-cat="all" onclick="setEsCategory(this.dataset.cat)">All</button>`+
-    cats.map(c=>`<button class="chip-btn ${_esCategory===c?'on':''}" data-cat="${escapeHTML(c).replace(/"/g,'&quot;')}" onclick="setEsCategory(this.dataset.cat)">${escapeHTML(c)}</button>`).join('');
+    `<button class="chip-btn ${_esCategory==='all'?'on':''}" data-cat="all" onclick="setEsCategory(this.dataset.cat)">All (${essays.length})</button>`+
+    cats.map(c=>`<button class="chip-btn ${_esCategory===c?'on':''}" data-cat="${escapeHTML(c).replace(/"/g,'&quot;')}" onclick="setEsCategory(this.dataset.cat)">${escapeHTML(c)} (${_catCount[c]})</button>`).join('');
   document.getElementById('es-layout').classList.remove('es-mobile-detail');
   filterEssays();
   renderEsDetailPlaceholder();

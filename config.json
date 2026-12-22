@@ -42,8 +42,9 @@
   "practiceOrder": [
    "quiz",
    "essaylib",
-   "exess:rbi_grade_a",
+   "custom:rbi-essay-library",
    "niclessays",
+   "exess:rbi_grade_a",
    "exess:exam_1796830158877",
    "sec:precis",
    "sec:comprehension",
@@ -58,7 +59,16 @@
    "niclessays": {
     "title": "NICL AO Essay Library"
    }
-  }
+  },
+  "customCards": [
+   {
+    "id": "rbi-essay-library",
+    "type": "library",
+    "examId": "rbi_grade_a",
+    "title": "RBI Grade A Essay Library",
+    "desc": "All 48 RBI Grade A model essays, category-wise — read free"
+   }
+  ]
  },
  "sectionTypes": [
   {
@@ -153,8 +163,8 @@
    ],
    "essayCard": {
     "enabled": true,
-    "title": "RBI Grade A Essays",
-    "desc": "48 model essays, category-wise — reading free, 6 practice tests free"
+    "title": "Essay Writing (RBI Grade A)",
+    "desc": "48 essay practice tests — 6 free, category-wise"
    }
   },
   {
