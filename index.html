@@ -985,6 +985,80 @@ header .h-brand:hover{background:var(--brut-tint);}
 #unlock-cov{align-items:flex-start;overflow-y:auto}
 #unlock-cov .cbox{margin:auto;transition:max-width .15s}
 @keyframes incbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+/* ---- Account profile: bottom sheet (mobile) / right drawer (desktop) ---- */
+#ap{position:fixed;inset:0;top:0;right:0;width:auto;background:rgba(15,20,32,.48);border:none!important;box-shadow:none!important;padding:10px;z-index:320;display:none;align-items:flex-end;justify-content:center}
+#ap.open{display:flex}
+.ap-sheet{background:var(--bg2);color:var(--t);border:2.5px solid var(--b);border-radius:24px;box-shadow:8px 8px 0 rgba(28,42,71,.25);width:min(520px,100%);max-height:92dvh;overflow-y:auto;padding:10px 18px 18px;animation:apUp .22s ease}
+[data-mode="dark"] .ap-sheet{border-color:#E2B714;box-shadow:8px 8px 0 rgba(0,0,0,.5)}
+@keyframes apUp{from{transform:translateY(26px);opacity:.4}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.ap-sheet{animation:none}}
+.ap-grab{width:44px;height:5px;border-radius:99px;background:var(--t3);margin:2px auto 14px}
+.ap-who{display:flex;align-items:center;gap:13px;min-width:0}
+.ap-avatar{width:56px;height:56px;border-radius:50%;flex:none;background:#E2B714;border:2.5px solid #1C2A47;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:#1C2A47;box-shadow:3px 3px 0 #1C2A47;text-transform:uppercase}
+[data-mode="dark"] .ap-avatar{box-shadow:3px 3px 0 #000}
+.ap-who-txt{min-width:0;flex:1}
+.ap-name-row{display:flex;align-items:center;gap:7px;min-width:0}
+#ap-name{font-family:'Space Grotesk',sans-serif;font-size:1.12rem;font-weight:700;line-height:1.15;color:var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-edit-btn{flex:none;width:26px;height:26px;border-radius:8px;border:1.5px solid var(--b);background:var(--bg);color:var(--t2);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.ap-edit-btn:hover{color:var(--t);background:var(--brut-tint)}
+#ap-email{font-size:.78rem;color:var(--t2);margin-top:2px;word-break:break-all}
+.ap-close{margin-left:auto;flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--b);background:transparent;color:var(--t);cursor:pointer;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0}
+.ap-close:hover{background:var(--brut-tint)}
+.ap-name-edit{display:none;margin-top:12px;border:2px solid var(--b);border-radius:16px;padding:12px;background:var(--bg)}
+.ap-name-edit.open{display:block}
+.ap-name-edit input{width:100%;box-sizing:border-box;border:2px solid var(--b);border-radius:10px;padding:10px 12px;font:inherit;font-size:.9rem;background:var(--bg2);color:var(--t)}
+.ap-name-note{font-size:.7rem;color:var(--t2);margin:7px 0 10px;line-height:1.45}
+.ap-name-actions{display:flex;gap:8px}
+.ap-name-actions button{flex:1;border:2px solid var(--b);border-radius:999px;padding:9px;font-family:'Space Grotesk',sans-serif;font-weight:700;cursor:pointer;background:var(--bg2);color:var(--t)}
+.ap-name-actions .ap-name-save{background:#E2B714;color:#16213A;box-shadow:2px 2px 0 var(--b)}
+.ap-stats{display:flex;gap:9px;margin:16px 0 4px}
+.ap-stat{flex:1;border:2px solid var(--b);border-radius:14px;padding:9px 6px;text-align:center;background:var(--bg)}
+.ap-stat-v{font-family:var(--mono);font-size:1.05rem;font-weight:700;color:var(--t)}
+.ap-stat-v.gold{color:var(--accent)}
+.ap-stat-k{font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;margin-top:2px;color:var(--t2)}
+.ap-continue{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:14px;background:#E2B714;color:#1C2A47;border:2.5px solid #1C2A47;border-radius:16px;padding:14px;font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:4px 4px 0 #1C2A47;text-align:center}
+[data-mode="dark"] .ap-continue{box-shadow:4px 4px 0 #000}
+.ap-continue:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #1C2A47}
+.ap-continue small{display:block;font-family:var(--font);font-size:.72rem;font-weight:600;opacity:.75;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px}
+.ap-lbl{font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;margin:18px 2px 9px;color:var(--t2);font-weight:700}
+.ap-course{border:2px solid var(--b);border-radius:16px;padding:12px 14px;margin-bottom:10px;background:var(--bg2);box-shadow:4px 4px 0 color-mix(in srgb,var(--b) 55%,transparent)}
+.ap-course-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ap-course-name{font-weight:700;font-size:.9rem;color:var(--t);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ap-badge{font-family:var(--mono);font-size:.6rem;font-weight:700;letter-spacing:.06em;padding:3px 9px;border-radius:99px;border:1.5px solid var(--b);white-space:nowrap;text-transform:uppercase}
+.ap-badge.ok{background:var(--gdim);color:var(--green)}
+.ap-badge.warn{background:#FFE3C2;color:#8A4B00;border-color:#8A4B00}
+[data-mode="dark"] .ap-badge.warn{background:#3D2708;color:#FFB35C;border-color:#FFB35C}
+.ap-badge.bad{background:var(--rdim);color:var(--red);border-color:var(--red)}
+.ap-course-meta{font-size:.74rem;margin-top:4px;color:var(--t2);line-height:1.5}
+.ap-course-meta b{font-family:var(--mono);color:var(--t)}
+.ap-course-meta .warn-t{color:#C2610A;font-weight:700}
+[data-mode="dark"] .ap-course-meta .warn-t{color:#FFB35C}
+.ap-course-meta .bad-t{color:var(--red);font-weight:700}
+.ap-track{height:8px;border-radius:99px;border:1.5px solid var(--b);margin-top:10px;overflow:hidden;background:var(--bg3)}
+.ap-fill{height:100%;border-radius:99px;background:#E2B714}
+.ap-fill.orange{background:#F08A1D}
+.ap-fill.red{background:var(--red)}
+.ap-empty{font-size:.78rem;color:var(--t2);line-height:1.55;border:2px dashed var(--t3);border-radius:16px;padding:12px 14px}
+.ap-menu{margin-top:16px;border:2px solid var(--b);border-radius:16px;overflow:hidden;background:var(--bg2)}
+.ap-row{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:13px 14px;font-size:.9rem;font-weight:600;cursor:pointer;background:none;border:none;color:var(--t);font-family:var(--font);text-align:left;text-decoration:none}
+.ap-row+.ap-row,.ap-orders-wrap+.ap-row{border-top:1.5px solid var(--bg3)}
+.ap-row:hover{background:var(--brut-tint)}
+.ap-row-ic{width:32px;height:32px;flex:none;border-radius:10px;border:2px solid var(--b);display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--t)}
+[data-mode="dark"] .ap-row-ic{color:#E2B714}
+.ap-chev{margin-left:auto;font-weight:800;color:var(--t3);transition:transform .15s ease}
+.ap-row.open .ap-chev{transform:rotate(90deg)}
+.ap-row.out{color:var(--red)}
+.ap-row.out .ap-row-ic{border-color:var(--red);background:var(--rdim);color:var(--red)}
+.ap-orders-wrap{display:none;padding:4px 12px 12px}
+.ap-orders-wrap.open{display:block}
+.ap-order{font-size:.78rem;padding:9px 11px;border-radius:12px;background:var(--bg);border:1.5px solid var(--b);margin-top:8px}
+.ap-so-txt{font-size:.84rem;color:var(--t2);line-height:1.6;margin:14px 0 4px}
+@media(min-width:721px){
+  #ap{padding:0;align-items:stretch;justify-content:flex-end}
+  .ap-sheet{width:390px;max-height:none;height:100dvh;border-radius:24px 0 0 24px;border-right:none;animation:apIn .22s ease}
+  .ap-grab{display:none}
+  @keyframes apIn{from{transform:translateX(40px);opacity:.4}to{transform:translateX(0);opacity:1}}
+}
 </style>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
@@ -1108,27 +1182,47 @@ header .h-brand:hover{background:var(--brut-tint);}
     <div class="t-choice" data-m="dark" onclick="setMode('dark')"><div class="t-swatch" style="background:linear-gradient(135deg,#0F1420 50%,#E2B714 50%)"></div>Dark</div>
   </div>
 </div>
-<div class="panel-pop" id="ap" style="width:225px">
-  <div class="pop-title">Account</div>
+<div class="panel-pop" id="ap" role="dialog" aria-label="Account" onclick="if(event.target===this)closeAccountPanel()">
+ <div class="ap-sheet">
+  <div class="ap-grab"></div>
   <div id="ap-signedout">
-    <div style="font-size:.76rem;color:var(--t2);line-height:1.5;margin-bottom:12px">Log in to save your progress and access it on any device.</div>
-    <a href="https://t.me/DescriptivePrep?direct" target="_blank" rel="noopener" class="btn bg" style="width:100%;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:8px;text-decoration:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>Support</a>
-    <button class="btn bp" style="width:100%" onclick="openAuthModal();document.getElementById('ap').classList.remove('open')">Login / Sign up</button>
+    <div class="ap-who">
+      <div class="ap-avatar" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1C2A47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c0-4.2 3.6-7 7.5-7s7.5 2.8 7.5 7"/></svg></div>
+      <div class="ap-who-txt"><div id="ap-so-title" style="font-family:'Space Grotesk',sans-serif;font-size:1.12rem;font-weight:700;color:var(--t)">Account</div></div>
+      <button class="ap-close" aria-label="Close" onclick="closeAccountPanel()">&#10005;</button>
+    </div>
+    <div class="ap-so-txt">Log in to save your progress and access it on any device.</div>
+    <button class="ap-continue" onclick="openAuthModal();closeAccountPanel()"><span>Login / Sign up</span></button>
+    <div class="ap-menu">
+      <a class="ap-row" href="https://t.me/DescriptivePrep?direct" target="_blank" rel="noopener"><span class="ap-row-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8z"/></svg></span>Support<span class="ap-chev">&#8250;</span></a>
+    </div>
   </div>
   <div id="ap-signedin" style="display:none">
-    <div style="font-size:.85rem;font-weight:700;color:var(--t);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="ap-name"></div>
-    <div style="font-size:.7rem;color:var(--t2);margin-bottom:12px;word-break:break-all" id="ap-email"></div>
-    <div style="border-top:1px solid var(--b);margin-bottom:10px;padding-top:10px">
-      <div style="font-size:.64rem;color:var(--t2);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">My Subscription</div>
-      <div id="ap-sub-list" style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px"></div>
+    <div class="ap-who">
+      <div class="ap-avatar" id="ap-avatar">?</div>
+      <div class="ap-who-txt">
+        <div class="ap-name-row"><span id="ap-name"></span><button class="ap-edit-btn" title="Edit name" aria-label="Edit name" onclick="apToggleNameEdit()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></button></div>
+        <div id="ap-email"></div>
+      </div>
+      <button class="ap-close" aria-label="Close" onclick="closeAccountPanel()">&#10005;</button>
     </div>
-    <div style="border-top:1px solid var(--b);margin-bottom:10px;padding-top:10px">
-      <div style="font-size:.64rem;color:var(--t2);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Order History</div>
-      <div id="ap-orders" style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px"></div>
+    <div class="ap-name-edit" id="ap-name-edit">
+      <input id="ap-name-input" type="text" maxlength="40" placeholder="Your name" autocomplete="name" onkeydown="if(event.key==='Enter')apSaveName()">
+      <div class="ap-name-note" id="ap-name-note">You can change your name once a week.</div>
+      <div class="ap-name-actions"><button onclick="apToggleNameEdit(false)">Cancel</button><button class="ap-name-save" id="ap-name-save" onclick="apSaveName()">Save name</button></div>
     </div>
-    <a href="https://t.me/DescriptivePrep?direct" target="_blank" rel="noopener" class="btn bg" style="width:100%;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:8px;text-decoration:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>Support</a>
-    <button class="btn bg" style="width:100%" onclick="doLogout()">Log out</button>
+    <div class="ap-stats" id="ap-stats" style="display:none"></div>
+    <button class="ap-continue" id="ap-continue" onclick="apContinuePractice()"></button>
+    <div class="ap-lbl">My Courses</div>
+    <div id="ap-sub-list"></div>
+    <div class="ap-menu">
+      <button class="ap-row" id="ap-orders-row" onclick="apToggleOrders()"><span class="ap-row-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>Purchase History<span class="ap-chev">&#8250;</span></button>
+      <div class="ap-orders-wrap" id="ap-orders-wrap"><div id="ap-orders"></div></div>
+      <a class="ap-row" href="https://t.me/DescriptivePrep?direct" target="_blank" rel="noopener"><span class="ap-row-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8z"/></svg></span>Support<span class="ap-chev">&#8250;</span></a>
+      <button class="ap-row out" onclick="doLogout()"><span class="ap-row-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg></span>Log out</button>
+    </div>
   </div>
+ </div>
 </div>
 <div class="cov" id="auth-cov">
   <div class="cbox" style="max-width:340px;text-align:left">
@@ -1588,7 +1682,7 @@ function updateLogo(m){
   if(url){l.src=url;l.style.display="block";}else l.style.display="none";
 }
 function setFS(v,save=true){document.documentElement.style.setProperty("--fs",v+"px");if(save)localStorage.setItem("dpt_font",v);}
-function toggleP(id,e){e.stopPropagation();const el=document.getElementById(id);el.classList.toggle("open");["fp","tp","ap"].filter(x=>x!==id).forEach(x=>document.getElementById(x).classList.remove("open"));}
+function toggleP(id,e){e.stopPropagation();const el=document.getElementById(id);el.classList.toggle("open");["fp","tp","ap"].filter(x=>x!==id).forEach(x=>document.getElementById(x).classList.remove("open"));if(id==="ap"&&el.classList.contains("open")){renderAccountSubscription();renderProfileExtras();}}
 document.addEventListener("click",(e)=>{["fp","tp"].forEach(id=>document.getElementById(id).classList.remove("open"));const ap=document.getElementById("ap");if(ap&&ap.classList.contains("open")&&!e.target.closest("#ap"))ap.classList.remove("open");});
 function ocCopy(code,uid){
   const lbl=document.getElementById(uid+'-lbl');
@@ -5601,15 +5695,16 @@ function updateAuthUI(user){
   const siEl = document.getElementById('ap-signedin');
   const loggedIn = !!(user && !user.isAnonymous);
   if(loggedIn){
-    const label = user.displayName || user.email || 'Account';
-    document.getElementById('ap-name').textContent = user.displayName || 'My account';
+    const label = _apCustomName || user.displayName || user.email || 'Account';
+    document.getElementById('ap-name').textContent = _apCustomName || user.displayName || 'My account';
     document.getElementById('ap-email').textContent = user.email || '';
+    const avEl=document.getElementById('ap-avatar'); if(avEl)avEl.textContent=label.charAt(0);
     soEl.style.display='none'; siEl.style.display='block';
     svgEl.style.display='none';
     initEl.style.display='inline-flex';
     initEl.style.cssText='display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:.6rem;font-weight:700;text-transform:uppercase';
     initEl.textContent = label.charAt(0);
-    renderAccountSubscription();
+    renderAccountSubscription(); renderProfileExtras();
   }else{
     soEl.style.display='block'; siEl.style.display='none';
     svgEl.style.display='block';
@@ -5622,28 +5717,136 @@ function renderAccountSubscription(){
   const listEl=document.getElementById('ap-sub-list');
   if(!listEl)return;
   if(!_purchasedProducts||!_purchasedProducts.length){
-    listEl.innerHTML='<div style="font-size:.72rem;color:var(--t2);line-height:1.5">No active purchases yet — unlock a package to see it here.</div>';
+    listEl.innerHTML='<div class="ap-empty">No active purchases yet — unlock a package to see it here.</div>';
     return;
   }
   listEl.innerHTML=_purchasedProducts.map(function(pid){
     const name=productDisplayName(pid);
     const v=productValidity(pid);
-    let badge='<span style="color:var(--green);font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;flex-shrink:0">Active</span>';
-    let line=v.days>0?(v.days+'-day course · start date not recorded yet'):'Lifetime access',lcol='var(--t2)';
+    let badge='<span class="ap-badge ok">Active</span>';
+    let meta='',bar='';
     if(v.until){
       const left=Math.max(0,Math.ceil((v.until-Date.now())/86400000));
+      const pct=v.days>0?Math.max(0,Math.min(100,Math.round(left/v.days*100))):0;
       if(v.expired){
-        badge='<span style="color:var(--red);font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;flex-shrink:0">Expired</span>';
-        line=v.days+'-day course · expired on '+fmtValidDate(v.until);lcol='var(--red)';
+        badge='<span class="ap-badge bad">Expired</span>';
+        meta='<span class="bad-t">Expired on '+fmtValidDate(v.until)+'</span> · renew to continue';
+        bar='<div class="ap-track"><div class="ap-fill red" style="width:0%"></div></div>';
+      }else if(left<30){
+        badge='<span class="ap-badge warn">Ending soon</span>';
+        meta='<span class="warn-t">'+left+' day'+(left===1?'':'s')+' left</span> · valid till '+fmtValidDate(v.until);
+        bar='<div class="ap-track"><div class="ap-fill orange" style="width:'+pct+'%"></div></div>';
       }else{
-        line=v.days+'-day course · started '+fmtValidDate(v.until-v.days*86400000)+' · valid till '+fmtValidDate(v.until)+' · '+left+' day'+(left===1?'':'s')+' left';
-        if(left<=7)lcol='var(--amber)';
+        meta='<b>'+left+' days</b> left · valid till '+fmtValidDate(v.until);
+        bar='<div class="ap-track"><div class="ap-fill" style="width:'+pct+'%"></div></div>';
       }
+    }else if(v.days>0){
+      meta=v.days+'-day course · start date not recorded yet';
+    }else{
+      meta='Lifetime access';
+      bar='<div class="ap-track"><div class="ap-fill" style="width:100%"></div></div>';
     }
-    return '<div style="font-size:.76rem;padding:8px 10px;border-radius:var(--rs);background:var(--bg2);border:1px solid var(--b)">'
-      +'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="color:var(--t);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+escapeHTML(name)+'</span>'+badge+'</div>'
-      +'<div style="font-size:.66rem;color:'+lcol+';margin-top:3px">'+line+'</div></div>';
+    return '<div class="ap-course"><div class="ap-course-top"><span class="ap-course-name">'+escapeHTML(name)+'</span>'+badge+'</div>'
+      +'<div class="ap-course-meta">'+meta+'</div>'+bar+'</div>';
   }).join('');
+}
+// ---- Profile sheet extras: stats (real data only), continue practice, orders toggle, name edit ----
+let _apCustomName=null,_apNameChangedAt=null,_apContinueQid=null;
+function closeAccountPanel(){const ap=document.getElementById('ap');if(ap)ap.classList.remove('open');}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAccountPanel();});
+function renderProfileExtras(){
+  const statsEl=document.getElementById('ap-stats'),contEl=document.getElementById('ap-continue');
+  if(!statsEl||!contEl)return;
+  let practiced=0,last=null;
+  try{
+    const list=(typeof getProgress==='function')?getProgress():[];
+    const mine=list.filter(function(e){return e&&e.kind==='practice';});
+    practiced=mine.length;
+    last=mine.find(function(e){return e.questionId;})||null;
+  }catch(e){}
+  const courses=(_purchasedProducts||[]).length;
+  if(practiced>0||courses>0){
+    statsEl.style.display='flex';
+    statsEl.innerHTML='<div class="ap-stat"><div class="ap-stat-v gold">'+practiced+'</div><div class="ap-stat-k">Practiced</div></div>'
+      +'<div class="ap-stat"><div class="ap-stat-v">'+courses+'</div><div class="ap-stat-k">Course'+(courses===1?'':'s')+'</div></div>';
+  }else{statsEl.style.display='none';statsEl.innerHTML='';}
+  _apContinueQid=null;
+  let sub='';
+  if(last){
+    try{
+      const q=D().questions.find(function(x){return x.id===last.questionId;});
+      if(q&&q.active){
+        _apContinueQid=q.id;
+        const title=(q.label||q.title||last.question||'').trim();
+        sub=[last.typeName||'',title?title.slice(0,60):''].filter(Boolean).join(' · ');
+      }
+    }catch(e){}
+  }
+  const play='<svg width="18" height="18" viewBox="0 0 24 24" fill="#1C2A47" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+  contEl.innerHTML=play+'<span>'+(_apContinueQid?'Continue Practice':'Start Practice')
+    +(sub?'<small>'+escapeHTML(sub)+'</small>':'')+'</span>';
+}
+function apContinuePractice(){
+  closeAccountPanel();
+  if(_apContinueQid)openQuestionLink(_apContinueQid);
+  else showS('home');
+}
+function apToggleOrders(){
+  const wrap=document.getElementById('ap-orders-wrap'),row=document.getElementById('ap-orders-row');
+  if(!wrap)return;
+  const open=wrap.classList.toggle('open');
+  if(row)row.classList.toggle('open',open);
+  if(open)renderOrderHistory();
+}
+function _apNameNextDate(){
+  if(!_apNameChangedAt)return null;
+  const next=_apNameChangedAt+7*86400000;
+  return Date.now()<next?next:null;
+}
+function apToggleNameEdit(force){
+  const box=document.getElementById('ap-name-edit');if(!box)return;
+  const open=(force===undefined)?!box.classList.contains('open'):!!force;
+  box.classList.toggle('open',open);
+  if(open){
+    const input=document.getElementById('ap-name-input');
+    const user=window.FB&&window.FB.auth.currentUser;
+    input.value=_apCustomName||(user&&user.displayName)||'';
+    const next=_apNameNextDate(),note=document.getElementById('ap-name-note'),save=document.getElementById('ap-name-save');
+    if(next){
+      note.textContent='Name was changed recently. You can change it again on '+fmtValidDate(next)+'.';
+      save.disabled=true;save.style.opacity='.55';
+    }else{
+      note.textContent='You can change your name once a week.';
+      save.disabled=false;save.style.opacity='';
+    }
+    setTimeout(function(){input.focus();},30);
+  }
+}
+async function apSaveName(){
+  const input=document.getElementById('ap-name-input');
+  const name=(input.value||'').trim().replace(/\s+/g,' ');
+  const user=window.FB&&window.FB.auth.currentUser;
+  if(!user||user.isAnonymous)return;
+  if(name.length<2){showToast('Please enter your name');return;}
+  const next=_apNameNextDate();
+  if(next){showToast('You can change your name again on '+fmtValidDate(next));return;}
+  if(name===(_apCustomName||user.displayName||'')){apToggleNameEdit(false);return;}
+  const save=document.getElementById('ap-name-save');save.disabled=true;
+  try{
+    if(window.FB.updateProfile)await window.FB.updateProfile(user,{displayName:name});
+    try{
+      await window.FB.setDoc(window.FB.doc(window.FB.db,'users',user.uid),
+        {name:name,nameChangedAt:window.FB.serverTimestamp()},{merge:true});
+    }catch(e){console.warn('Could not save name change date',e);}
+    _apCustomName=name;_apNameChangedAt=Date.now();
+    document.getElementById('ap-name').textContent=name;
+    const av=document.getElementById('ap-avatar');if(av)av.textContent=name.charAt(0);
+    const initEl=document.getElementById('auth-ico-init');if(initEl)initEl.textContent=name.charAt(0);
+    apToggleNameEdit(false);
+    showToast('Name updated');
+  }catch(e){
+    showToast('Could not update name. Please try again.');
+  }finally{save.disabled=false;}
 }
 
 // ---- Users database (phase 2): save name/email/joined on the user's own doc ----
@@ -5660,7 +5863,12 @@ async function captureUserProfile(user){
     const snap = await window.FB.getDoc(ref);
     const cur = snap.exists() ? (snap.data()||{}) : {};
     const patch = {};
-    if(user.displayName && cur.name !== user.displayName) patch.name = user.displayName;
+    if(user.displayName && !cur.name) patch.name = user.displayName;
+    if(cur.name && (!user.displayName || cur.name===user.displayName)){ _apCustomName=cur.name; const nm=document.getElementById('ap-name'); if(nm)nm.textContent=cur.name;
+      const av=document.getElementById('ap-avatar'); if(av)av.textContent=String(cur.name).charAt(0); }
+    if(cur.nameChangedAt){ const t=(typeof cur.nameChangedAt.toMillis==='function')?cur.nameChangedAt.toMillis()
+      :(cur.nameChangedAt.seconds!=null?cur.nameChangedAt.seconds*1000:Date.parse(cur.nameChangedAt));
+      if(t&&!isNaN(t))_apNameChangedAt=t; }
     if(user.email && cur.email !== user.email) patch.email = user.email;
     // createdAt = first time we see this account. For old users this is their
     // first login after this feature shipped, NOT their real join date.
@@ -5707,9 +5915,9 @@ async function renderOrderHistory(){
       }else if(at){
         line+=' · lifetime access';
       }
-      return '<div style="font-size:.76rem;padding:8px 10px;border-radius:var(--rs);background:var(--bg2);border:1px solid var(--b)">'
+      return '<div class="ap-order">'
         +'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="color:var(--t);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+escapeHTML(name)+'</span>'+badge+'</div>'
-        +'<div style="font-size:.66rem;color:var(--t2);margin-top:3px">'+line+'</div></div>';
+        +'<div style="font-size:.68rem;color:var(--t2);margin-top:3px">'+line+'</div></div>';
     }).join('');
   }catch(e){
     // Rules for own-payment reads not published yet, or offline: empty state.
