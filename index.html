@@ -1205,7 +1205,7 @@ header .h-brand:hover{background:var(--brut-tint);}
   <div class="sec-divider"></div>
   <div class="sec-lbl" style="display:flex;align-items:center;justify-content:space-between">
     <span style="display:inline-flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>Essay Library</span>
-    <span onclick="_esTag=null;showS('essays');renderEssayLibrary()" style="font-size:.74rem;color:var(--accent);font-weight:600;cursor:pointer;text-transform:none;letter-spacing:0">Browse All →</span>
+    <span onclick="enterEssayLibrary()" style="font-size:.74rem;color:var(--accent);font-weight:600;cursor:pointer;text-transform:none;letter-spacing:0">Browse All →</span>
   </div>
   <div id="home-essay-cards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:26px"></div>
   <div class="sec-divider"></div>
@@ -1216,7 +1216,7 @@ header .h-brand:hover{background:var(--brut-tint);}
       <div class="hc-title" id="typ-card-t">Typing Speed Test</div>
       <div class="hc-desc" id="typ-card-d">Check your WPM and accuracy with a countdown timer</div>
     </div>
-    <div class="hcard" onclick="_esTag=null;showS('essays');renderEssayLibrary()">
+    <div class="hcard" onclick="enterEssayLibrary()">
       <div class="hc-icon" style="background:var(--adim);border-color:var(--aborder);color:var(--accent)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
       <div class="hc-title">Essay Library</div>
       <div class="hc-desc">Browse model essays by topic — read free, practice writing your own</div>
@@ -1226,7 +1226,7 @@ header .h-brand:hover{background:var(--brut-tint);}
       <div class="hc-title">My Progress</div>
       <div class="hc-desc" id="prog-card-desc">View your practice history, scores &amp; typing results</div>
     </div>
-    <div class="hcard" onclick="showLiveTracker()">
+    <div class="hcard" id="lt-home-card" style="display:none" onclick="showLiveTracker()">
       <div class="hc-icon" style="background:var(--tealdim);border-color:var(--tealborder);color:var(--teal)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
       <div class="hc-title">Live Mock Tracker</div>
       <div class="hc-desc">Live &amp; upcoming mocks across top platforms</div>
@@ -1247,7 +1247,7 @@ header .h-brand:hover{background:var(--brut-tint);}
     <button class="back-btn" onclick="showS('home')"><svg width="13" height="13" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Back to Home</button>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:3px">
       <div style="font-size:1rem;font-weight:700" id="qs-head">SBI PO Mains 2026</div>
-      <span id="qs-essay-link" onclick="_esTag=null;showS('essays');renderEssayLibrary()" style="display:none;font-size:.72rem;color:var(--accent);font-weight:600;cursor:pointer;white-space:nowrap">Need inspiration? Browse our Essay Library →</span>
+      <span id="qs-essay-link" onclick="enterEssayLibrary()" style="display:none;font-size:.72rem;color:var(--accent);font-weight:600;cursor:pointer;white-space:nowrap">Need inspiration? Browse our Essay Library →</span>
     </div>
     <div style="color:var(--t2);font-size:.78rem;margin-bottom:16px" id="qs-sub">Select a section and question</div>
     <div class="sec-tabs" id="sec-tabs"></div>
@@ -1526,6 +1526,12 @@ async function init(){
         festiveTheme: es.festiveTheme || bs.festiveTheme || "none",
         offersMsg:    es.offersMsg    || bs.offersMsg    || "",
         notice:       es.notice       || bs.notice       || null,
+        customCards:     es.customCards     !== undefined ? es.customCards     : (bs.customCards     || []),
+        practiceOrder:   es.practiceOrder   !== undefined ? es.practiceOrder   : (bs.practiceOrder   || []),
+        practiceHidden:  es.practiceHidden  !== undefined ? es.practiceHidden  : (bs.practiceHidden  || []),
+        practiceCardText:es.practiceCardText!== undefined ? es.practiceCardText: (bs.practiceCardText|| {}),
+        quizCourseStatus:es.quizCourseStatus!== undefined ? es.quizCourseStatus: (bs.quizCourseStatus|| ""),
+        quizCourseProductId: es.quizCourseProductId || bs.quizCourseProductId || "",
       }
     };
     localStorage.setItem("dpt_data",JSON.stringify(merged));
@@ -1725,8 +1731,15 @@ function openMockLink(arg){
   const d=D();
   const ex=d.exams.find(e=>e.id===examId);
   if(!ex){alert("This mock test link is invalid or no longer available.");showS("home",{skipHash:true});return;}
-  if(mockNo!=null)startMockByNo(examId,mockNo);
-  else startFullMockFor(examId);
+  if(mockNo!=null){
+    const mock=(d.mocks||[]).find(m=>m.examId===examId&&m.mockNo===mockNo);
+    if(!mock||!mock.active||mock.status==="hidden"||mock.status==="upcoming"){alert("This mock test link is invalid or no longer available.");showS("home",{skipHash:true});return;}
+    startMockByNo(examId,mockNo);
+  }else{
+    const examMocks=(d.mocks||[]).filter(m=>m.examId===examId);
+    if(examMocks.length&&!examMocks.some(m=>m.active&&m.status!=="hidden"&&m.status!=="upcoming")){alert("This mock test link is invalid or no longer available.");showS("home",{skipHash:true});return;}
+    startFullMockFor(examId);
+  }
 }
 function copyShareLink(hash,btn){
   const url=location.origin+location.pathname+"#"+hash;
@@ -1877,7 +1890,13 @@ let _lastOfferHourSeed=null;
 function renderOfferCards(){
   const d=D(),cfg=d.siteSettings||{};
   const offersPageMsgEl=document.getElementById("offers-page-msg");
-  if(cfg.offersMsg&&offersPageMsgEl)offersPageMsgEl.textContent=cfg.offersMsg;
+  if(offersPageMsgEl){
+    const _om=String(cfg.offersMsg||"").trim();
+    const _oh=(document.getElementById("offers-head")||{}).textContent||"";
+    if(_om&&_om.toLowerCase()!==_oh.trim().toLowerCase()){offersPageMsgEl.textContent=_om;offersPageMsgEl.style.display="";}
+    else if(_om){offersPageMsgEl.style.display="none";}
+    else{offersPageMsgEl.style.display="";}
+  }
   const hourSeed=Math.floor(Date.now()/3600000); // changes once per hour, same for everyone within that hour
   _lastOfferHourSeed=hourSeed;
   // Keep featured cards first (they're pinned promotions), shuffle the rest
@@ -1940,7 +1959,7 @@ function renderOfferCards(){
   if(offers.length>0){
     if(offersPageCardsEl)offersPageCardsEl.innerHTML=offers.map((o,i)=>offerCardHtml(o,i)).join("");
     if(homeCardsEl){
-      homeCardsEl.innerHTML=`<div class="offers-scroll-row">${offers.map((o,i)=>offerCardHtml(o,i)).join("")}<div class="offer-card" style="display:flex;align-items:center;justify-content:center;cursor:pointer;border-style:dashed;min-width:140px;" onclick="showS('offers')"><span style="font-size:.8rem;font-weight:700;color:var(--accent);text-align:center;">See More Offers &amp; Discounts →</span></div></div>`;
+      homeCardsEl.innerHTML=`<div class="offers-scroll-row">${offers.map((o,i)=>offerCardHtml(o,i)).join("")}${offers.length>2?`<div class="offer-card" style="display:flex;align-items:center;justify-content:center;cursor:pointer;border-style:dashed;min-width:140px;" onclick="showS('offers')"><span style="font-size:.8rem;font-weight:700;color:var(--accent);text-align:center;">See More Offers &amp; Discounts →</span></div>`:""}</div>`;
     }
   } else {
     if(homeCardsEl)homeCardsEl.innerHTML="<div style='color:var(--t2);font-size:.78rem;padding:8px 0'>No offers available right now.</div>";
@@ -2072,6 +2091,8 @@ function renderHomeNotice(n){
 }
 function renderHome(){
   const d=D(),cfg=d.siteSettings||{};
+  const _ltCard=document.getElementById("lt-home-card");
+  if(_ltCard)_ltCard.style.display=(d.liveTrackerEntries&&d.liveTrackerEntries.length)?"":"none";
   renderHomeNotice(cfg.notice);
   renderFeaturedEssays();
   if(cfg.name)updateSiteName(cfg.name);
@@ -2098,13 +2119,15 @@ function renderHome(){
   const icons={email:'<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',situation:'<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',report:'<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',precis:'<line x1="21" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="13" y1="18" x2="3" y2="18"/>',essay:'<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/>',comprehension:'<path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/>'};
   const examCards=activeExams.map(ex=>{
     const qCount=d.questions.filter(q=>q.examId===ex.id&&q.active).length;
+    const mockCount=(d.mocks||[]).filter(m=>m.examId===ex.id&&m.active&&m.status!=="hidden"&&m.status!=="upcoming").length;
+    const examDesc=String(ex.desc||"").replace(/\b\d+\s+full mocks? available\b/i,mockCount?(mockCount+" full mock"+(mockCount!==1?"s":"")+" available"):"Full mocks coming soon");
     const iconHtml=ex.icon?`<img src="${ex.icon}" style="width:20px;height:20px;object-fit:contain"/>`:`<svg width="16" height="16" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>`;
     const iconStyle=ex.icon?"background:#fff;border-color:#fff;":"background:var(--teal);border-color:var(--teal);color:var(--bg)";
     return `<div class="hcard exam-card" onclick="showMockList('${ex.id}')" style="border-color:var(--tealborder);background:var(--tealdim)">
       <div class="hc-icon" style="${iconStyle}">${iconHtml}</div>
       <div class="hc-title">${ex.name}</div>
-      <div class="hc-desc">${ex.desc||""}</div>
-      <div class="chips" style="margin-top:8px"><span class="chip">${ex.duration||30}min mock</span><span class="chip">${qCount} questions</span></div>
+      <div class="hc-desc">${escapeHTML(examDesc)}</div>
+      <div class="chips" style="margin-top:8px"><span class="chip">${ex.duration||30}min mock</span><span class="chip">${mockCount} full mock${mockCount!==1?"s":""}</span><span class="chip">${qCount} practice questions</span></div>
     </div>`;
   }).join("");
   document.getElementById("sec-cards").innerHTML=examCards||"<div style='color:var(--t2);font-size:.8rem;padding:12px 0'>No active exams. Add exams in Admin panel.</div>";
@@ -2129,7 +2152,7 @@ function renderHome(){
       <div class="hc-desc">${s.wordLimit} &middot; ${s.marks} marks</div>
     </div>`);
   const essayLibCardHTML=`
-    <div class="hcard" onclick="_esTag=null;showS('essays');renderEssayLibrary()" style="border-color:var(--aborder);background:var(--adim)">
+    <div class="hcard" onclick="enterEssayLibrary()" style="border-color:var(--aborder);background:var(--adim)">
       <div class="hc-icon" style="background:var(--adim);border-color:var(--aborder);color:var(--accent)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
       <div class="hc-title">Essay Library</div>
       <div class="hc-desc">Browse model essays by topic — read free, get inspired</div>
@@ -2150,7 +2173,7 @@ function renderHome(){
       <div class="hc-desc">${escapeHTML(ec.desc)}</div>
     </div>`;
   });
-  ((cfg.customCards||[])).forEach(function(c){if(c.hidden||!c.title)return;cardMap['custom:'+c.id]=`<div class="hcard" onclick="goCustomCard('${c.id}')"><div class="hc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/></svg></div><div class="hc-title">${escapeHTML(c.title)}</div><div class="hc-desc">${escapeHTML(c.desc||'')}</div></div>`;});
+  ((cfg.customCards||[])).forEach(function(c){if(c.hidden||!c.title)return;cardMap['custom:'+c.id]=`<div class="hcard" onclick="goCustomCard(this.dataset.cid)" data-cid="${escapeHTML(c.id).replace(/"/g,'&quot;')}"><div class="hc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/></svg></div><div class="hc-title">${escapeHTML(c.title)}</div><div class="hc-desc">${escapeHTML(c.desc||'')}</div></div>`;});
   const soC=soCfg();
   if(soC.enabled){
     cardMap.so=`<div class="hcard" onclick="goSO()">
@@ -2195,7 +2218,7 @@ function renderFeaturedEssays(){
   if(!el)return;
   if(!essays.length){el.innerHTML='';return;}
   el.innerHTML=essays.map(e=>`
-    <div onclick="_esTag=null;showS('essays');renderEssayLibrary();selectEssay('${e.id}')" style="cursor:pointer;background:var(--bg2);border:1px solid var(--b);border-radius:var(--r);overflow:hidden">
+    <div onclick="enterEssayLibrary(null,'',this.dataset.eid)" data-eid="${escapeHTML(e.id).replace(/"/g,'&quot;')}" style="cursor:pointer;background:var(--bg2);border:1px solid var(--b);border-radius:var(--r);overflow:hidden">
       ${e.image?`<img src="${escapeHTML(e.image)}" style="width:100%;height:100px;object-fit:cover;display:block"/>`:`<div style="width:100%;height:100px;background:var(--adim)"></div>`}
       <div style="padding:10px 12px">
         <div style="font-size:.6rem;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.04em">${escapeHTML(e.category||'')}</div>
@@ -2204,38 +2227,48 @@ function renderFeaturedEssays(){
     </div>`).join('');
 }
 var _esTitle='';var _esTag=null; // when set (e.g. "insurance"), the Essay Library only shows essays whose category or tags match
-function esMatchesTag(e,tag){if(String(tag||"").indexOf("exam:")===0){const pr=String(tag).slice(5).split("|");if(e.examId!==pr[0])return false;if(pr[1]&&String(e.category||"")!==pr[1]&&(e.categoryId||"")!==pr[1])return false;return true;}const t=String(tag||'').toLowerCase();if(!t)return true;return String(e.category||'').toLowerCase().indexOf(t)>-1||(e.tags||[]).some(function(x){return String(x).toLowerCase().indexOf(t)>-1;});}
-function goCustomCard(id){const c=((D().siteSettings||{}).customCards||[]).find(function(x){return x.id===id;});if(!c)return;
-  if(c.type==='library'){_esTag='exam:'+c.examId+(c.category?'|'+c.category:'');_esTitle=c.title||'Essays';_esCategory='all';_esSelectedId=null;showS('essays');renderEssayLibrary();}
+function esMatchesTag(e,tag,qById){if(String(tag||"").indexOf("exam:")===0){const pr=String(tag).slice(5).split("|");let exId=e.examId;if(!exId&&e.practiceQuestionId){const pq=qById?qById[e.practiceQuestionId]:(D().questions||[]).find(function(x){return x.id===e.practiceQuestionId;});if(pq)exId=pq.examId;}if(exId!==pr[0])return false;if(pr[1]&&String(e.category||"")!==pr[1]&&(e.categoryId||"")!==pr[1])return false;return true;}const t=String(tag||'').toLowerCase();if(!t)return true;return String(e.category||'').toLowerCase().indexOf(t)>-1||(e.tags||[]).some(function(x){return String(x).toLowerCase().indexOf(t)>-1;});}
+function enterEssayLibrary(tag,title,selectedId){
+  _esTag=tag||null;_esTitle=title||'';_esCategory='all';_esSelectedId=null;
+  const _s=document.getElementById('es-search');if(_s)_s.value='';
+  showS('essays');renderEssayLibrary();
+  if(selectedId)selectEssay(selectedId);
+}
+function goCustomCard(id){const c=((D().siteSettings||{}).customCards||[]).find(function(x){return x.id===id;});
+  if(!c){showToast("This card isn't available yet.");return;}
+  if(c.type==='library'&&(c.examId||c.category)){enterEssayLibrary(c.examId?('exam:'+c.examId+(c.category?'|'+c.category:'')):c.category,c.title||'Essays');}
   else if(c.type==='course'&&c.productId){showUnlockOptions([c.productId]);}
   else if(c.type==='quiz'){showS('quizlist');renderQuizList();}
-  else if(c.type==='exam'&&c.examId){showMockList(c.examId);}
+  else if(c.type==='exam'&&c.examId&&(D().exams||[]).some(function(x){return x.id===c.examId;})){showMockList(c.examId);}
   else if(c.type==='link'&&c.url){window.open(c.url,'_blank','noopener');}
+  else{showToast("This card isn't available yet.");}
 }
-function goNiclEssays(){_esTag='insurance';_esCategory='all';_esSelectedId=null;showS('essays');renderEssayLibrary();}
+function goNiclEssays(){enterEssayLibrary('insurance');}
 let _esSelectedId=null;
 let _esCategory='all';
 let _esViewMode='essay'; // 'essay' | 'breakdown'
 function renderEssayLibrary(){
   const d=D();
   const hd=document.querySelector('#essays .ph-ti'),sb=document.querySelector('#essays .ph-su');
-  if(hd)hd.textContent=_esTag?(String(_esTag).indexOf('exam:')===0?(_esTitle||'Essays'):'NICL AO essays'):'Essay Library';
-  if(sb)sb.textContent=_esTag?(String(_esTag).indexOf('exam:')===0?'Model essays for this exam, grouped by category. Read, then practise writing your own.':'All insurance-category essays — read free, then practise writing your own.'):'Browse model essays by topic — free to read, practice writing your own anytime.';
-  const essays=(d.essays||[]).filter(e=>e.active!==false&&(!_esTag||esMatchesTag(e,_esTag)));
+  if(hd)hd.textContent=!_esTag?'Essay Library':(_esTag==='insurance'?'NICL AO essays':(_esTitle||'Essays'));
+  if(sb)sb.textContent=!_esTag?'Browse model essays by topic — free to read, practice writing your own anytime.':(_esTag==='insurance'?'All insurance-category essays — read free, then practise writing your own.':'Model essays for this exam, grouped by category. Read, then practise writing your own.');
+  const _qById={};(d.questions||[]).forEach(function(q){_qById[q.id]=q;});
+  const essays=(d.essays||[]).filter(e=>e.active!==false&&(!_esTag||esMatchesTag(e,_esTag,_qById)));
   const cats=Array.from(new Set(essays.map(e=>e.category).filter(Boolean)));
   document.getElementById('es-cat-pills').innerHTML=
-    `<button class="chip-btn ${_esCategory==='all'?'on':''}" onclick="setEsCategory('all')">All</button>`+
-    cats.map(c=>`<button class="chip-btn ${_esCategory===c?'on':''}" onclick="setEsCategory('${escapeHTML(c).replace(/'/g,"\\'")}')">${escapeHTML(c)}</button>`).join('');
+    `<button class="chip-btn ${_esCategory==='all'?'on':''}" data-cat="all" onclick="setEsCategory(this.dataset.cat)">All</button>`+
+    cats.map(c=>`<button class="chip-btn ${_esCategory===c?'on':''}" data-cat="${escapeHTML(c).replace(/"/g,'&quot;')}" onclick="setEsCategory(this.dataset.cat)">${escapeHTML(c)}</button>`).join('');
   document.getElementById('es-layout').classList.remove('es-mobile-detail');
   filterEssays();
   renderEsDetailPlaceholder();
 }
-function setEsCategory(c){_esCategory=c;renderEssayLibrary();}
+function setEsCategory(c){_esCategory=c;document.querySelectorAll('#es-cat-pills .chip-btn').forEach(function(b){b.classList.toggle('on',b.dataset.cat===c);});filterEssays();}
 function filterEssays(){
   const d=D();
   const q=(document.getElementById('es-search').value||'').toLowerCase().trim();
+  const _qById={};(d.questions||[]).forEach(function(q){_qById[q.id]=q;});
   const essays=(d.essays||[]).filter(e=>e.active!==false)
-    .filter(e=>!_esTag||esMatchesTag(e,_esTag))
+    .filter(e=>!_esTag||esMatchesTag(e,_esTag,_qById))
     .filter(e=>_esCategory==='all'||e.category===_esCategory)
     .filter(e=>!q||(e.title||'').toLowerCase().includes(q)||(e.tags||[]).join(' ').toLowerCase().includes(q)||(e.category||'').toLowerCase().includes(q));
   const listEl=document.getElementById('es-list');
@@ -2299,9 +2332,11 @@ function selectEssay(id){
   _esViewMode='essay';
   filterEssays();
   document.getElementById('es-layout').classList.add('es-mobile-detail');
-  const pq=(d.questions||[]).find(x=>x.id===e.practiceQuestionId);
+  const pq=e.practiceQuestionId?(d.questions||[]).find(x=>x.id===e.practiceQuestionId):null;
   let practiceBtnHTML='';
-  if(pq){
+  if(!pq||pq.active===false){
+    practiceBtnHTML=`<button disabled style="margin-top:18px;font-size:.8rem;font-weight:700;color:var(--t2);background:var(--bg3);border:1px solid var(--b);padding:10px 20px;border-radius:999px;cursor:not-allowed;font-family:var(--font);display:inline-flex;align-items:center;gap:7px;opacity:.75">Practice coming soon</button>`;
+  }else if(pq){
     const locked=!isPracticeQuestionUnlocked(pq);
     if(locked){
       const unlockIds=getUnlockingProductIds(pq);
@@ -2409,7 +2444,10 @@ function renderQS(type){
       ctaHTML=`<button onclick="event.stopPropagation();launchExam('${q.id}')" style="font-size:.7rem;font-weight:700;color:var(--accent);border:1px solid var(--aborder);background:var(--adim);padding:5px 12px;border-radius:999px;white-space:nowrap;cursor:pointer;font-family:var(--font)">${cta}</button>`;
       viewResultBtn=lastAttempt?`<span onclick="event.stopPropagation();viewSavedResult('practice','${lastAttempt.id}')" style="font-size:.7rem;font-weight:700;color:var(--bg);background:var(--accent);padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap">View Result</span>`:"";
     }
-    return `<div class="q-item" style="cursor:default">${locked?'<div style="position:absolute;top:12px;right:12px;color:var(--accent)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>':''}<div style="font-size:.94rem;font-weight:700;color:var(--t);margin-bottom:12px">${shortLabel} Test ${i+1}</div><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px"><span class="chip">${q.difficulty||"medium"}</span><button onclick="event.stopPropagation();copyShareLink('question-${q.id}',this)" title="Copy direct link to this question" style="flex-shrink:0;display:flex;align-items:center;gap:4px;font-size:.62rem;font-family:var(--font);font-weight:600;padding:3px 8px;border-radius:999px;border:1px solid var(--b);background:var(--bg2);color:var(--t2);cursor:pointer"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.07 0l1.93-1.93a5 5 0 00-7.07-7.07L10.5 5.5"/><path d="M14 11a5 5 0 00-7.07 0l-1.93 1.93a5 5 0 007.07 7.07L13.5 18.5"/></svg>Copy Link</button></div><div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">${ctaHTML}${viewResultBtn}</div></div>`;
+    const _ex=(d.exams||[]).find(function(x){return x.id===q.examId;});
+    const _exName=_ex?(_ex.shortName||_ex.name):(q.examId==="__so"?"IBPS SO":"");
+    const _lbl=String(q.label||"").replace(/\s+/g," ").trim();
+    return `<div class="q-item" style="cursor:default">${locked?'<div style="position:absolute;top:12px;right:12px;color:var(--accent)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>':''}<div style="font-size:.94rem;font-weight:700;color:var(--t);margin-bottom:12px">${shortLabel} Test ${i+1}</div>${_lbl?`<div style="font-size:.78rem;color:var(--t2);line-height:1.45;margin:-6px 0 12px">${escapeHTML(_lbl)}</div>`:""}<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px"><span style="display:inline-flex;gap:6px;flex-wrap:wrap">${_exName?`<span class="chip">${escapeHTML(_exName)}</span>`:""}<span class="chip">${q.difficulty||"medium"}</span></span><button onclick="event.stopPropagation();copyShareLink('question-${q.id}',this)" title="Copy direct link to this question" style="flex-shrink:0;display:flex;align-items:center;gap:4px;font-size:.62rem;font-family:var(--font);font-weight:600;padding:3px 8px;border-radius:999px;border:1px solid var(--b);background:var(--bg2);color:var(--t2);cursor:pointer"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.07 0l1.93-1.93a5 5 0 00-7.07-7.07L10.5 5.5"/><path d="M14 11a5 5 0 00-7.07 0l-1.93 1.93a5 5 0 007.07 7.07L13.5 18.5"/></svg>Copy Link</button></div><div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">${ctaHTML}${viewResultBtn}</div></div>`;
   }).join("");
 }
 function setTO(btn,v){document.querySelectorAll(".tob").forEach(b=>b.classList.remove("on"));btn.classList.add("on");tMode=v;document.getElementById("cust-row").classList.toggle("show",v==="custom");}
@@ -2865,7 +2903,7 @@ function showMockList(examId,opts){
   const ex=d.exams.find(e=>e.id===examId);
   if(!ex)return;
   _lastMockListExamId=examId;
-  const mocks=(d.mocks||[]).filter(m=>m.examId===examId&&m.active).sort((a,b)=>a.mockNo-b.mockNo);
+  const mocks=(d.mocks||[]).filter(m=>m.examId===examId&&m.active&&m.status!=="hidden").sort((a,b)=>a.mockNo-b.mockNo);
   document.getElementById("ml-exam-name").textContent=ex.name;
   document.getElementById("ml-exam-desc").textContent=ex.desc||"";
   const container=document.getElementById("ml-cards");
@@ -2874,7 +2912,7 @@ function showMockList(examId,opts){
   else{
     empty.style.display="none";
     container.innerHTML=mocks.map(m=>{
-      const qc=d.questions.filter(q=>q.examId===examId&&q.mockNo===m.mockNo).length;
+      const qc=d.questions.filter(q=>q.examId===examId&&q.mockNo===m.mockNo&&q.active).length;
       const isUpcoming=m.status==="upcoming";
       if(isUpcoming){
         const logoUrl=ex.logoUrl||ex.icon||"";
@@ -2962,7 +3000,8 @@ function clearMockDraft(examId,mockNo){
 function startMockByNo(examId,mockNo){
   const d=D();
   const mock=(d.mocks||[]).find(m=>m.examId===examId&&m.mockNo===mockNo);
-  if(mock&&!isMockUnlocked(mock)){
+  if(!mock||!mock.active||mock.status==="hidden"||mock.status==="upcoming"){showToast("This mock isn't available yet.");return;}
+  if(!isMockUnlocked(mock)){
     showUnlockOptions(mock.productIds);
     return;
   }
@@ -2982,19 +3021,34 @@ function startFullMockFor(examId){
   showMockInstr(ex,"Full Mock");
 }
 function showMockInstr(ex,labelSuffix){
-  const secCount=(ex.sections||[]).length;
   const d=D();const tm={};d.sectionTypes.forEach(s=>tm[s.id]=s);
   const secIds=ex.sections||[];
   const hasBoth=secIds.includes("report")&&secIds.includes("precis");
-  const rows=[];
-  if(hasBoth){
-    const rMarks=(tm.report&&tm.report.marks)||0,pMarks=(tm.precis&&tm.precis.marks)||0;
-    rows.push({name:"Report Writing / Precis Writing",qCount:1,marks:rMarks||pMarks});
-  }
+  const mockNo=_pendingMockNo;
+  const avail=function(id){return (d.questions||[]).filter(function(q){return q.examId===ex.id&&q.type===id&&q.active&&hasUsableContent(q)&&(mockNo==null||q.mockNo===mockNo);});};
+  const rows=[],optsPerSec=[];
   secIds.filter(id=>!(hasBoth&&(id==="report"||id==="precis"))).forEach(id=>{
     const s=tm[id];if(!s)return;
-    rows.push({name:s.name,qCount:1,marks:s.marks||0});
+    const qs=avail(id);if(!qs.length)return;
+    rows.push({name:s.name,qCount:1,marks:(qs[0]&&qs[0].marks)||s.marks||0});
+    optsPerSec.push(Math.min(2,qs.length));
   });
+  if(hasBoth){
+    const rQs=avail("report"),pQs=avail("precis");
+    if(rQs.length||pQs.length){
+      const first=rQs[0]||pQs[0];
+      rows.push({name:"Report Writing / Precis Writing",qCount:1,marks:(first&&first.marks)||(tm.report&&tm.report.marks)||(tm.precis&&tm.precis.marks)||0});
+      optsPerSec.push(Math.max(Math.min(2,rQs.length),Math.min(2,pQs.length)));
+    }
+  }
+  if(!rows.length){
+    secIds.filter(id=>!(hasBoth&&(id==="report"||id==="precis"))).forEach(id=>{const s=tm[id];if(s)rows.push({name:s.name,qCount:1,marks:s.marks||0});});
+    if(hasBoth)rows.push({name:"Report Writing / Precis Writing",qCount:1,marks:(tm.report&&tm.report.marks)||(tm.precis&&tm.precis.marks)||0});
+    optsPerSec.push(0);
+  }
+  const secCount=rows.length;
+  const _opts=Array.from(new Set(optsPerSec.filter(function(n){return n>0;}))).sort(function(a,b){return a-b;});
+  const qsPerSec=_opts.length?(_opts.length===1?String(_opts[0]):_opts[0]+"\u2013"+_opts[_opts.length-1]):"0";
   const totalMarks=rows.reduce((a,r)=>a+(Number(r.marks)||0),0);
   const draft=getMockDraft(_pendingMockExamId,_pendingMockNo);
   const canResume=draft&&draft.timeLeft>0&&((draft.a&&Object.keys(draft.a).length)||(draft.mr&&Object.keys(draft.mr).length));
@@ -3002,7 +3056,7 @@ function showMockInstr(ex,labelSuffix){
   showInstr({
     phLabel:"Mock Test",
     title:ex.name+" — "+labelSuffix+" Instructions",
-    metaHTML:`<div class="bstat"><div class="bval">${ex.duration||30}</div><div class="blbl">Minutes</div></div><div class="bstat"><div class="bval">${secCount}</div><div class="blbl">Sections</div></div><div class="bstat"><div class="bval">2</div><div class="blbl">Qs / Section</div></div>`,
+    metaHTML:`<div class="bstat"><div class="bval">${ex.duration||30}</div><div class="blbl">Minutes</div></div><div class="bstat"><div class="bval">${secCount}</div><div class="blbl">Sections</div></div><div class="bstat"><div class="bval">${qsPerSec}</div><div class="blbl">Qs / Section</div></div>`,
     bodyHTML:buildRulesBodyHTML(ex.duration||30,`The ${ex.name} Descriptive Writing Test consists of ${rows.length} question${rows.length!==1?"s":""}:`,rows,totalMarks),
     startLabel:"I Understand — Start Mock",
     onStart:()=>{clearMockDraft(_pendingMockExamId,_pendingMockNo);startMockAfterInstr();},
@@ -3057,13 +3111,13 @@ async function startMockAfterInstr(draft){
   const hasBoth=(ex.sections||[]).includes("report")&&(ex.sections||[]).includes("precis");
   const fixedIds=hasBoth?(ex.sections||[]).filter(s=>s!=="report"&&s!=="precis"):(ex.sections||[]);
   let secs=fixedIds.map(tid=>{
-    const qs=d.questions.filter(q=>q.examId===ex.id&&q.type===tid&&hasUsableContent(q)&&(mockNo==null?q.active:q.mockNo===mockNo));
+    const qs=d.questions.filter(q=>q.examId===ex.id&&q.type===tid&&hasUsableContent(q)&&q.active&&(mockNo==null||q.mockNo===mockNo));
     if(!qs.length)return null;
     return{typeId:tid,meta:tm[tid]||{},questions:qs.slice(0,2),question:null};
   }).filter(Boolean);
   if(hasBoth){
-    const reportQs=d.questions.filter(q=>q.examId===ex.id&&q.type==="report"&&hasUsableContent(q)&&(mockNo==null?q.active:q.mockNo===mockNo)).slice(0,2);
-    const precisQs=d.questions.filter(q=>q.examId===ex.id&&q.type==="precis"&&hasUsableContent(q)&&(mockNo==null?q.active:q.mockNo===mockNo)).slice(0,2);
+    const reportQs=d.questions.filter(q=>q.examId===ex.id&&q.type==="report"&&hasUsableContent(q)&&q.active&&(mockNo==null||q.mockNo===mockNo)).slice(0,2);
+    const precisQs=d.questions.filter(q=>q.examId===ex.id&&q.type==="precis"&&hasUsableContent(q)&&q.active&&(mockNo==null||q.mockNo===mockNo)).slice(0,2);
     if(reportQs.length||precisQs.length){
       secs.push({
         typeId:"report_precis",meta:{name:"Report / Precis"},
@@ -5572,8 +5626,7 @@ function renderAccountSubscription(){
     return;
   }
   listEl.innerHTML=_purchasedProducts.map(function(pid){
-    const p=getProduct(pid);
-    const name=p?(p.name||pid):pid;
+    const name=productDisplayName(pid);
     const v=productValidity(pid);
     let badge='<span style="color:var(--green);font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;flex-shrink:0">Active</span>';
     let line=v.days>0?(v.days+'-day course · start date not recorded yet'):'Lifetime access',lcol='var(--t2)';
@@ -5637,13 +5690,14 @@ async function renderOrderHistory(){
     rows.sort(function(a,b){ return (_toMs(b.processedAt)||0)-(_toMs(a.processedAt)||0); });
     el.innerHTML=rows.map(function(r){
       const p=getProduct(r.productId);
-      const name=p?(p.name||r.productId):(r.productId||'Course');
+      const name=productDisplayName(r.productId);
       const at=_toMs(r.processedAt);
       const days=(p && Number(p.validityDays)>0)?Number(p.validityDays):0;
+      const startAt=at||_toMs(_purchaseDates[r.productId])||(p?_toMs(p.legacyStartDate):null);
       let badge='<span style="color:var(--green);font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;flex-shrink:0">Active</span>';
       let line=at?('Purchased '+fmtValidDate(at)):'Purchase date not recorded';
-      if(days && at){
-        const until=at+days*86400000;
+      if(days && startAt){
+        const until=validityUntil(days,startAt);
         if(Date.now()>until){
           badge='<span style="color:var(--red);font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;flex-shrink:0">Expired</span>';
           line+=' · ended '+fmtValidDate(until);
@@ -5748,10 +5802,19 @@ function productValidity(productId){
   let at = _toMs(_purchaseDates[productId]);
   if(!at && p && p.legacyStartDate) at = _toMs(p.legacyStartDate);
   if(!owned || !days || !at) return { owned:owned, expired:false, until:null, days:days };
-  const until = at + days*86400000;
+  const until = validityUntil(days,at);
   return { owned:owned, expired:Date.now() > until, until:until, days:days };
 }
 function fmtValidDate(ms){ return new Date(ms).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'}); }
+function validityUntil(days,startMs){ return (days>0&&startMs)?startMs+days*86400000:null; }
+function productDisplayName(pid){
+  const p=pid?getProduct(pid):null;
+  if(p&&p.name)return p.name;
+  const known={IBPSPO:'IBPS PO',IBPSSO:'IBPS SO',NICLAO:'NICL AO',SBIPO:'SBI PO',UIICAO:'UIIC AO',computer:'Computer Quiz'};
+  if(pid&&known[pid])return known[pid];
+  if(!pid)return 'Course';
+  return String(pid).replace(/[_-]+/g,' ').replace(/([A-Z])(AO|PO|SO)$/,'$1 $2');
+}
 function isProductUnlocked(productId){
   if(!productId) return true;
   const v = productValidity(productId);
@@ -6367,7 +6430,7 @@ function soTestCard(q,i){
       view=last?'<button onclick="event.stopPropagation();viewSavedResult(\'practice\',\''+last.id+'\')" style="font-size:.7rem;font-weight:700;color:var(--bg);background:var(--accent);border:none;padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;font-family:var(--font)">View Result</button>':'';
     }
     return '<div class="q-item" style="cursor:default">'
-      +'<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px"><div style="font-size:.94rem;font-weight:700;color:var(--t);line-height:1.35">'+escapeHTML(q.title||('Test '+(i+1)))+'</div>'
+      +'<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px"><div style="font-size:.94rem;font-weight:700;color:var(--t);line-height:1.35">'+escapeHTML(q.title||q.label||('Test '+(i+1)))+'</div>'
       +'<button onclick="event.stopPropagation();copyShareLink(\'question-'+q.id+'\',this)" title="Copy direct link to this test" style="flex-shrink:0;display:flex;align-items:center;gap:4px;font-size:.62rem;font-family:var(--font);font-weight:600;padding:3px 8px;border-radius:999px;border:1px solid var(--b);background:var(--bg2);color:var(--t2);cursor:pointer">'+QZ_ICON_LINK+'Copy Link</button></div>'
       +'<div style="margin-bottom:12px"><span class="chip">'+escapeHTML(q.difficulty||'medium')+'</span></div>'
       +'<div style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">'+cta+view+'</div></div>';
