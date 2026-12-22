@@ -4672,14 +4672,19 @@ const Publish={
       issues.push({sev:'er',key:'leak:'+q.id,text:'Paid question text would be public: “'+_esc2(qName(q))+'”',sub:'Its real text must live in protected storage, not in config.json.',fix:{t:'protect',id:q.id}});});
     // paid quiz-question text: full text in a paid/missing set, or with its own courses
     const setByNo={};(d.quizSets||[]).forEach(x=>setByNo[x.setNo]=x);
+    const qzPaid=[],qzMissing=[],qzOwn=[];
     (d.quizQuestions||[]).forEach(q=>{
       if(!(q.text||'').trim())return;
       const st=q.setNo==null?null:setByNo[q.setNo];
       const paidSet=!!(st&&st.productIds&&st.productIds.length);
       const missingSet=q.setNo!=null&&!st;
-      if(paidSet||missingSet||(q.productIds&&q.productIds.length))
-        issues.push({sev:'er',key:'qzleak:'+q.id,text:'Paid quiz question text is in the public data: “'+_esc2(q.text.slice(0,60))+'”',sub:missingSet?('It is tagged Set '+q.setNo+', but that set has not been created. Create the set, move the question, or delete it.'):('Set '+(q.setNo==null?'—':q.setNo)+' is paid, so only a stub may be public. Use the fix to sync it to protected storage and stub the admin copy.'),fix:paidSet?{t:'quizprotect',id:q.id}:null});
+      if(paidSet)qzPaid.push(q);
+      else if(missingSet)qzMissing.push(q);
+      else if(q.productIds&&q.productIds.length)qzOwn.push(q);
     });
+    if(qzPaid.length)issues.push({sev:'er',key:'qzleak:all',text:qzPaid.length+' paid quiz question(s) have full text in the public data',sub:'e.g. “'+_esc2(qzPaid[0].text.slice(0,60))+'” · Paid sets may only publish stubs. Fix all syncs every question to protected storage, verifies it, then stubs the admin copies.',fix:{t:'quizprotectall',ids:qzPaid.map(q=>q.id)}});
+    if(qzMissing.length)issues.push({sev:'er',key:'qzmissing:all',text:qzMissing.length+' quiz question(s) are tagged with a set that has not been created',sub:'e.g. Set '+qzMissing[0].setNo+': “'+_esc2(qzMissing[0].text.slice(0,60))+'” · Create the set, move the questions, or delete them.'});
+    if(qzOwn.length)issues.push({sev:'er',key:'qzown:all',text:qzOwn.length+' paid quiz question(s) have full text in the public data',sub:'e.g. “'+_esc2(qzOwn[0].text.slice(0,60))+'” · These carry their own course tags; move them into a paid set or clear the tags.'});
     // paid items with a course that does not exist (essays/offers/quiz questions/cards/quiz-course included)
     const need=new Map();const addNeed=(p,name)=>{if(!p)return;if(!need.has(p))need.set(p,[]);need.get(p).push(name);};
     (d.questions||[]).forEach(q=>(q.productIds||[]).forEach(p=>addNeed(p,qName(q))));
@@ -4736,7 +4741,7 @@ const Publish={
     const ch=this.changed();
     const sel=(i)=>i.fix&&i.fix.t==='course'?`<select id="fx-${_esc2(i.key)}"><option value="">Move to another course…</option>${(products||[]).map(p=>`<option value="${_esc2(p.id)}">${_esc2(p.name||p.id)}</option>`).join('')}</select><button class="btn sm" onclick="Publish.fix('${_esc2(i.key)}','move')">Apply</button><button class="btn sm bo" onclick="Publish.fix('${_esc2(i.key)}','free')">Make free</button>`:
       i.fix&&i.fix.t==='esscourse'?`<select id="fx-${_esc2(i.key)}"><option value="">Choose course…</option>${(products||[]).map(p=>`<option value="${_esc2(p.id)}">${_esc2(p.name||p.id)}</option>`).join('')}</select><button class="btn sm" onclick="Publish.fix('${_esc2(i.key)}','apply')">Apply</button><button class="btn sm bo" onclick="Publish.fix('${_esc2(i.key)}','free')">Make free</button>`:
-      i.fix?`<button class="btn sm" onclick="Publish.fix('${_esc2(i.key)}','go')">${({protect:'Move to protected',quizprotect:'Sync + stub',dedupe:'Remove duplicates',esunlink:'Unlink test',esclearexam:'Clear exam',esclearcat:'Clear category',qclearcat:'Clear category',offhide:'Hide offer',ccardhide:'Hide card'})[i.fix.t]||'Fix'}</button>`:'';
+      i.fix?`<button class="btn sm" onclick="Publish.fix('${_esc2(i.key)}','go')">${({protect:'Move to protected',quizprotect:'Sync + stub',quizprotectall:'Fix all (sync + stub)',dedupe:'Remove duplicates',esunlink:'Unlink test',esclearexam:'Clear exam',esclearcat:'Clear category',qclearcat:'Clear category',offhide:'Hide offer',ccardhide:'Hide card'})[i.fix.t]||'Fix'}</button>`:'';
     const blk=(title,list,cls)=>list.length?`<div class="chk"><div class="chk-h"><span class="dot ${cls==='er'?'bad':cls==='wa'?'warn':cls}">${cls==='er'?'!':'~'}</span>${title} (${list.length})</div>${list.map(i=>`<div class="issue"><div class="tx">${i.text}${i.sub?`<small>${_esc2(i.sub)}</small>`:''}</div>${sel(i)}</div>`).join('')}</div>`:'';
     $('pub-body').innerHTML=`<div style="font-size:.85rem;margin-bottom:6px">${ch&&ch.length?`<b>${ch.length}</b> section(s) changed since the last publish: <span class="hint" style="display:inline">${ch.join(', ')}</span>`:(ch?'Nothing has changed since the last publish.':'This browser has not published yet, so every section will be uploaded.')}</div>
       ${er.length||wa.length?'':'<div class="chk"><div class="chk-h"><span class="dot ok">✓</span>All clear. Nothing paid is public, every link works.</div></div>'}${blk('Fix before publishing',er,'er')}${blk('Worth a look (does not block)',wa,'wa')}`;
@@ -4756,17 +4761,30 @@ const Publish={
         // always overwrite: the admin copy is the newest text
         await window.FB.setDoc(window.FB.doc(window.FB.db,'paidContent',q.id),{allowedProducts:_uniqIds(q.productIds),marks:q.marks||15,wordLimit:q.wordLimit||'',question:q.text||'',modelAnswer:q.modelAnswer||'',updatedAt:Date.now()});
         q.text='';q.modelAnswer='';
-      }else if(f.t==='quizprotect'){
+      }else if(f.t==='quizprotect'||f.t==='quizprotectall'){
         if(!isAdminUser())throw new Error('Sign in with the admin Google account first');
-        const q=(d.quizQuestions||[]).find(x=>x.id===f.id);
-        const st=(d.quizSets||[]).find(x=>x.setNo===q.setNo);
-        if(!st)throw new Error('That set has not been created — create it or move/delete the question first');
-        await syncPaidQuizSetsToFirestore(d);
-        const snap=await window.FB.getDoc(window.FB.doc(window.FB.db,'paidContent','quizset_'+st.id));
-        const full=snap.exists()?((snap.data()||{}).questions||[]):[];
-        if(!full.some(x=>x.id===q.id&&x.text))throw new Error('Protected copy could not be verified, so nothing was stubbed. Open the set in Quiz Course and check every question has text, then try again.');
-        const idx=d.quizQuestions.findIndex(x=>x.id===q.id);d.quizQuestions[idx]=_quizStub(q);
-        t('Synced to protected storage and stubbed in the admin copy. Reload the panel to edit the full text again.','ok');
+        const ids=f.t==='quizprotectall'?(f.ids||[]):[f.id];
+        const btn=document.querySelector('button[onclick*="Publish.fix(\''+key+'\'"]');
+        if(btn){btn.disabled=true;btn.textContent='Syncing '+ids.length+' question(s)…';}
+        try{
+          await syncPaidQuizSetsToFirestore(d);
+          const setCache={};let done=0;const failed=[];
+          for(const qid of ids){
+            const q=(d.quizQuestions||[]).find(x=>x.id===qid);
+            if(!q||!(q.text||'').trim()){done++;continue;}
+            const st=(d.quizSets||[]).find(x=>x.setNo===q.setNo);
+            if(!st){failed.push(qid);continue;}
+            if(!(st.id in setCache)){
+              const snap=await window.FB.getDoc(window.FB.doc(window.FB.db,'paidContent','quizset_'+st.id));
+              setCache[st.id]=snap.exists()?((snap.data()||{}).questions||[]):[];
+            }
+            if(!setCache[st.id].some(x=>x.id===q.id&&x.text)){failed.push(qid);continue;}
+            const idx=d.quizQuestions.findIndex(x=>x.id===q.id);d.quizQuestions[idx]=_quizStub(q);done++;
+            if(btn&&done%50===0)btn.textContent='Stubbed '+done+' of '+ids.length+'…';
+          }
+          if(failed.length&&!done)throw new Error('Protected copies could not be verified, so nothing was stubbed. Open the set in Quiz Course and check every question has text, then try again.');
+          t(done+' question(s) synced to protected storage and stubbed in the admin copy.'+(failed.length?' '+failed.length+' could not be verified and were left as-is.':'')+' Reload the panel to edit full text again.',failed.length?'er':'ok');
+        }finally{if(btn){btn.disabled=false;btn.textContent='Fix all (sync + stub)';}}
       }else if(f.t==='dedupe'){
         [(d.questions||[]),(d.mocks||[]),(d.quizSets||[]),(d.quizQuestions||[]),d.essays].forEach(list=>list.forEach(x=>{if(x.productIds)x.productIds=_uniqIds(x.productIds);}));
       }else if(f.t==='course'){
