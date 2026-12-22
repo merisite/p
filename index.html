@@ -1881,7 +1881,7 @@ function renderOfferCards(){
   const hourSeed=Math.floor(Date.now()/3600000); // changes once per hour, same for everyone within that hour
   _lastOfferHourSeed=hourSeed;
   // Keep featured cards first (they're pinned promotions), shuffle the rest
-  const rawOffers=d.offers||[];
+  const rawOffers=(d.offers||[]).filter(o=>!o.hidden);
   const featured=rawOffers.filter(o=>o.featured);
   const rest=seededShuffle(rawOffers.filter(o=>!o.featured),hourSeed);
   const offers=[...featured,...rest];
@@ -2094,7 +2094,7 @@ function renderHome(){
   // Course card icon/link logic removed — cards now managed via Offers & Discounts in admin
   renderOfferCards();
   const tm={};d.sectionTypes.forEach(s=>tm[s.id]=s);
-  const activeExams=d.exams.filter(e=>e.status==="active");
+  const activeExams=d.exams.filter(e=>e.status==="active"&&e.showHome!==false);
   const icons={email:'<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',situation:'<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',report:'<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',precis:'<line x1="21" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="13" y1="18" x2="3" y2="18"/>',essay:'<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/>',comprehension:'<path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/>'};
   const examCards=activeExams.map(ex=>{
     const qCount=d.questions.filter(q=>q.examId===ex.id&&q.active).length;
@@ -2150,6 +2150,7 @@ function renderHome(){
       <div class="hc-desc">${escapeHTML(ec.desc)}</div>
     </div>`;
   });
+  ((cfg.customCards||[])).forEach(function(c){if(c.hidden||!c.title)return;cardMap['custom:'+c.id]=`<div class="hcard" onclick="goCustomCard('${c.id}')"><div class="hc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/></svg></div><div class="hc-title">${escapeHTML(c.title)}</div><div class="hc-desc">${escapeHTML(c.desc||'')}</div></div>`;});
   const soC=soCfg();
   if(soC.enabled){
     cardMap.so=`<div class="hcard" onclick="goSO()">
@@ -2167,10 +2168,11 @@ function renderHome(){
   cardMap.typing=typingCardHTML;cardMap.quiz=computerQuizCardHTML;
   // Order: set from the admin panel (Section Types -> Practice card order); any card not listed there keeps its default place.
   const exessKeys=Object.keys(cardMap).filter(k=>k.indexOf("exess:")===0);
-  const defaultOrder=["quiz","essaylib","niclessays","so"].concat(exessKeys,["sec:essay","sec:precis","sec:comprehension","typing","sec:email","sec:situation","sec:report"],allSections.map(x=>"sec:"+x.id),["typing"]);
+  const defaultOrder=["quiz","essaylib","niclessays","so"].concat(exessKeys,Object.keys(cardMap).filter(function(k){return k.indexOf("custom:")===0;}),["sec:essay","sec:precis","sec:comprehension","typing","sec:email","sec:situation","sec:report"],allSections.map(x=>"sec:"+x.id),["typing"]);
   const saved=Array.isArray(cfg.practiceOrder)?cfg.practiceOrder:[];
   const seen={},finalOrder=[];
-  saved.concat(defaultOrder).forEach(k=>{if(cardMap[k]&&!seen[k]){seen[k]=1;finalOrder.push(k);}});
+  const _hid=Array.isArray(cfg.practiceHidden)?cfg.practiceHidden:[];
+  saved.concat(defaultOrder).forEach(k=>{if(cardMap[k]&&!seen[k]&&_hid.indexOf(k)<0){seen[k]=1;finalOrder.push(k);}});
   // Admin can rename any card (title and description) from Section Types -> Practice card order.
   const ov=cfg.practiceCardText||{};
   const withText=function(k,html){
@@ -2201,8 +2203,15 @@ function renderFeaturedEssays(){
       </div>
     </div>`).join('');
 }
-var _esTag=null; // when set (e.g. "insurance"), the Essay Library only shows essays whose category or tags match
-function esMatchesTag(e,tag){const t=String(tag||'').toLowerCase();if(!t)return true;return String(e.category||'').toLowerCase().indexOf(t)>-1||(e.tags||[]).some(function(x){return String(x).toLowerCase().indexOf(t)>-1;});}
+var _esTitle='';var _esTag=null; // when set (e.g. "insurance"), the Essay Library only shows essays whose category or tags match
+function esMatchesTag(e,tag){if(String(tag||"").indexOf("exam:")===0){const pr=String(tag).slice(5).split("|");if(e.examId!==pr[0])return false;if(pr[1]&&String(e.category||"")!==pr[1]&&(e.categoryId||"")!==pr[1])return false;return true;}const t=String(tag||'').toLowerCase();if(!t)return true;return String(e.category||'').toLowerCase().indexOf(t)>-1||(e.tags||[]).some(function(x){return String(x).toLowerCase().indexOf(t)>-1;});}
+function goCustomCard(id){const c=((D().siteSettings||{}).customCards||[]).find(function(x){return x.id===id;});if(!c)return;
+  if(c.type==='library'){_esTag='exam:'+c.examId+(c.category?'|'+c.category:'');_esTitle=c.title||'Essays';_esCategory='all';_esSelectedId=null;showS('essays');renderEssayLibrary();}
+  else if(c.type==='course'&&c.productId){showUnlockOptions([c.productId]);}
+  else if(c.type==='quiz'){showS('quizlist');renderQuizList();}
+  else if(c.type==='exam'&&c.examId){showMockList(c.examId);}
+  else if(c.type==='link'&&c.url){window.open(c.url,'_blank','noopener');}
+}
 function goNiclEssays(){_esTag='insurance';_esCategory='all';_esSelectedId=null;showS('essays');renderEssayLibrary();}
 let _esSelectedId=null;
 let _esCategory='all';
@@ -2210,8 +2219,8 @@ let _esViewMode='essay'; // 'essay' | 'breakdown'
 function renderEssayLibrary(){
   const d=D();
   const hd=document.querySelector('#essays .ph-ti'),sb=document.querySelector('#essays .ph-su');
-  if(hd)hd.textContent=_esTag?'NICL AO essays':'Essay Library';
-  if(sb)sb.textContent=_esTag?'All insurance-category essays — read free, then practise writing your own.':'Browse model essays by topic — free to read, practice writing your own anytime.';
+  if(hd)hd.textContent=_esTag?(String(_esTag).indexOf('exam:')===0?(_esTitle||'Essays'):'NICL AO essays'):'Essay Library';
+  if(sb)sb.textContent=_esTag?(String(_esTag).indexOf('exam:')===0?'Model essays for this exam, grouped by category. Read, then practise writing your own.':'All insurance-category essays — read free, then practise writing your own.'):'Browse model essays by topic — free to read, practice writing your own anytime.';
   const essays=(d.essays||[]).filter(e=>e.active!==false&&(!_esTag||esMatchesTag(e,_esTag)));
   const cats=Array.from(new Set(essays.map(e=>e.category).filter(Boolean)));
   document.getElementById('es-cat-pills').innerHTML=
@@ -2230,7 +2239,7 @@ function filterEssays(){
     .filter(e=>_esCategory==='all'||e.category===_esCategory)
     .filter(e=>!q||(e.title||'').toLowerCase().includes(q)||(e.tags||[]).join(' ').toLowerCase().includes(q)||(e.category||'').toLowerCase().includes(q));
   const listEl=document.getElementById('es-list');
-  if(!essays.length){listEl.innerHTML='<div style="color:var(--t2);font-size:.82rem;padding:16px 4px">'+(_esTag?'No insurance essays yet. Tag an essay with "Insurance" in the admin and it will appear here.':'No essays found.')+'</div>';return;}
+  if(!essays.length){listEl.innerHTML='<div style="color:var(--t2);font-size:.82rem;padding:16px 4px">'+(_esTag?(String(_esTag).indexOf('exam:')===0?'No essays here yet. Check back soon!':'No insurance essays yet. Tag an essay with "Insurance" in the admin and it will appear here.'):'No essays found.')+'</div>';return;}
   listEl.innerHTML=essays.map(e=>{
     const isSelected=_esSelectedId===e.id;
     return `<div class="q-item" onclick="selectEssay('${e.id}')" style="flex-direction:row;align-items:center;gap:10px;padding:10px;${isSelected?'border-color:var(--aborder);background:var(--adim)':''}">
@@ -6306,7 +6315,7 @@ function soCfg(){
 }
 var _exEss=null,_exEssFrom=null;
 function goSO(){_exEss=null;_exEssFrom=null;showS("soessay");renderSO();}
-function goExEssay(examId){_exEss=examId;_exEssFrom=examId;showS("soessay");renderSO();}
+function goExEssay(examId){_exEssCat="all";_exEss=examId;_exEssFrom=examId;showS("soessay");renderSO();}
 function exEssayCfg(ex){const c=(ex&&ex.essayCard)||{};return{enabled:!!c.enabled&&ex.status==="active",title:c.title||("Essay Writing ("+(ex&&ex.name||"")+")"),desc:c.desc||("Essay tests for "+(ex&&ex.name||""))};}
 function renderExamEssays(){
   const d=D(),ex=(d.exams||[]).find(function(e){return e.id===_exEss;}),c=exEssayCfg(ex);
@@ -6318,8 +6327,17 @@ function renderExamEssays(){
   const qs=(d.questions||[]).filter(function(q){return q.examId===ex.id&&q.type==="essay"&&!q.soPostId&&q.active&&hasUsableContent(q);});
   if(!qs.length){cardsEl.innerHTML="";emptyEl.style.display="block";emptyEl.textContent="Tests for this section will be added soon. Check back!";return;}
   emptyEl.style.display="none";
-  cardsEl.innerHTML=qs.map(soTestCard).join("");
+  const cats=(d.examCategories||[]).filter(function(c){return c.examId===ex.id&&qs.some(function(q){return q.categoryId===c.id;});});
+  let list=qs;
+  if(cats.length){
+    if(_exEssCat!=="all"&&!cats.some(function(c){return c.id===_exEssCat;}))_exEssCat="all";
+    tabsEl.innerHTML='<button class="stab'+(_exEssCat==="all"?" on":"")+'" onclick="setExEssCat(\'all\')">All <small>'+qs.length+'</small></button>'+cats.map(function(c){const n=qs.filter(function(q){return q.categoryId===c.id;}).length;return '<button class="stab'+(c.id===_exEssCat?" on":"")+'" onclick="setExEssCat(\''+c.id+'\')">'+escapeHTML(c.name)+' <small>'+n+'</small></button>';}).join("");
+    if(_exEssCat!=="all")list=qs.filter(function(q){return q.categoryId===_exEssCat;});
+  }
+  cardsEl.innerHTML=list.map(soTestCard).join("");
 }
+var _exEssCat="all";
+function setExEssCat(id){_exEssCat=id;renderSO();}
 function setSOPost(id){_soPost=id;renderSO();}
 function renderSO(){
   if(_exEss){renderExamEssays();return;}

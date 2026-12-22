@@ -5,188 +5,306 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <link rel="icon" type="image/png" href="data:image/png;base64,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"/>
 <title>DPT Admin</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet"/>
 <style>
-:root{--accent:#2563eb;--ah:#1d4ed8;--adim:rgba(37,99,235,.08);--aborder:rgba(37,99,235,.25);--green:#16a34a;--gdim:rgba(22,163,74,.08);--gborder:rgba(22,163,74,.25);--red:#dc2626;--rdim:rgba(220,38,38,.08);--rborder:rgba(220,38,38,.25);--amber:#d97706;--r:10px;--rs:6px;--tr:.18s ease;}
-[data-theme=dark],[data-theme=dark-default]{--bg:#0e1117;--bg2:#161c27;--bg3:#1c2333;--bg4:#232d40;--t:#d1d9e6;--t2:#7a8499;--t3:#3a4150;--b:#252d3d;}
+/* =====================================================================
+   ADMIN THEME — same look as the student site (navy #16213A, gold #E2B714,
+   dotted background, 2px borders, hard offset shadows, pill buttons,
+   Space Grotesk headings). Class names are unchanged so all existing
+   admin code keeps working. --b = soft divider, --bb = brand border.
+   ===================================================================== */
+:root{
+  --gold:#E2B714;--ink:#16213A;--navy:#16213A;--navy2:#1C2A47;
+  --accent:#E2B714;--ah:#F0C633;--adim:rgba(226,183,20,.12);--aborder:rgba(226,183,20,.45);
+  --green:#4CAF50;--gdim:rgba(76,175,80,.12);--gborder:rgba(76,175,80,.4);
+  --red:#E0626E;--rdim:rgba(224,98,110,.12);--rborder:rgba(224,98,110,.4);--amber:#E2A014;
+  --r:10px;--rs:6px;--rl:14px;--tr:.15s ease;
+  --head:'Space Grotesk','Inter',sans-serif;
+  --bb:color-mix(in srgb,var(--t) 78%,var(--bg));
+  --sh:2px 2px 0 color-mix(in srgb,var(--bb) 42%,transparent);
+  --sh3:3px 3px 0 color-mix(in srgb,var(--bb) 38%,transparent);
+  --ring:0 0 0 3px rgba(226,183,20,.4);
+  --dot:radial-gradient(rgba(199,208,224,.08) 1px,transparent 1px);
+}
+/* default = brand dark */
+:root,[data-theme=dark],[data-theme=dark-default]{--bg:#0F1420;--bg2:#161C27;--bg3:#1C2333;--bg4:#232D40;--t:#E7ECF5;--t2:#8A93A8;--t3:#3A4150;--b:#2B3652;}
 [data-theme=dark-vs]{--bg:#1e1e1e;--bg2:#252526;--bg3:#2d2d30;--bg4:#333337;--t:#cccccc;--t2:#858585;--t3:#444;--b:#3c3c3c;}
-[data-theme=dark-obsidian]{--bg:#0a0a0a;--bg2:#111111;--bg3:#1a1a1a;--bg4:#222222;--t:#e8e8e8;--t2:#666;--t3:#333;--b:#2a2a2a;}
-[data-theme=light],[data-theme=light-default]{--bg:#f6f8fa;--bg2:#fff;--bg3:#f0f2f5;--bg4:#e8ecf0;--t:#1a1f2e;--t2:#57606a;--t3:#c8d0da;--b:#d0d7de;}
+[data-theme=dark-obsidian]{--bg:#0a0a0a;--bg2:#111111;--bg3:#1a1a1a;--bg4:#222222;--t:#e8e8e8;--t2:#777;--t3:#333;--b:#2a2a2a;}
+[data-theme=light],[data-theme=light-default],[data-theme=light-warm],[data-theme=light-clean]{
+  --accent:#A8791B;--ah:#8A6414;--adim:#F5E9C7;--aborder:rgba(28,42,71,.35);
+  --green:#16803D;--gdim:#E3F3E9;--gborder:rgba(22,128,61,.4);--red:#C0392B;--rdim:#FBEAE8;--rborder:rgba(192,57,43,.4);--amber:#9A6300;
+  --dot:radial-gradient(rgba(22,33,58,.09) 1px,transparent 1px);
+}
+[data-theme=light],[data-theme=light-default]{--bg:#F4F6FA;--bg2:#FFFFFF;--bg3:#EDF1F8;--bg4:#D8E2F2;--t:#16213A;--t2:#55617A;--t3:#B7C1D6;--b:#CBD3E4;}
 [data-theme=light-warm]{--bg:#faf8f5;--bg2:#fff;--bg3:#f5f1eb;--bg4:#ede8df;--t:#2c2416;--t2:#7a6e60;--t3:#c8bfb0;--b:#ddd6ca;}
 [data-theme=light-clean]{--bg:#f2f4f8;--bg2:#fff;--bg3:#eaedf3;--bg4:#e0e4ec;--t:#1c2237;--t2:#5e6b85;--t3:#bcc4d4;--b:#d4d9e6;}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);min-height:100vh;font-size:14px;}
+body{font-family:'Inter',sans-serif;background-color:var(--bg);background-image:var(--dot);background-size:16px 16px;color:var(--t);min-height:100vh;font-size:14px}
+h1,h2,h3,h4{font-family:var(--head)}
 .ic{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
-.ic svg{stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ic svg{stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* anything that sets an accent background inline gets readable ink on it */
+[style*="background:var(--accent)"],[style*="background:var(--ah)"],[style*="background: var(--accent)"]{color:var(--ink)!important}
 
 /* LOGIN */
 #ls{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
-.lbox{background:var(--bg2);border:1px solid var(--b);border-radius:14px;padding:40px 34px;width:100%;max-width:390px}
-.llogo{width:42px;height:42px;background:var(--accent);border-radius:var(--rs);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:#fff}
-.ltitle{font-size:1.1rem;font-weight:700;text-align:center;margin-bottom:4px}
+.lbox{background:var(--bg2);border:2px solid var(--bb);border-radius:var(--rl);padding:40px 34px;width:100%;max-width:390px;box-shadow:6px 6px 0 var(--gold)}
+.llogo{width:44px;height:44px;background:var(--gold);border:2px solid var(--bb);border-radius:10px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:var(--ink)}
+.ltitle{font-family:var(--head);font-size:1.25rem;font-weight:800;text-transform:uppercase;text-align:center;margin-bottom:4px}
 .lsub{font-size:.78rem;color:var(--t2);text-align:center;margin-bottom:26px}
 .lf label{font-size:.68rem;color:var(--t2);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:5px;font-weight:500}
-.lf input{width:100%;background:var(--bg3);border:1px solid var(--b);border-radius:var(--rs);padding:9px 12px;color:var(--t);font-size:.85rem;outline:none;font-family:'Inter',sans-serif;transition:border-color var(--tr);margin-bottom:12px}
-.lf input:focus{border-color:var(--accent)}
-.lbtn{width:100%;background:var(--accent);color:#fff;border:none;padding:10px;border-radius:var(--rs);font-size:.85rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:background var(--tr)}
-.lbtn:hover{background:var(--ah)}
+.lf input{width:100%;background:var(--bg2);border:2px solid var(--bb);border-radius:var(--r);padding:9px 12px;color:var(--t);font-size:.85rem;outline:none;font-family:'Inter',sans-serif;margin-bottom:12px}
+.lf input:focus{box-shadow:var(--ring)}
+.lbtn{width:100%;background:var(--gold);color:var(--ink);border:2px solid var(--bb);padding:11px;border-radius:999px;font-family:var(--head);font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;box-shadow:var(--sh);transition:transform .12s,box-shadow .12s}
+.lbtn:hover{transform:translate(-2px,-2px);box-shadow:var(--sh3)}
 .lerr{color:var(--red);font-size:.75rem;text-align:center;margin-top:10px;display:none}
 .lhint{font-size:.68rem;color:var(--t2);text-align:center;margin-top:14px}
 
 /* SHELL */
 #sh{display:none}
-.topbar{background:var(--bg2);border-bottom:1px solid var(--b);height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:100}
-.tb-l{display:flex;align-items:center;gap:9px}
-.tlogo{width:26px;height:26px;background:var(--accent);border-radius:5px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700}
-.tname{font-size:.85rem;font-weight:700}
-.tbadge{font-size:.65rem;background:var(--bg3);border:1px solid var(--b);color:var(--t2);padding:2px 8px;border-radius:10px;font-family:'JetBrains Mono',monospace}
+.topbar{background:var(--bg2);border-bottom:2px solid var(--bb);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:100;gap:10px}
+.tb-l{display:flex;align-items:center;gap:9px;min-width:0}
+.tlogo{width:30px;height:30px;background:var(--gold);border:2px solid var(--bb);border-radius:7px;display:flex;align-items:center;justify-content:center;color:var(--ink);font-family:var(--head);font-size:10px;font-weight:800;flex-shrink:0}
+.tname{font-family:var(--head);font-size:.95rem;font-weight:800;text-transform:uppercase}
+.tbadge{font-size:.62rem;background:var(--bg3);border:1.5px solid var(--bb);color:var(--t2);padding:2px 9px;border-radius:999px;font-family:'JetBrains Mono',monospace;white-space:nowrap}
 .tb-r{display:flex;align-items:center;gap:7px}
-.saved{font-size:.72rem;color:var(--green)}
-.ib{width:30px;height:30px;border-radius:var(--rs);border:1px solid var(--b);background:transparent;color:var(--t2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--tr)}
-.ib:hover{border-color:var(--accent);color:var(--accent)}
-.tb-btn{font-size:.72rem;padding:4px 11px;border-radius:var(--rs);border:1px solid var(--b);background:transparent;color:var(--t2);cursor:pointer;font-family:'Inter',sans-serif;transition:all var(--tr)}
-.tb-btn:hover{border-color:var(--accent);color:var(--accent)}
-.tb-btn.danger:hover{border-color:var(--red);color:var(--red)}
+.saved{font-size:.72rem;color:var(--green);font-weight:600}
+.ib{width:32px;height:32px;border-radius:8px;border:2px solid transparent;background:transparent;color:var(--t2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--tr)}
+.ib:hover{border-color:var(--bb);color:var(--t);background:var(--bg3)}
+.tb-btn{font-family:var(--head);font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:5px 13px;border-radius:999px;border:2px solid var(--bb);background:var(--bg2);color:var(--t);cursor:pointer;box-shadow:var(--sh);transition:transform .12s,box-shadow .12s;white-space:nowrap}
+.tb-btn:hover{transform:translate(-2px,-2px);box-shadow:var(--sh3)}
+.tb-btn.danger:hover{background:var(--rdim);color:var(--red)}
+.tb-btn.pub{background:var(--gold);color:var(--ink);display:inline-flex;align-items:center;gap:7px}
+.tb-btn.pub .cnt{background:var(--ink);color:#fff;border-radius:99px;font-size:.65rem;padding:0 7px;font-family:'JetBrains Mono',monospace}
+.burger{display:none}
 
-.layout{display:flex;min-height:calc(100vh - 52px)}
-.sb{width:200px;background:var(--bg2);border-right:1px solid var(--b);padding:10px 0;flex-shrink:0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
-.ng{font-size:.62rem;color:var(--t2);text-transform:uppercase;letter-spacing:.1em;padding:10px 14px 4px;margin-top:4px}
-.ni{display:flex;align-items:center;gap:8px;padding:7px 14px;font-size:.8rem;color:var(--t2);cursor:pointer;transition:all var(--tr);border-left:2px solid transparent}
-.ni:hover{color:var(--t);background:var(--bg3)}
-.ni.on{color:var(--accent);border-left-color:var(--accent);background:var(--adim)}
-.main{flex:1;padding:22px;overflow-y:auto;max-width:1000px}
+.layout{display:flex;min-height:calc(100vh - 56px)}
+.sb{width:232px;background:var(--navy);border-right:2px solid var(--bb);padding:12px 10px;flex-shrink:0;position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto}
+[data-theme^=dark] .sb,:root:not([data-theme]) .sb{background:#0A0E18}
+.ng{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:#7F8BA8;text-transform:uppercase;letter-spacing:.14em;padding:14px 10px 5px}
+.ni{display:flex;align-items:center;gap:10px;padding:8px 12px;margin-bottom:2px;font-family:var(--head);font-size:.82rem;font-weight:600;color:#C3CBDD;cursor:pointer;border-radius:999px;border:2px solid transparent;transition:background .12s,color .12s}
+.ni:hover{background:rgba(255,255,255,.08);color:#fff}
+.ni.on{background:var(--gold);color:var(--ink);border-color:#fff;box-shadow:2px 2px 0 rgba(255,255,255,.28)}
+.ni .nb{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:.62rem;opacity:.7}
+.main{flex:1;padding:26px 28px 80px;min-width:0;max-width:1180px}
 
 /* PAGES */
 .pg{display:none}.pg.on{display:block}
 .ph{margin-bottom:22px}
-.ph-ey{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
-.ph-ti{font-size:1.2rem;font-weight:700;letter-spacing:-.3px;margin-bottom:3px}
-.ph-su{font-size:.78rem;color:var(--t2)}
+.ph-ey{display:inline-flex;font-family:var(--head);font-size:.62rem;font-weight:700;color:var(--ink);background:var(--gold);border:2px solid var(--bb);border-radius:999px;padding:3px 12px;letter-spacing:.09em;text-transform:uppercase;margin-bottom:8px}
+.ph-ti{font-family:var(--head);font-size:1.65rem;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1.15;margin-bottom:4px}
+.ph-su{font-size:.84rem;color:var(--t2);max-width:68ch}
 
 /* CARD */
-.card{background:var(--bg2);border:1px solid var(--b);border-radius:var(--r);overflow:hidden;margin-bottom:14px}
-.ch{background:var(--bg3);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--b)}
-.cht{font-size:.8rem;font-weight:600}
+.card{background:var(--bg2);border:2px solid var(--bb);border-radius:var(--r);overflow:hidden;margin-bottom:14px;box-shadow:var(--sh3)}
+.ch{background:var(--bg3);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--bb)}
+.cht{font-family:var(--head);font-size:.84rem;font-weight:700}
 .cb{padding:16px}
 
 /* STAT */
-.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
-.st{background:var(--bg2);border:1px solid var(--b);border-radius:var(--r);padding:14px 12px}
-.sv{font-family:'JetBrains Mono',monospace;font-size:1.5rem;font-weight:600;color:var(--accent);line-height:1;margin-bottom:3px}
-.sl{font-size:.62rem;color:var(--t2);text-transform:uppercase;letter-spacing:.07em}
-.ss{font-size:.68rem;color:var(--t2);margin-top:3px}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.st{background:var(--bg2);border:2px solid var(--bb);border-radius:var(--r);padding:15px 14px;box-shadow:var(--sh3)}
+.sv{font-family:var(--head);font-size:1.9rem;font-weight:800;color:var(--t);line-height:1.05;margin-bottom:4px}
+.sl{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--t2);text-transform:uppercase;letter-spacing:.1em}
+.ss{font-size:.72rem;color:var(--t2);margin-top:4px}
 
 /* FORM */
-.fr{display:grid;gap:10px;margin-bottom:10px}
+.fr{display:grid;gap:12px;margin-bottom:12px}
 .fr.c2{grid-template-columns:1fr 1fr}.fr.c3{grid-template-columns:1fr 1fr 1fr}.fr.c1{grid-template-columns:1fr}
-.ff label{font-size:.65rem;color:var(--t2);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:4px;font-weight:500}
-.ff input,.ff select,.ff textarea{width:100%;background:var(--bg3);border:1px solid var(--b);border-radius:var(--rs);padding:8px 11px;color:var(--t);font-size:.8rem;outline:none;font-family:'Inter',sans-serif;transition:border-color var(--tr)}
-.ff input:focus,.ff select:focus,.ff textarea:focus{border-color:var(--accent)}
+.ff label{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--t2);text-transform:uppercase;letter-spacing:.09em;display:block;margin-bottom:5px;font-weight:500}
+.ff input,.ff select,.ff textarea,.so-in{width:100%;background:var(--bg2);border:2px solid var(--bb);border-radius:var(--r);padding:9px 12px;color:var(--t);font-size:.84rem;outline:none;font-family:'Inter',sans-serif;transition:box-shadow .12s}
+.ff input:focus,.ff select:focus,.ff textarea:focus,.so-in:focus{box-shadow:var(--ring),var(--sh)}
+.ff input[type=checkbox],.ff input[type=radio]{width:auto}
 .ff select option{background:var(--bg2)}
-.ff textarea{resize:vertical;min-height:70px;line-height:1.6}
-.ff textarea.tall{min-height:120px}
-.hint{font-size:.68rem;color:var(--t2);margin-top:3px;line-height:1.5}
+.ff textarea{resize:vertical;min-height:76px;line-height:1.6}
+.ff textarea.tall{min-height:130px}
+.hint{font-size:.72rem;color:var(--t2);margin-top:4px;line-height:1.5}
 
 /* BTN */
-.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:var(--rs);font-size:.78rem;font-weight:600;cursor:pointer;border:none;font-family:'Inter',sans-serif;transition:all var(--tr)}
-.bp{background:var(--accent);color:#fff}.bp:hover{background:var(--ah)}
-.bo{background:transparent;border:1px solid var(--b);color:var(--t2)}.bo:hover{border-color:var(--accent);color:var(--accent)}
-.bd{background:var(--rdim);color:var(--red);border:1px solid var(--rborder)}.bd:hover{background:rgba(220,38,38,.15)}
-.bs{background:var(--gdim);color:var(--green);border:1px solid var(--gborder)}
-.sm{padding:4px 10px;font-size:.72rem;border-radius:5px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:999px;font-family:var(--head);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;border:2px solid var(--bb);background:var(--bg2);color:var(--t);box-shadow:var(--sh);transition:transform .12s,box-shadow .12s,background .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:var(--sh3)}
+.btn:active{transform:none;box-shadow:1px 1px 0 var(--bb)}
+.btn[disabled],.btn:disabled{opacity:.45;pointer-events:none}
+.bp{background:var(--gold);color:var(--ink)}
+.bo{background:var(--bg2);color:var(--t)}
+.bd{background:var(--rdim);color:var(--red)}
+.bs{background:var(--gdim);color:var(--green)}
+.sm{padding:3px 11px;font-size:.66rem}
+.btn:focus-visible,.ni:focus-visible,.ib:focus-visible,.tb-btn:focus-visible{outline:none;box-shadow:var(--ring)}
 
 /* TABLE */
 .dt{width:100%;border-collapse:collapse}
-.dt th{text-align:left;padding:8px 12px;font-size:.62rem;color:var(--t2);text-transform:uppercase;letter-spacing:.07em;border-bottom:1px solid var(--b);background:var(--bg3);font-weight:500}
-.dt td{padding:10px 12px;font-size:.78rem;border-bottom:1px solid var(--bg3);vertical-align:middle}
+.dt th{text-align:left;padding:9px 12px;font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--t2);text-transform:uppercase;letter-spacing:.09em;border-bottom:2px solid var(--bb);background:var(--bg3);font-weight:500}
+.dt td{padding:10px 12px;font-size:.8rem;border-bottom:1.5px solid var(--b);vertical-align:middle}
 .dt tr:last-child td{border-bottom:none}
-.dt tr:hover td{background:rgba(37,99,235,.02)}
+.dt tr:hover td{background:var(--adim)}
 .td-p{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--t2)}
 .tda{display:flex;gap:5px}
 
 /* BADGE */
-.bge{display:inline-block;font-size:.62rem;padding:2px 7px;border-radius:4px;font-family:'JetBrains Mono',monospace}
-.bg-g{background:var(--gdim);color:var(--green);border:1px solid var(--gborder)}
-.bg-r{background:var(--rdim);color:var(--red);border:1px solid var(--rborder)}
-.bg-b{background:var(--adim);color:var(--accent);border:1px solid var(--aborder)}
-.bg-a{background:rgba(217,119,6,.08);color:var(--amber);border:1px solid rgba(217,119,6,.25)}
+.bge{display:inline-block;font-family:var(--head);font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:999px;border:1.5px solid var(--bb)}
+.bg-g{background:var(--gdim);color:var(--green)}
+.bg-r{background:var(--rdim);color:var(--red)}
+.bg-b{background:var(--adim);color:var(--accent)}
+.bg-a{background:rgba(217,119,6,.12);color:var(--amber)}
 
 /* TOGGLE */
-.tgl{display:flex;align-items:center;gap:7px;font-size:.8rem;color:var(--t2);margin-top:7px}
-.tgl-sw{position:relative;width:32px;height:17px;cursor:pointer;flex-shrink:0}
+.tgl{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--t);margin-top:7px;font-weight:500}
+.tgl-sw{position:relative;width:38px;height:22px;cursor:pointer;flex-shrink:0}
 .tgl-sw input{opacity:0;width:0;height:0}
-.tgl-tr{position:absolute;inset:0;background:var(--bg4);border:1px solid var(--b);border-radius:9px;transition:.25s}
-.tgl-tr::before{content:'';position:absolute;width:11px;height:11px;left:2px;bottom:2px;background:var(--t2);border-radius:50%;transition:.25s}
-.tgl-sw input:checked+.tgl-tr{background:var(--accent);border-color:var(--accent)}
-.tgl-sw input:checked+.tgl-tr::before{transform:translateX(15px);background:#fff}
+.tgl-tr{position:absolute;inset:0;background:var(--bg3);border:2px solid var(--bb);border-radius:999px;transition:.2s}
+.tgl-tr::before{content:'';position:absolute;width:12px;height:12px;left:3px;top:3px;background:var(--bb);border-radius:50%;transition:.2s}
+.tgl-sw input:checked+.tgl-tr{background:var(--gold)}
+.tgl-sw input:checked+.tgl-tr::before{transform:translateX(16px);background:var(--ink)}
 
 /* MODAL */
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.ov{position:fixed;inset:0;background:rgba(8,12,24,.65);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
 .ov.op{display:flex}
-.mo{background:var(--bg2);border:1px solid var(--b);border-radius:14px;width:100%;max-width:640px;max-height:90vh;overflow-y:auto}
-.mh{padding:14px 20px;border-bottom:1px solid var(--b);display:flex;align-items:center;justify-content:space-between}
-.mt{font-size:.95rem;font-weight:700}
-.mc{background:transparent;border:none;color:var(--t2);font-size:1.2rem;cursor:pointer;line-height:1;padding:0 2px}
+.mo{background:var(--bg2);border:2px solid var(--bb);border-radius:var(--rl);width:100%;max-width:640px;max-height:90vh;overflow-y:auto;box-shadow:6px 6px 0 var(--gold)}
+.mh{padding:14px 20px;border-bottom:2px solid var(--bb);display:flex;align-items:center;justify-content:space-between}
+.mt{font-family:var(--head);font-size:1rem;font-weight:800;text-transform:uppercase}
+.mc{background:transparent;border:none;color:var(--t2);font-size:1.3rem;cursor:pointer;line-height:1;padding:0 2px}
 .mc:hover{color:var(--t)}
 .mb{padding:20px}
-.mf{padding:12px 20px;border-top:1px solid var(--b);display:flex;justify-content:flex-end;gap:7px}
+.mf{padding:12px 20px;border-top:2px solid var(--bb);display:flex;justify-content:flex-end;gap:8px;background:var(--bg3);flex-wrap:wrap}
 
 /* TOAST */
-.toast{position:fixed;bottom:18px;right:18px;background:var(--bg2);border:1px solid var(--b);border-radius:var(--r);padding:10px 15px;font-size:.78rem;z-index:300;transform:translateY(50px);opacity:0;transition:all .3s;display:flex;align-items:center;gap:7px}
+.toast{position:fixed;bottom:18px;right:18px;background:var(--bg2);border:2px solid var(--bb);border-radius:var(--r);padding:10px 16px;font-size:.8rem;font-weight:600;z-index:300;transform:translateY(50px);opacity:0;transition:.25s;box-shadow:var(--sh3);max-width:min(92vw,420px)}
 .toast.show{transform:translateY(0);opacity:1}
-.toast.ok{border-color:var(--gborder);color:var(--green)}
-.toast.er{border-color:var(--rborder);color:var(--red)}
+.toast.ok{background:var(--gold);color:var(--ink)}
+.toast.er{border-color:var(--red);color:var(--red);background:var(--rdim)}
 
 /* COLOR SWATCHES */
 .sw-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
 .sw{width:26px;height:26px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:transform .15s,border-color .15s}
 .sw:hover,.sw.on{transform:scale(1.2);border-color:var(--t)}
-
-/* TIMING ROW */
-.tr-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--bg3);font-size:.8rem}
+.tr-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1.5px solid var(--b);font-size:.82rem}
 .tr-row:last-child{border-bottom:none}
-.mn-in{width:58px;background:var(--bg3);border:1px solid var(--b);border-radius:var(--rs);padding:4px 8px;color:var(--t);font-size:.78rem;text-align:center;outline:none;font-family:'JetBrains Mono',monospace}
-.mn-in:focus{border-color:var(--accent)}
-
-.div{height:1px;background:var(--b);margin:16px 0}
-.empty{text-align:center;padding:36px;color:var(--t2);font-size:.8rem}
-.tp-panel{position:fixed;top:52px;right:14px;background:var(--bg2);border:1px solid var(--b);border-radius:10px;padding:14px;z-index:201;display:none;box-shadow:0 4px 16px rgba(0,0,0,.3);width:220px}
-.tp-panel.open{display:block}
-.tp-lbl{font-size:.62rem;color:var(--t2);font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.mn-in{width:62px;background:var(--bg2);border:2px solid var(--bb);border-radius:var(--rs);padding:4px 8px;color:var(--t);font-size:.78rem;text-align:center;outline:none;font-family:'JetBrains Mono',monospace}
+.mn-in:focus{box-shadow:var(--ring)}
+.div{height:2px;background:var(--b);margin:16px 0}
+.empty{text-align:center;padding:36px;color:var(--t2);font-size:.82rem}
+.tp-panel,.fp-panel{position:fixed;top:60px;right:14px;background:var(--bg2);border:2px solid var(--bb);border-radius:var(--r);padding:14px;z-index:201;display:none;box-shadow:var(--sh3)}
+.tp-panel{width:230px}.fp-panel{width:200px}
+.tp-panel.open,.fp-panel.open{display:block}
+.tp-lbl{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--t2);font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
 .tp-grp{margin-bottom:10px}
 .tp-grp-sub{font-size:.6rem;color:var(--t2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
-.t-row{display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:6px;border:1px solid transparent;cursor:pointer;font-size:.75rem;color:var(--t2);transition:all .15s}
+.t-row{display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:999px;border:2px solid transparent;cursor:pointer;font-size:.76rem;color:var(--t2);transition:all .15s}
 .t-row:hover{background:var(--bg3);color:var(--t)}
-.t-row.on{border-color:var(--accent);color:var(--accent);background:rgba(37,99,235,.07)}
-.t-swatch{width:22px;height:14px;border-radius:3px;flex-shrink:0;border:1px solid rgba(0,0,0,.1)}
-.fp-panel{position:fixed;top:52px;right:14px;background:var(--bg2);border:1px solid var(--b);border-radius:10px;padding:14px;z-index:201;display:none;box-shadow:0 4px 16px rgba(0,0,0,.3);width:190px}
-.fp-panel.open{display:block}
+.t-row.on{border-color:var(--bb);color:var(--t);background:var(--adim)}
+.t-swatch{width:22px;height:14px;border-radius:3px;flex-shrink:0;border:1px solid rgba(0,0,0,.15)}
+.text-editor-row{background:var(--bg3);border:2px solid var(--b);border-radius:var(--r);padding:12px;margin-bottom:8px}
+.ter-label{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--t2);text-transform:uppercase;letter-spacing:.09em;margin-bottom:5px;font-weight:500}
+.ter-input{width:100%;background:transparent;border:none;color:var(--t);font-size:.84rem;outline:none;font-family:'Inter',sans-serif;line-height:1.5;resize:none}
 
-/* TEXT EDITOR ROWS */
-.text-editor-row{background:var(--bg3);border:1px solid var(--b);border-radius:var(--rs);padding:12px;margin-bottom:8px}
-.ter-label{font-size:.65rem;color:var(--t2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px;font-weight:500}
-.ter-input{width:100%;background:transparent;border:none;color:var(--t);font-size:.82rem;outline:none;font-family:'Inter',sans-serif;line-height:1.5;resize:none}
-
-@media(max-width:720px){.sb{display:none}.sg{grid-template-columns:repeat(2,1fr)}.fr.c2,.fr.c3{grid-template-columns:1fr}}
-.qzt-bar{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--b);margin:4px 0 16px;position:sticky;top:0;background:var(--bg);z-index:5}
-.qzt{padding:10px 16px;border:none;background:transparent;color:var(--t2);font-weight:700;font-size:.8rem;border-bottom:3px solid transparent;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:7px}
-.qzt:hover{color:var(--t)}
-.qzt.on{color:var(--accent);border-bottom-color:var(--accent)}
-.qzseg{display:inline-flex;border:1px solid var(--b);border-radius:var(--rs);overflow:hidden;margin-bottom:14px}
-.qzs{padding:8px 16px;border:none;background:var(--bg2);color:var(--t2);font-weight:700;font-size:.76rem;cursor:pointer;font-family:inherit}
-.qzs.on{background:var(--accent);color:var(--bg)}
-.qz-opt-n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--bg3);color:var(--t2);font-size:.68rem;font-weight:700;flex-shrink:0}
-.qz-tgl{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:.74rem;font-weight:700;color:var(--t2);user-select:none}
+/* QUIZ / SO helpers (existing pages) */
+.qzt-bar{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--bb);margin:4px 0 16px;position:sticky;top:56px;background:var(--bg);z-index:5;padding-bottom:8px}
+.qzt{padding:7px 15px;border:2px solid var(--bb);background:var(--bg2);color:var(--t);font-family:var(--head);font-weight:700;font-size:.74rem;text-transform:uppercase;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.qzt:hover{box-shadow:var(--sh)}
+.qzt.on{background:var(--gold);color:var(--ink)}
+.qzseg{display:inline-flex;border:2px solid var(--bb);border-radius:999px;overflow:hidden;margin-bottom:14px}
+.qzs{padding:7px 16px;border:none;background:var(--bg2);color:var(--t2);font-family:var(--head);font-weight:700;font-size:.72rem;text-transform:uppercase;cursor:pointer}
+.qzs.on{background:var(--gold);color:var(--ink)}
+.qz-opt-n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--bg3);border:1.5px solid var(--bb);color:var(--t2);font-size:.68rem;font-weight:700;flex-shrink:0}
+.qz-tgl{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:.76rem;font-weight:700;color:var(--t2);user-select:none}
 .qz-tgl input{display:none}
-.qz-tg{position:relative;width:38px;height:21px;border-radius:21px;background:var(--b);transition:.2s;flex-shrink:0}
-.qz-tg::after{content:"";position:absolute;left:3px;top:3px;width:15px;height:15px;border-radius:50%;background:#fff;transition:.2s}
-.qz-tgl input:checked+.qz-tg{background:#22c55e}.qz-tgl input:checked+.qz-tg::after{transform:translateX(17px)}
-.qz-warn{background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.5);border-radius:var(--rs);padding:11px 14px;font-size:.76rem;line-height:1.6;margin-bottom:12px;color:var(--t)}
-.qzf-h{font-size:.66rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--t2);margin:18px 0 9px}
-.so-in{width:100%;padding:8px 10px;border-radius:var(--rs);border:1px solid var(--b);background:var(--bg3);color:var(--t);font-size:.82rem;font-family:inherit}
+.qz-tg{position:relative;width:40px;height:22px;border-radius:22px;background:var(--bg3);border:2px solid var(--bb);transition:.2s;flex-shrink:0}
+.qz-tg::after{content:"";position:absolute;left:3px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--bb);transition:.2s}
+.qz-tgl input:checked+.qz-tg{background:var(--gold)}.qz-tgl input:checked+.qz-tg::after{transform:translateX(18px);background:var(--ink)}
+.qz-warn{background:var(--adim);border:2px solid var(--bb);border-radius:var(--r);padding:11px 14px;font-size:.78rem;line-height:1.6;margin-bottom:12px;color:var(--t)}
+.qzf-h{font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--t2);margin:18px 0 9px}
 .so-l{font-size:.72rem;color:var(--t2);display:block;margin:14px 0 5px}
-.so-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--b)}
+.so-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-bottom:1.5px solid var(--b)}
 .so-row:last-child{border-bottom:none}
+
+/* NEW: dashboard / forms / lists / publish check */
+.hero{background:var(--navy);color:#fff;border:2px solid var(--bb);border-radius:var(--rl);padding:24px 26px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;box-shadow:5px 5px 0 var(--gold);margin-bottom:18px}
+[data-theme^=dark] .hero,:root:not([data-theme]) .hero{background:var(--navy2)}
+.hero h1{font-size:1.6rem;font-weight:800;text-transform:uppercase;line-height:1.1}
+.hero p{color:#B7C1D9;margin-top:5px;font-size:.88rem}
+.hero .sp{flex:1}
+.hero .btn.bp{border-color:#fff;box-shadow:3px 3px 0 rgba(255,255,255,.35);padding:12px 24px;font-size:.84rem}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;background:var(--gold);color:var(--ink);border:2px solid #fff;border-radius:999px;padding:3px 12px 3px 9px;font-family:var(--head);font-weight:700;font-size:.6rem;letter-spacing:.09em;text-transform:uppercase;margin-bottom:9px}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.attn{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:var(--r);border:2px solid var(--bb);cursor:pointer;box-shadow:var(--sh3);margin-bottom:18px;background:var(--bg2)}
+.attn.bad{background:var(--rdim)}.attn.ok{background:var(--gdim)}
+.attn b{display:block;font-family:var(--head);font-size:.92rem}
+.attn span{font-size:.8rem;color:var(--t2)}
+.dot{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;flex-shrink:0;border:2px solid currentColor;font-size:.7rem;font-weight:800;line-height:1}
+.dot.ok{background:var(--gdim);color:var(--green)}.dot.bad{background:var(--rdim);color:var(--red)}.dot.warn{background:rgba(217,119,6,.14);color:var(--amber)}
+.list2{border:2px solid var(--bb);border-radius:var(--r);background:var(--bg2);box-shadow:var(--sh3);overflow:hidden;margin-bottom:14px}
+.li2{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1.5px solid var(--b)}
+.li2:first-child{border-top:0}
+.li2 .mc2{flex:1;min-width:0}
+.li2 .ttl{font-weight:600;font-size:.86rem;line-height:1.35}
+.li2 .meta{font-size:.74rem;color:var(--t2);display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:2px}
+.li2 .num{width:24px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--t2)}
+.li2 .acts{display:flex;align-items:center;gap:3px;flex-shrink:0}
+.ibtn{width:30px;height:30px;border-radius:8px;display:inline-grid;place-items:center;color:var(--t2);border:2px solid transparent;cursor:pointer;background:transparent;font-size:.8rem}
+.ibtn:hover{background:var(--bg3);color:var(--t);border-color:var(--bb)}
+.ibtn[disabled]{opacity:.25;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip2{display:inline-flex;align-items:center;gap:7px;padding:5px 14px;border-radius:999px;border:2px solid var(--bb);background:var(--bg2);font-family:var(--head);font-weight:700;font-size:.72rem;color:var(--t);cursor:pointer}
+.chip2.on{background:var(--gold);color:var(--ink)}
+.chip2:hover{box-shadow:var(--sh)}
+.seg2{display:inline-flex;background:var(--bg2);border:2px solid var(--bb);border-radius:999px;padding:3px;gap:3px;box-shadow:var(--sh)}
+.seg2 button{padding:5px 20px;border-radius:999px;font-family:var(--head);font-weight:700;font-size:.74rem;text-transform:uppercase;color:var(--t2);background:transparent;border:0;cursor:pointer}
+.seg2 button.on{background:var(--gold);color:var(--ink)}
+.seg2 button.on.paid{background:var(--navy);color:#fff}
+.seg2 button.on.free{background:var(--gdim);color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+.sticky{position:sticky;top:76px}
+.made{list-style:none}
+.made li{display:flex;gap:11px;padding:10px 0;border-top:1.5px solid var(--b);align-items:flex-start}
+.made li:first-child{border-top:0}
+.made b{font-family:var(--head);font-size:.84rem;display:block}
+.made span.s{font-size:.74rem;color:var(--t2)}
+.linkbox{font-family:'JetBrains Mono',monospace;font-size:.7rem;background:var(--adim);border:2px dashed var(--bb);padding:8px 10px;border-radius:var(--rs);word-break:break-all}
+.wc{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;color:var(--t2);margin-top:5px}
+.wc .good{color:var(--green);font-weight:700}.wc .low{color:var(--amber);font-weight:700}
+.chk{border:2px solid var(--bb);border-radius:var(--r);overflow:hidden;margin-top:12px;box-shadow:var(--sh)}
+.chk-h{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg3);font-family:var(--head);font-weight:700;font-size:.88rem}
+.issue{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1.5px solid var(--b);flex-wrap:wrap}
+.issue .tx{flex:1;min-width:200px;font-size:.84rem}
+.issue .tx small{display:block;color:var(--t2);font-size:.74rem}
+.issue select{background:var(--bg2);border:2px solid var(--bb);border-radius:var(--rs);padding:4px 8px;color:var(--t);font-size:.78rem;max-width:230px}
+.phone{background:var(--bg);background-image:var(--dot);background-size:16px 16px;border:2px solid var(--bb);border-radius:22px;padding:12px;max-width:310px;margin:0 auto;box-shadow:var(--sh3)}
+.phone .pt{font-family:'JetBrains Mono',monospace;font-size:.55rem;text-transform:uppercase;letter-spacing:.12em;color:var(--t2);margin:8px 2px 5px}
+.phone .pc{background:var(--bg2);border:2px solid var(--bb);border-radius:var(--r);padding:6px 9px;font-family:var(--head);font-size:.7rem;font-weight:700;display:flex;gap:8px;align-items:center;margin-bottom:5px;box-shadow:var(--sh)}
+.phone .pc i{width:18px;height:18px;border-radius:5px;background:var(--gold);border:2px solid var(--bb);flex-shrink:0}
+.phone .pc.off{opacity:.3;text-decoration:line-through}
+.offer-prev{border:2px solid var(--bb);background:var(--bg2);border-radius:var(--r);padding:13px;max-width:280px;position:relative;box-shadow:4px 4px 0 var(--gold)}
+.offer-prev .bd2{position:absolute;right:10px;top:10px;background:var(--gold);color:var(--ink);border:1.5px solid var(--bb);font-family:var(--head);font-size:.55rem;font-weight:700;padding:2px 8px;border-radius:99px;max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.offer-prev h4{font-size:.9rem;margin:20px 0 4px}
+.offer-prev p{font-size:.72rem;color:var(--t2);margin-bottom:8px}
+.offer-prev .pr{font-family:var(--head);font-weight:800;font-size:1.15rem}
+.offer-prev .pr s{font-weight:500;font-size:.76rem;color:var(--t2);margin-left:6px}
+.offer-prev .pr em{font-style:normal;font-size:.68rem;color:var(--green);font-weight:700;margin-left:6px}
+.addpop{position:absolute;z-index:150;background:var(--bg2);border:2px solid var(--bb);border-radius:var(--rl);box-shadow:5px 5px 0 var(--gold);padding:6px;min-width:270px}
+.addpop button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 10px;border-radius:9px;font-family:var(--head);font-weight:700;font-size:.86rem;background:transparent;border:0;color:var(--t);cursor:pointer}
+.addpop button:hover{background:var(--adim)}
+.addpop button small{display:block;font-weight:400;font-family:'Inter',sans-serif;color:var(--t2);font-size:.72rem}
+.addpop .pi{width:32px;height:32px;border-radius:8px;background:var(--gold);color:var(--ink);border:2px solid var(--bb);display:grid;place-items:center;flex-shrink:0}
+
+/* RESPONSIVE */
+.scrim-m{display:none}
+@media(max-width:1000px){.split{grid-template-columns:1fr}.sticky{position:static}.sg{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){
+  .burger{display:flex}
+  .sb{position:fixed;left:0;top:56px;bottom:0;height:auto;width:272px;transform:translateX(-102%);transition:transform .22s;z-index:150}
+  body.navopen .sb{transform:none;box-shadow:0 0 50px rgba(0,0,0,.5)}
+  body.navopen .scrim-m{display:block;position:fixed;inset:56px 0 0 0;background:rgba(8,12,24,.55);z-index:140}
+  .main{padding:18px 14px 80px}
+  .ph-ti{font-size:1.35rem}
+  .fr.c2,.fr.c3{grid-template-columns:1fr}
+  .tbadge,.tname,#tb-preview{display:none}
+  .hero{padding:18px}.hero h1{font-size:1.3rem}
+  .li2{flex-wrap:wrap}.li2 .mc2{flex:1 1 100%}.li2 .num{display:none}
+  .dt{display:block;overflow-x:auto}
+  .tb-btn.pub .lbl{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -240,14 +358,16 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);min-heig
 <div id="sh">
   <div class="topbar">
     <div class="tb-l">
+      <button class="ib burger" onclick="document.body.classList.toggle('navopen')" aria-label="Menu" title="Menu"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <div class="tlogo">DPT</div>
       <div class="tname">Admin</div>
       <div class="tbadge">Descriptive Prep Today</div>
     </div>
     <div class="tb-r">
       <span class="saved" id="saved"></span>
-      <button class="tb-btn bs" onclick="window.open('index.html','_blank')">Preview Site</button>
-      <button class="tb-btn" id="tb-publish-btn" onclick="quickPublish()" style="display:none;border-color:var(--gborder);color:var(--green)">
+      <button class="tb-btn" id="tb-preview" onclick="window.open('index.html','_blank')">Preview Site</button>
+      <button class="tb-btn pub" id="pubBtn" onclick="Publish.open()" title="Check everything, then publish"><svg width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1-2 4-2 6 2 0 5-.5 6-2M14 4c3-1.5 6-1 7-1 0 1 .5 4-1 7l-7 7-6-6z"/><circle cx="15" cy="9" r="1.5"/></svg><span class="lbl">Publish</span><span class="cnt" id="pubCnt" style="display:none">0</span></button>
+      <button class="tb-btn" id="tb-publish-btn" onclick="quickPublish()" style="display:none!important;border-color:var(--gborder);color:var(--green)">
         <span class="ic" style="width:12px;height:12px;margin-right:3px"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></span>Publish
       </button>
       <button class="ib" onclick="toggleTheme()" title="Theme">
@@ -266,47 +386,81 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);min-heig
   </div>
 
   <div class="layout">
+    <div class="scrim-m" onclick="document.body.classList.remove('navopen')"></div>
     <div class="sb">
       <div class="ng">Overview</div>
       <div class="ni on" data-p="dash" onclick="nav('dash')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>Dashboard</div>
       <div class="ni" data-p="users" onclick="nav('users')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></span>Users</div>
       <div class="ng">Content</div>
-      <div class="ni" data-p="qs" onclick="nav('qs')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>Questions</div>
       <div class="ni" data-p="exams" onclick="nav('exams')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span>Exams</div>
-      <div class="ni" data-p="mocks" onclick="nav('mocks')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></span>Mocks</div>
-      <div class="ni" data-p="paidmocks" onclick="nav('paidmocks')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>Paid Mocks</div>
+      <div class="ni" data-p="cats" onclick="nav('cats')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 011-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg></span>Categories</div>
       <div class="ni" data-p="essays" onclick="nav('essays')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></span>Essays</div>
-      <div class="ni" data-p="so" onclick="nav('so')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg></span>Essay (IBPS SO)</div>
+      <div class="ni" data-p="so" onclick="nav('so')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg></span>Essay Writing (IBPS SO)</div>
+      <div class="ni" data-p="mocks" onclick="nav('mocks')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></span>Mocks / Tests</div>
+      <div class="ni" data-p="qs" onclick="nav('qs')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>Questions</div>
       <div class="ni" data-p="quizcourse" onclick="nav('quizcourse')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>Quiz Course</div>
       <div class="ni" data-p="livetracker" onclick="nav('livetracker')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></span>Live Tracker</div>
-      <div class="ni" data-p="secs" onclick="nav('secs')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="9" x2="9" y2="21"/></svg></span>Sections</div>
-      <div class="ni" data-p="typing" onclick="nav('typing')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg></span>Typing Paras</div>
-      <div class="ng">Settings</div>
+      <div class="ni" data-p="typing" onclick="nav('typing')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg></span>Typing Paragraphs</div>
+      <div class="ni" data-p="secs" onclick="nav('secs')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="9" x2="9" y2="21"/></svg></span>Section Types</div>
+      <div class="ng">Sell</div>
+      <div class="ni" data-p="paidmocks" onclick="nav('paidmocks')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>Courses &amp; Payments</div>
+      <div class="ni" data-p="offers" onclick="nav('offers')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>Offers &amp; Discounts</div>
       <div class="ni" data-p="platforms" onclick="nav('platforms')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></span>Platform Presets</div>
-      <div class="ni" data-p="offers" onclick="nav('offers')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>Offers & Discounts</div>
-      <div class="ni" data-p="timing" onclick="nav('timing')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>Timing</div>
+      <div class="ng">Site</div>
+      <div class="ni" data-p="home" onclick="nav('home')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg></span>Home Layout</div>
       <div class="ni" data-p="appear" onclick="nav('appear')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></span>Appearance</div>
       <div class="ni" data-p="content" onclick="nav('content')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg></span>Page Text</div>
       <div class="ni" data-p="notice" onclick="nav('notice')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>Home Notice</div>
+      <div class="ni" data-p="timing" onclick="nav('timing')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>Timing Rules</div>
       <div class="ni" data-p="cfg" onclick="nav('cfg')"><span class="ic" style="width:14px;height:14px"><svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></span>Settings</div>
     </div>
 
     <div class="main">
       <!-- DASHBOARD -->
       <div id="pg-dash" class="pg on">
-        <div class="ph"><div class="ph-ey">Overview</div><div class="ph-ti">Dashboard</div></div>
-        <div class="sg" id="d-stats"></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-          <div class="card"><div class="ch"><div class="cht">By Section</div></div><div class="cb" id="d-by-type"></div></div>
-          <div class="card"><div class="ch"><div class="cht">Quick Links</div></div><div class="cb">
-            <div style="display:flex;flex-direction:column;gap:8px">
-              <button class="btn bo" onclick="nav('qs')" style="justify-content:flex-start">Add a new question</button>
-              <button class="btn bo" onclick="nav('content')" style="justify-content:flex-start">Edit homepage text</button>
-              <button class="btn bo" onclick="nav('appear')" style="justify-content:flex-start">Change site colours</button>
-              <button class="btn bo" onclick="nav('cfg')" style="justify-content:flex-start">Set Telegram link</button>
-            </div>
-          </div></div>
+        <div class="hero">
+          <div><span class="eyebrow">Admin · Descriptive Prep Today</span><h1>Welcome back</h1><p>Everything for descriptive.in in one place. Add anything with one form.</p></div>
+          <div class="sp"></div>
+          <button class="btn bp" id="d-addnew" onclick="AddNew.open(this)">+ Add new</button>
         </div>
+        <div class="sg" id="d-stats"></div>
+        <div class="attn" id="d-attn" onclick="Publish.open()"><span class="dot ok">✓</span><div style="flex:1"><b>Checking…</b><span>Looking for paid items that are public, tests without a course and broken links.</span></div><span class="btn sm">Review</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" class="d-two">
+          <div class="card"><div class="ch"><div class="cht">Latest orders</div><button class="btn bo sm" onclick="nav('users')">All users</button></div><div class="cb" id="d-orders" style="padding:6px 16px"><div class="hint">Loading…</div></div></div>
+          <div class="card"><div class="ch"><div class="cht">By Section</div></div><div class="cb" id="d-by-type"></div></div>
+        </div>
+        <div class="card"><div class="ch"><div class="cht">Quick Links</div></div><div class="cb">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn bo" onclick="nav('qs')">Add a new question</button>
+            <button class="btn bo" onclick="nav('content')">Edit homepage text</button>
+            <button class="btn bo" onclick="nav('appear')">Change site colours</button>
+            <button class="btn bo" onclick="nav('cfg')">Set Telegram link</button>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- CATEGORIES (new) -->
+      <div id="pg-cats" class="pg"></div>
+      <!-- HOME LAYOUT (new) -->
+      <div id="pg-home" class="pg">
+        <div class="ph"><div class="ph-ey">Site</div><div class="ph-ti">Home Layout</div><div class="ph-su">What students see on the home page, and in which order. Changes go live when you publish.</div></div>
+        <div class="split"><div>
+          <div style="font-family:var(--head);font-weight:700;margin:0 0 8px">Exam cards</div><div class="list2" id="home-ex"></div>
+          <div style="font-family:var(--head);font-weight:700;margin:16px 0 4px">Practice cards: show or hide</div><div class="hint" style="margin-bottom:8px">Gold means shown. Click to hide a card without deleting anything.</div><div class="chips" id="home-hide" style="margin-bottom:14px"></div>
+          <div class="card" style="margin-bottom:14px"><div class="cb">
+          <div style="font-weight:700;font-size:.85rem;margin-bottom:4px">Essay Writing section per exam</div>
+          <div style="font-size:.75rem;color:var(--t2);margin-bottom:10px;line-height:1.55">Turn this on for an exam (for example NICL AO) to give it its own Essay Writing card on the home page. Every active <b>Essay Writing</b> question you assign to that exam becomes an individual test there. Paid questions stay locked to their packages.</div>
+          <div id="exe-list"></div>
+        </div></div>
+        <div class="card" style="margin-bottom:14px"><div class="cb">
+          <div style="font-weight:700;font-size:.85rem;margin-bottom:4px">Practice card order (home page)</div>
+          <div style="font-size:.75rem;color:var(--t2);margin-bottom:10px;line-height:1.55">Use the arrows to set the order of the cards in the Practice section. The student site follows this order after you press Publish.</div>
+          <div id="pco-list"></div>
+          <div style="display:flex;gap:8px;margin-top:10px"><button class="btn bo sm" onclick="pcoReset()">Reset to default order</button></div>
+        </div></div>
+          <div style="font-family:var(--head);font-weight:700;margin:16px 0 4px">Your own cards</div><div class="hint" style="margin-bottom:8px">Make a card that opens one exam's essays (optionally one category), a course, the quiz course or a link. It shows on the student home page and joins the order list above.</div><div class="list2" id="home-custom"></div><div class="card" style="margin-bottom:14px"><div class="cb" id="cc-form"></div></div>
+          <div style="font-family:var(--head);font-weight:700;margin:16px 0 4px">Offer cards</div><div class="hint" style="margin-bottom:8px">Students see featured offers first, the rest in a rotating order. Hide an offer here without deleting it.</div><div class="list2" id="home-off"></div>
+        </div><div class="sticky"><div style="font-family:var(--head);font-weight:700;margin-bottom:8px;text-align:center">Home page preview</div><div class="phone" id="home-phone"></div></div></div>
       </div>
 
       <!-- USERS -->
@@ -428,69 +582,34 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);min-heig
 
       <!-- ESSAYS -->
       <div id="pg-essays" class="pg">
-        <div class="ph"><div class="ph-ey">Content</div><div class="ph-ti">Essay Library</div><div class="ph-su">Model essays organized by topic — always free to read. Link each one to a practice question from your Questions editor to power the "Practice this essay" button.</div></div>
-
-        <div style="background:var(--bg2);border:1px solid var(--b);border-radius:var(--rl);padding:18px;margin-bottom:18px">
-          <div id="es-form-title" style="font-size:.85rem;font-weight:700;margin-bottom:12px">Add Essay</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
-            <div>
-              <label style="font-size:.72rem;color:var(--t2);display:block;margin-bottom:5px">Title</label>
-              <input id="es-title" placeholder="e.g. Climate Change and India's Response" style="width:100%;padding:8px 11px;border-radius:var(--rs);border:1px solid var(--b);background:var(--bg3);color:var(--t);font-size:.82rem"/>
-            </div>
-            <div>
-              <label style="font-size:.72rem;color:var(--t2);display:block;margin-bottom:5px">Category</label>
-              <input id="es-category" list="es-category-list" placeholder="e.g. Environment" style="width:100%;padding:8px 11px;border-radius:var(--rs);border:1px solid var(--b);background:var(--bg3);color:var(--t);font-size:.82rem"/>
-              <datalist id="es-category-list">
-                <option value="Social Issues"></option>
-                <option value="Environment"></option>
-                <option value="Economy &amp; Finance"></option>
-                <option value="Technology"></option>
-                <option value="Government &amp; Policy"></option>
-                <option value="International Relations"></option>
-                <option value="Education"></option>
-                <option value="Health"></option>
-              </datalist>
-            </div>
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
-            <div>
-              <label style="font-size:.72rem;color:var(--t2);display:block;margin-bottom:5px">Tags (comma separated, for search)</label>
-              <input id="es-tags" placeholder="e.g. climate change, COP28, sustainability" style="width:100%;padding:8px 11px;border-radius:var(--rs);border:1px solid var(--b);background:var(--bg3);color:var(--t);font-size:.82rem"/>
-            </div>
-            <div>
-              <label style="font-size:.72rem;color:var(--t2);display:block;margin-bottom:5px">Image URL</label>
-              <input id="es-image" placeholder="https://... or a path in your repo" style="width:100%;padding:8px 11px;border-radius:var(--rs);border:1px solid var(--b);background:var(--bg3);color:var(--t);font-size:.82rem"/>
-            </div>
-          </div>
-          <label style="font-size:.72rem;color:var(--t2);display:block;margin-bottom:5px">Essay Text (always free to read)</label>
-          <textarea id="es-body" placeholder="The full essay text..." rows="8" style="width:100%;margin-bottom:12px;padding:8px 10px;border-radius:var(--rs);border:1px solid var(--b);background:var(--bg3);color:var(--t);font-size:.82rem;font-family:inherit;resize:vertical"></textarea>
-
-          <label style="font-size:.72rem;color:var(--t2);display:block;margin-bottom:8px">Structural Breakdown (optional) — paste the whole essay again in one go, wrapping each heading (Introduction, Body Paragraph 1, Conclusion, etc.) between <code>&amp;*</code> markers on its own line, with the paragraph right underneath. No need to add sections one at a time.</label>
-          <textarea id="es-structure-raw" placeholder="&*Introduction&*
-Digital banking has grown rapidly in India over the past decade...
-
-&*Body Paragraph 1&*
-UPI alone processes billions of transactions every month...
-
-&*Conclusion&*
-In conclusion, while digital banking has significantly advanced financial inclusion..." rows="10" style="width:100%;margin-bottom:14px;padding:8px 10px;border-radius:var(--rs);border:1px solid var(--b);background:var(--bg3);color:var(--t);font-size:.82rem;font-family:inherit;resize:vertical"></textarea>
-
-          <label style="font-size:.72rem;color:var(--t2);display:block;margin-bottom:5px">Linked Practice Question (from the Questions editor — must be an Essay Writing type question)</label>
-          <select id="es-practice-q" style="width:100%;margin-bottom:12px;padding:8px 11px;border-radius:var(--rs);border:1px solid var(--b);background:var(--bg3);color:var(--t);font-size:.82rem"></select>
-
-          <label class="tgl" style="margin-bottom:14px"><label class="tgl-sw"><input type="checkbox" id="es-active" checked/><span class="tgl-tr"></span></label>Visible to students</label>
-
-          <div>
-            <button class="btn bp" onclick="saveEssay()">Save Essay</button>
-            <button class="btn" id="es-cancel-edit" onclick="resetEssayForm()" style="display:none">Cancel Edit</button>
-          </div>
-          <input type="hidden" id="es-id"/>
+        <div class="ph"><div class="ph-ey">Content</div><div class="ph-ti">Essays</div><div class="ph-su">One form. It adds the essay to the library, makes its practice test, uses the essay as the model answer and gives you the link.</div></div>
+        <div class="split">
+          <div class="card"><div class="cb">
+            <div id="es-form-title" style="font-family:var(--head);font-weight:700;margin-bottom:12px">Add an essay</div>
+            <div class="fr"><div class="ff"><label>Exam</label><select id="es-exam" onchange="EssayForm.fillCats()"></select></div>
+              <div class="ff"><label>Category</label><select id="es-catsel" onchange="EssayForm.catChanged()"></select><div id="es-newcat-wrap" style="display:none;margin-top:6px"><input id="es-newcat" placeholder="New category name" oninput="EssayForm.preview()"/></div></div></div>
+            <div class="fr c1"><div class="ff"><label>Title (this is also the practice question)</label><input id="es-title" placeholder="e.g. Climate Change and India's Response"/></div></div>
+            <div class="hint" style="margin:-4px 0 10px">Reading the essay in the Essay Library is always free. Only the Practice button can be paid.</div>
+            <div class="fr c1"><div class="ff"><label>Essay text (becomes the model answer)</label><textarea id="es-body" rows="9" class="tall" placeholder="Paste the full essay here" oninput="EssayForm.wc()"></textarea><div class="wc" id="es-wc"></div></div></div>
+            <div class="fr"><div class="ff"><label>Practice test</label><input type="hidden" id="es-access" value="free"/><div class="seg2" id="es-seg"><button type="button" data-v="free" class="on free" onclick="EssayForm.accessSet('free')">Practice: Free</button><button type="button" data-v="paid" onclick="EssayForm.accessSet('paid')">Practice: Paid</button></div></div>
+              <div class="ff" id="es-course-wrap" style="display:none"><label>Practice unlocked by course</label><select id="es-course" onchange="EssayForm.preview()"></select><div class="hint" id="es-course-hint"></div></div></div>
+            <div class="fr"><div class="ff"><label>Tags (comma separated, for search)</label><input id="es-tags" placeholder="climate change, COP28"/></div><div class="ff"><label>Image URL (optional)</label><input id="es-image" placeholder="https://… or a path in your repo"/></div></div>
+            <details style="margin:6px 0 12px"><summary style="cursor:pointer;font-weight:600;font-size:.82rem">More options: structure breakdown, link an existing test</summary>
+              <div class="ff" style="margin-top:10px"><label>Structural breakdown (optional). Paste the essay again, wrapping each heading like <code>&amp;*Introduction&amp;*</code></label><textarea id="es-structure-raw" rows="8" placeholder="&amp;*Introduction&amp;*&#10;Digital banking has grown…&#10;&#10;&amp;*Conclusion&amp;*&#10;In conclusion…"></textarea></div>
+              <div class="ff" style="margin-top:10px"><label>Practice test</label><select id="es-practice-q" onchange="EssayForm.preview()"></select><div class="hint">Leave on automatic unless this essay should use a question you already made.</div></div>
+            </details>
+            <div id="es-card-wrap"><label class="tgl" style="margin-bottom:6px"><label class="tgl-sw"><input type="checkbox" id="es-card" checked/><span class="tgl-tr"></span></label>Also give this exam its own essays card on the home page</label><div class="hint" style="margin-bottom:12px">Students tap it and see only this exam's essays, grouped by your categories. They still appear in the main library too.</div></div>
+            <label class="tgl" style="margin-bottom:14px"><label class="tgl-sw"><input type="checkbox" id="es-active" checked/><span class="tgl-tr"></span></label>Visible to students</label>
+            <div><button class="btn bp" onclick="saveEssay()">Save essay</button> <button class="btn" id="es-cancel-edit" onclick="resetEssayForm()" style="display:none">Cancel edit</button></div>
+            <input type="hidden" id="es-id"/>
+          </div></div>
+          <div class="sticky"><div class="card"><div class="cb"><div style="font-family:var(--head);font-weight:700;margin-bottom:4px">Saving this will make</div><ul class="made" id="es-made"></ul><div style="font-size:.72rem;color:var(--t2);margin:10px 0 5px">Link to the practice test</div><div class="linkbox" id="es-link">The link appears here after you save.</div></div></div></div>
         </div>
-
-        <div id="essay-list"></div>
+        <div class="card" style="margin-top:18px"><div class="ch"><div class="cht">All essays <span class="hint" id="esl-count" style="display:inline;margin-left:6px"></span></div></div><div class="cb">
+          <div class="fr" style="margin-bottom:10px"><div class="ff"><select id="esl-exam" onchange="renderEssayList()"></select></div><div class="ff"><select id="esl-cat" onchange="renderEssayList()"></select></div><div class="ff"><select id="esl-acc" onchange="renderEssayList()"><option value="">Free and paid</option><option value="free">Practice free</option><option value="paid">Practice paid</option></select></div><div class="ff"><input id="esl-q" placeholder="Search…" oninput="renderEssayList()"/></div></div>
+          <div id="essay-list"></div></div></div>
       </div>
 
-      <!-- QUIZ COURSE -->
       <!-- ESSAY WRITING (IBPS SO) -->
       <div id="pg-so" class="pg">
         <div class="ph"><div class="ph-ey">Content</div><div class="ph-ti">Essay Writing (IBPS SO)</div><div class="ph-su">Post-wise essay tests for IBPS SO. Create posts, add essay tests under each post, and lock a test behind a paid course if you want.</div></div>
@@ -778,17 +897,7 @@ Q: Which of these is an input device?
       <div id="pg-secs" class="pg">
         <div class="ph"><div class="ph-ey">Content</div><div class="ph-ti">Section Types</div><div class="ph-su">Email, Situation, Report, Precis, Essay, Comprehension — manage all here</div></div>
         <div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button class="btn bp" onclick="openSM()"><span class="ic" style="width:12px;height:12px"><svg width="12" height="12" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>Add Section</button></div>
-        <div class="card" style="margin-bottom:14px"><div class="cb">
-          <div style="font-weight:700;font-size:.85rem;margin-bottom:4px">Essay Writing section per exam</div>
-          <div style="font-size:.75rem;color:var(--t2);margin-bottom:10px;line-height:1.55">Turn this on for an exam (for example NICL AO) to give it its own Essay Writing card on the home page. Every active <b>Essay Writing</b> question you assign to that exam becomes an individual test there. Paid questions stay locked to their packages.</div>
-          <div id="exe-list"></div>
-        </div></div>
-        <div class="card" style="margin-bottom:14px"><div class="cb">
-          <div style="font-weight:700;font-size:.85rem;margin-bottom:4px">Practice card order (home page)</div>
-          <div style="font-size:.75rem;color:var(--t2);margin-bottom:10px;line-height:1.55">Use the arrows to set the order of the cards in the Practice section. The student site follows this order after you press Publish.</div>
-          <div id="pco-list"></div>
-          <div style="display:flex;gap:8px;margin-top:10px"><button class="btn bo sm" onclick="pcoReset()">Reset to default order</button></div>
-        </div></div>
+        
         <div class="card"><div class="cb" style="padding:0"><table class="dt"><thead><tr><th>Name</th><th>Key</th><th>Word Limit</th><th>Timer</th><th>Marks</th><th>No-timer</th><th>Actions</th></tr></thead><tbody id="sec-tb"></tbody></table></div></div>
       </div>
 
@@ -1571,8 +1680,8 @@ function toggleTheme(){
 }
 
 // ── NAV ──
-function nav(p){document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.ni').forEach(x=>x.classList.remove('on'));document.getElementById('pg-'+p).classList.add('on');document.querySelector(`[data-p="${p}"]`).classList.add('on');rp(p);}
-function rp(p){if(p==='dash')rDash();if(p==='users')loadUsers();if(p==='qs')rQP();if(p==='exams')rExams();if(p==='mocks')renderMocks();if(p==='secs')rSecs();if(p==='typing')rTypingParas();if(p==='timing')rTiming();if(p==='appear')rAppear();if(p==='content')rContent();if(p==='cfg')rCfg();if(p==='notice')rNotice();if(p==='so')rSO();if(p==='livetracker')rLiveTracker();if(p==='offers')rOffers();if(p==='platforms')rPlatforms();if(p==='essays')renderEssayList();if(p==='quizcourse'){renderQuizAdmin();qzTab(_qzTab,_qzAdd);}}
+function nav(p){document.body.classList.remove('navopen');document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.ni').forEach(x=>x.classList.remove('on'));document.getElementById('pg-'+p).classList.add('on');document.querySelector(`[data-p="${p}"]`).classList.add('on');rp(p);}
+function rp(p){if(p==='cats')rCats();if(p==='home')rHome();if(p==='dash')rDash();if(p==='users')loadUsers();if(p==='qs')rQP();if(p==='exams')rExams();if(p==='mocks')renderMocks();if(p==='secs')rSecs();if(p==='typing')rTypingParas();if(p==='timing')rTiming();if(p==='appear')rAppear();if(p==='content')rContent();if(p==='cfg')rCfg();if(p==='notice')rNotice();if(p==='so')rSO();if(p==='livetracker')rLiveTracker();if(p==='offers')rOffers();if(p==='platforms')rPlatforms();if(p==='essays')renderEssayList();if(p==='quizcourse'){renderQuizAdmin();qzTab(_qzTab,_qzAdd);}}
 
 // ── LIVE TRACKER ──
 function rLiveTracker(){
@@ -2019,7 +2128,7 @@ const PCO_DEFAULT=['quiz','essaylib','niclessays','so','sec:essay','sec:precis',
 function pcoAll(){
   const d=D(),names={quiz:'Computer Quiz Course',essaylib:'Essay Library',niclessays:'NICL AO essays',so:'Essay Writing (IBPS SO)',typing:'Typing Speed Test'};
   (d.sectionTypes||[]).forEach(function(x){names['sec:'+x.id]=x.name;});
-  const exKeys=[];(d.exams||[]).forEach(function(e){if(e.essayCard&&e.essayCard.enabled){names['exess:'+e.id]=e.essayCard.title||('Essay Writing ('+e.name+')');exKeys.push('exess:'+e.id);}});
+  const exKeys=[];((d.siteSettings||{}).customCards||[]).forEach(function(c){if(c.title){names['custom:'+c.id]=c.title;exKeys.push('custom:'+c.id);}});(d.exams||[]).forEach(function(e){if(e.essayCard&&e.essayCard.enabled){names['exess:'+e.id]=e.essayCard.title||('Essay Writing ('+e.name+')');exKeys.push('exess:'+e.id);}});
   const saved=Array.isArray((d.siteSettings||{}).practiceOrder)?d.siteSettings.practiceOrder:[];
   const defs=['quiz','essaylib','niclessays','so'].concat(exKeys,PCO_DEFAULT.slice(4)).concat((d.sectionTypes||[]).map(function(x){return 'sec:'+x.id;}));
   const seen={},out=[];
@@ -2130,7 +2239,7 @@ function saveExam(){const d=D(),name=document.getElementById('em-name').value.tr
 function delExam(id){if(!confirm('Delete exam?'))return;const d=D();d.exams=d.exams.filter(e=>e.id!==id);SD(d);rExams();t('Deleted','ok');}
 
 // ── SECTIONS ──
-function rSecs(){rEXE();rPCO();const d=D();document.getElementById('sec-tb').innerHTML=d.sectionTypes.map(s=>`<tr><td style="font-weight:600">${s.name}</td><td style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--accent)">${s.id}</td><td style="font-size:.75rem;color:var(--t2)">${s.wordLimit}</td><td style="font-family:'JetBrains Mono',monospace;font-size:.72rem">${s.timer}m</td><td style="font-family:'JetBrains Mono',monospace;font-size:.72rem">${s.marks}</td><td><span class="bge ${s.noTimer?'bg-g':'bg-r'}">${s.noTimer?'Yes':'No'}</span></td><td><div class="tda"><button class="btn bo sm" onclick="openSM('${s.id}')">Edit</button><button class="btn bd sm" onclick="delSec('${s.id}')">Del</button></div></td></tr>`).join('');}
+function rSecs(){const d=D();document.getElementById('sec-tb').innerHTML=d.sectionTypes.map(s=>`<tr><td style="font-weight:600">${s.name}</td><td style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--accent)">${s.id}</td><td style="font-size:.75rem;color:var(--t2)">${s.wordLimit}</td><td style="font-family:'JetBrains Mono',monospace;font-size:.72rem">${s.timer}m</td><td style="font-family:'JetBrains Mono',monospace;font-size:.72rem">${s.marks}</td><td><span class="bge ${s.noTimer?'bg-g':'bg-r'}">${s.noTimer?'Yes':'No'}</span></td><td><div class="tda"><button class="btn bo sm" onclick="openSM('${s.id}')">Edit</button><button class="btn bd sm" onclick="delSec('${s.id}')">Del</button></div></td></tr>`).join('');}
 function openSM(id){const d=D();if(id){const s=d.sectionTypes.find(x=>x.id===id);if(!s)return;document.getElementById('sm-t').textContent='Edit Section';document.getElementById('sm-name').value=s.name;document.getElementById('sm-key').value=s.id;document.getElementById('sm-wl').value=s.wordLimit;document.getElementById('sm-marks').value=s.marks;document.getElementById('sm-timer').value=s.timer;document.getElementById('sm-nt').checked=s.noTimer;document.getElementById('sm-id').value=s.id;}else{document.getElementById('sm-t').textContent='Add Section';['sm-name','sm-key','sm-wl','sm-id'].forEach(i=>document.getElementById(i).value='');document.getElementById('sm-marks').value=15;document.getElementById('sm-timer').value=10;document.getElementById('sm-nt').checked=true;}om('sm');}
 function saveSec(){const d=D(),name=document.getElementById('sm-name').value.trim(),key=document.getElementById('sm-key').value.trim();if(!name||!key){t('Name and key required','er');return;}const s={id:document.getElementById('sm-id').value||key,name,wordLimit:document.getElementById('sm-wl').value,marks:parseInt(document.getElementById('sm-marks').value)||15,timer:parseInt(document.getElementById('sm-timer').value)||10,noTimer:document.getElementById('sm-nt').checked};const idx=d.sectionTypes.findIndex(x=>x.id===s.id);if(idx>=0)d.sectionTypes[idx]=s;else d.sectionTypes.push(s);SD(d);cm('sm');rSecs();t('Saved','ok');}
 function delSec(id){if(!confirm('Delete?'))return;const d=D();d.sectionTypes=d.sectionTypes.filter(s=>s.id!==id);SD(d);rSecs();t('Deleted','ok');}
@@ -2661,7 +2770,8 @@ function logPublish(msg,type='info'){
   log.innerHTML+=`<div style="color:${color}">[${time}] ${msg}</div>`;
   log.scrollTop=log.scrollHeight;
 }
-async function publishToGitHub(){
+async function _publishRaw(){
+  if(typeof Publish==='undefined'||!Publish._running){if(typeof Publish!=='undefined')Publish.open();return;}
   if(!isAdminUser()){t('Sign in with the admin Google account before publishing','er');return;}
   const cfg=getGHConfig();
   if(!cfg){t('Set up GitHub settings first','er');return;}
@@ -2726,11 +2836,8 @@ async function publishToGitHub(){
     if(btn){btn.innerHTML='<span class="ic" style="width:13px;height:13px"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></span> Publish to GitHub';btn.disabled=false;}
   }
 }
-async function quickPublish(){
-  const cfg=getGHConfig();
-  if(!cfg){nav('cfg');t('Set up GitHub settings first in Settings page','er');return;}
-  await publishToGitHub();
-}
+function publishToGitHub(){return Publish.open();}
+function quickPublish(){return Publish.open();}
 
 
 // ── PLATFORM PRESETS ──
@@ -3989,6 +4096,575 @@ function deleteQuizSet(id){
 }
 
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+</script>
+<script>
+/* =====================================================================
+   NEW IN THE REDESIGN  (everything below is additive; the original admin
+   code above is unchanged except where a comment says "REDESIGN")
+   ===================================================================== */
+const _esc2=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const _inr=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+
+/* ---------- Add new menu (dashboard) ---------- */
+const AddNew={
+  open(btn){
+    const old=document.getElementById('addpop');if(old){old.remove();return}
+    const r=btn.getBoundingClientRect();
+    const items=[
+      ['exam','Exam','Name, sections, duration, home card',"nav('exams');openEM()"],
+      ['tag','Category','Inside an exam',"nav('cats');CatsUI.focusAdd()"],
+      ['essay','Essay','One form: library + practice test + link',"nav('essays');EssayForm.focus()"],
+      ['course','Course','Price, validity, includes, offer card',"nav('paidmocks');CourseForm.focus()"],
+      ['test','Test / mock','Free or paid',"nav('mocks');openMockModal()"],
+      ['quiz','Quiz set','Computer quiz and similar',"nav('quizcourse');qzTab('sets')"],
+      ['q','Question','Single practice question',"nav('qs');openQM()"]
+    ];
+    const el=document.createElement('div');el.id='addpop';el.className='addpop';
+    el.style.top=(r.bottom+window.scrollY+8)+'px';el.style.left=Math.max(10,Math.min(r.left+window.scrollX-120,innerWidth-300))+'px';
+    el.innerHTML=items.map(i=>`<button onclick="document.getElementById('addpop').remove();${i[3]}"><span class="pi">${i[0][0].toUpperCase()}</span><span>${i[1]}<small>${i[2]}</small></span></button>`).join('');
+    document.body.appendChild(el);
+    setTimeout(()=>document.addEventListener('click',function h(e){if(!el.contains(e.target)){el.remove();document.removeEventListener('click',h)}}),0);
+  }
+};
+
+/* ---------- Dashboard (REDESIGN: replaces the old rDash) ---------- */
+function rDash(){
+  const d=D(),tot=d.questions.length,act=d.questions.filter(q=>q.active).length;
+  const U=window._usersData;
+  const stat=(l,v,s)=>`<div class="st"><div class="sl">${l}</div><div class="sv">${v}</div><div class="ss">${s}</div></div>`;
+  let todayAmt='—',todayN='sign in to load',users='—',running='—';
+  if(U){
+    const ist=x=>new Date(x.toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));const n=ist(new Date());let a=0,c=0;
+    U.payments.forEach(p=>{const ms=_uMs(p.processedAt);if(!ms)return;const k=ist(new Date(ms));if(k.getFullYear()===n.getFullYear()&&k.getMonth()===n.getMonth()&&k.getDate()===n.getDate()){c++;a+=(U.products[p.productId]||{}).amount||0}});
+    todayAmt=_uMoney(a);todayN=c+' order'+(c===1?'':'s')+' today';users=U.users.length.toLocaleString('en-IN');
+    const owned={};U.users.forEach(u=>(u.purchasedProducts||[]).forEach(id=>owned[id]=1));
+    running=Object.keys(U.products).length;
+  }
+  document.getElementById('d-stats').innerHTML=
+    stat("Today's sales",todayAmt,todayN)+stat('Total users',users,'registered accounts')+stat('Running courses',running,'products on sale')+stat('Content',tot,act+' active questions · '+(d.essays||[]).length+' essays');
+  const tm={};d.sectionTypes.forEach(s=>tm[s.id]={name:s.name,count:0});d.questions.forEach(q=>{if(tm[q.type])tm[q.type].count++;});
+  document.getElementById('d-by-type').innerHTML=Object.values(tm).map(x=>`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-size:.8rem"><span style="color:var(--t2)">${x.name}</span><span class="bge bg-b">${x.count}</span></div>`).join('');
+  const oel=document.getElementById('d-orders');
+  if(U){
+    const rows=U.payments.slice().sort((a,b)=>(_uMs(b.processedAt)||0)-(_uMs(a.processedAt)||0)).slice(0,6);
+    oel.innerHTML=rows.length?rows.map(p=>{const pr=U.products[p.productId]||{};const u=U.users.find(x=>x.uid===p.uid)||{};const ms=_uMs(p.processedAt);
+      return `<div style="display:flex;gap:10px;padding:9px 0;border-top:1.5px solid var(--b);font-size:.8rem"><div style="flex:1;min-width:0"><b>${_esc2(u.name||u.displayName||u.email||'Student')}</b><div class="hint" style="margin:0">${_esc2(pr.name||p.productId)}</div></div><div style="text-align:right"><b>${_uMoney(pr.amount||0)}</b><div class="hint" style="margin:0">${ms?new Date(ms).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):''}</div></div></div>`}).join(''):'<div class="hint" style="padding:10px 0">No orders yet.</div>';
+  }else{
+    oel.innerHTML='<div class="hint" style="padding:10px 0">'+(isAdminUser()?'Loading orders…':'Sign in with the admin Google account to see orders.')+'</div>';
+    if(isAdminUser()&&typeof loadUsers==='function'&&!window._dashLoading){window._dashLoading=true;Promise.resolve(loadUsers()).then(()=>{window._dashLoading=false;if(window._usersData)rDash();}).catch(()=>{window._dashLoading=false;});}
+  }
+  if(window.Publish)Publish.refreshBanner();
+}
+/* the users code keeps its data in a top-level `let`; expose it for the dashboard */
+Object.defineProperty(window,'_usersData',{get(){try{return _usersData}catch(e){return null}},configurable:true});
+
+
+/* ===================== shared helpers ===================== */
+const $=id=>document.getElementById(id);
+const Modal={
+  show(title,html,buttons){
+    let o=$('gmo');if(!o){o=document.createElement('div');o.id='gmo';o.className='ov';document.body.appendChild(o);}
+    o.innerHTML=`<div class="mo" style="max-width:${buttons&&buttons.wide?'760px':'520px'}"><div class="mh"><div class="mt">${title}</div><button class="mc" onclick="Modal.close()">×</button></div><div class="mb">${html}</div><div class="mf" id="gmo-f"></div></div>`;
+    const f=o.querySelector('#gmo-f');
+    ((buttons&&buttons.list)||[]).forEach(b=>{const el=document.createElement('button');el.className='btn '+(b.cls||'');el.textContent=b.label;el.onclick=b.fn;f.appendChild(el);});
+    o.classList.add('op');
+  },
+  close(){const o=$('gmo');if(o)o.classList.remove('op');}
+};
+function DC(){const d=D();d.examCategories=d.examCategories||[];d.essays=d.essays||[];d.offers=d.offers||[];d.siteSettings=d.siteSettings||{};return d;}
+const Products={
+  list:[],loaded:false,
+  async load(force){
+    if(this.loaded&&!force)return this.list;
+    try{
+      if(!(window.FB&&isAdminUser()))return this.list;
+      const snap=await window.FB.getDocs(window.FB.collection(window.FB.db,'products'));
+      this.list=[];snap.forEach(x=>this.list.push(Object.assign({id:x.id},x.data())));this.loaded=true;
+    }catch(e){console.warn('products load failed',e);}
+    return this.list;
+  }
+};
+
+/* ===================== CATEGORIES ===================== */
+let _catExam=null;
+const CatsUI={
+  focusAdd(){setTimeout(()=>{const i=$('cat-new');if(i)i.focus();},50)},
+  counts(d,id){return{e:d.essays.filter(x=>x.categoryId===id).length,q:(d.questions||[]).filter(x=>x.categoryId===id).length};},
+  add(){
+    const d=DC();const exId=_catExam;if(!exId){t('Add an exam first','er');return;}
+    const names=($('cat-new').value||'').split(/[,\n]/).map(x=>x.trim()).filter(Boolean);
+    if(!names.length){t('Type a category name','er');return;}
+    let n=0;names.forEach(nm=>{if(d.examCategories.some(c=>c.examId===exId&&c.name.toLowerCase()===nm.toLowerCase()))return;d.examCategories.push({id:'cat_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),examId:exId,name:nm});n++;});
+    SD(d);$('cat-new').value='';rCats();t(n+' categor'+(n===1?'y':'ies')+' added','ok');
+  },
+  move(id,dir){
+    const d=DC();const mine=d.examCategories.filter(c=>c.examId===_catExam);const i=mine.findIndex(c=>c.id===id),j=i+dir;if(j<0||j>=mine.length)return;
+    const a=mine[i],b=mine[j];const ia=d.examCategories.indexOf(a),ib=d.examCategories.indexOf(b);d.examCategories[ia]=b;d.examCategories[ib]=a;SD(d);rCats();
+  },
+  rename(id){
+    const d=DC();const c=d.examCategories.find(x=>x.id===id);if(!c)return;
+    const nm=prompt('Rename category',c.name);if(nm==null)return;const v=nm.trim();if(!v)return;
+    c.name=v;d.essays.forEach(e=>{if(e.categoryId===id)e.category=v;});(d.questions||[]).forEach(q=>{if(q.categoryId===id)q.category=v;});SD(d);rCats();t('Renamed — essays and tests follow automatically','ok');
+  },
+  del(id){
+    const d=DC();const c=d.examCategories.find(x=>x.id===id);if(!c)return;const n=this.counts(d,id);
+    const others=d.examCategories.filter(x=>x.examId===c.examId&&x.id!==id);
+    if(!n.e&&!n.q){if(confirm('Delete category "'+c.name+'"?')){d.examCategories=d.examCategories.filter(x=>x.id!==id);SD(d);rCats();t('Deleted','ok');}return;}
+    Modal.show('Delete "'+_esc2(c.name)+'"',`<p style="font-size:.85rem;margin-bottom:12px">${n.e} essay(s) and ${n.q} test(s) are in this category. Where should they go?</p><select id="cat-mv" style="width:100%"><option value="">No category</option>${others.map(o=>`<option value="${o.id}">Move to: ${_esc2(o.name)}</option>`).join('')}</select>`,
+      {list:[{label:'Cancel',fn:Modal.close},{label:'Delete category',cls:'bd',fn:()=>{
+        const to=$('cat-mv').value,tc=others.find(o=>o.id===to);const d2=DC();
+        d2.essays.forEach(e=>{if(e.categoryId===id){e.categoryId=tc?tc.id:null;e.category=tc?tc.name:'';}});
+        (d2.questions||[]).forEach(q=>{if(q.categoryId===id){q.categoryId=tc?tc.id:null;q.category=tc?tc.name:'';}});
+        d2.examCategories=d2.examCategories.filter(x=>x.id!==id);SD(d2);Modal.close();rCats();t('Category deleted, items moved','ok');}}]});
+  },
+  pick(id){_catExam=id;rCats();}
+};
+function rCats(){
+  const d=DC();const el=$('pg-cats');
+  if(!d.exams.length){el.innerHTML='<div class="ph"><div class="ph-ey">Content</div><div class="ph-ti">Categories</div></div><div class="card"><div class="cb">Add an exam first.</div></div>';return;}
+  if(!_catExam||!d.exams.some(e=>e.id===_catExam))_catExam=d.exams[0].id;
+  const mine=d.examCategories.filter(c=>c.examId===_catExam);
+  el.innerHTML=`<div class="ph"><div class="ph-ey">Content</div><div class="ph-ti">Categories</div><div class="ph-su">Groups inside an exam, like Economy or Environment. Students see them as tabs.</div></div>
+  <div class="chips" style="margin-bottom:14px">${d.exams.map(e=>`<button class="chip2 ${e.id===_catExam?'on':''}" onclick="CatsUI.pick('${e.id}')">${_esc2(e.name)}</button>`).join('')}</div>
+  <div class="card" style="margin-bottom:14px"><div class="cb"><div class="fr"><div class="ff" style="flex:1"><label>Add categories (type one, or several separated by commas)</label><input id="cat-new" placeholder="e.g. Economy, Environment, Technology" onkeydown="if(event.key==='Enter')CatsUI.add()"/></div><div class="ff" style="flex:0 0 auto;align-self:flex-end"><button class="btn bp" onclick="CatsUI.add()">Add</button></div></div></div></div>
+  <div class="list2">${mine.length?mine.map((c,i)=>{const n=CatsUI.counts(d,c.id);return `<div class="li2"><span class="num">${i+1}</span><div class="mc2"><div class="ttl">${_esc2(c.name)}</div><div class="meta"><span>${n.e} essays</span><span>${n.q} tests</span></div></div><div class="acts"><button class="ibtn" ${i===0?'disabled':''} onclick="CatsUI.move('${c.id}',-1)" title="Up">↑</button><button class="ibtn" ${i===mine.length-1?'disabled':''} onclick="CatsUI.move('${c.id}',1)" title="Down">↓</button><button class="ibtn" onclick="CatsUI.rename('${c.id}')" title="Rename">✎</button><button class="ibtn" onclick="CatsUI.del('${c.id}')" title="Delete">🗑</button></div></div>`}).join(''):'<div class="li2"><div class="mc2 hint">No categories for this exam yet. Add some above.</div></div>'}</div>`;
+}
+
+/* ===================== EXAM FORM: show on home ===================== */
+(function(){
+  const secs=$('em-secs');if(!secs)return;
+  const host=secs.parentNode;
+  host.insertAdjacentHTML('beforebegin','<div class="ff" style="margin:4px 0 12px"><label class="tgl"><label class="tgl-sw"><input type="checkbox" id="em-showhome" checked/><span class="tgl-tr"></span></label>Show this exam as a card on the student home page</label><div class="hint">Turn off to hide the card without deleting the exam. Change the order in Home Layout.</div></div>');
+  const _open=window.openEM;
+  window.openEM=function(id){const r=_open.apply(this,arguments);const e=id?D().exams.find(x=>x.id===id):null;$('em-showhome').checked=!e||e.showHome!==false;return r;};
+  const _save=window.saveExam;
+  window.saveExam=function(){
+    const d0=D(),before=d0.exams.length,eid=$('em-id').value,show=$('em-showhome').checked;
+    const prev=eid?JSON.parse(JSON.stringify(d0.exams.find(x=>x.id===eid)||null)):null;
+    const r=_save.apply(this,arguments);
+    const d=D();const ex=eid?d.exams.find(x=>x.id===eid):(d.exams.length>before?d.exams[d.exams.length-1]:null);
+    let ch=false;
+    if(ex&&prev){Object.keys(prev).forEach(k=>{if(!(k in ex)){ex[k]=prev[k];ch=true;}});} // keep essayCard, showHome etc.
+    if(ex&&ex.showHome!==show){ex.showHome=show;ch=true;}
+    if(ch)SD(d);
+    return r;
+  };
+})();
+
+/* ===================== ESSAY: ONE FORM ===================== */
+let _esLoadFailed=false;
+const EssayForm={
+  focus(){setTimeout(()=>{const i=$('es-title');if(i){i.scrollIntoView({behavior:'smooth',block:'center'});i.focus();}},80)},
+  examCats(examId){return DC().examCategories.filter(c=>c.examId===examId);},
+  fillExam(){const d=DC();$('es-exam').innerHTML='<option value="">— Choose exam —</option>'+d.exams.map(e=>`<option value="${e.id}">${_esc2(e.name)}</option>`).join('');},
+  fillCats(sel){
+    const ex=$('es-exam').value,cs=this.examCats(ex);
+    if(!ex){$('es-catsel').innerHTML='<option value="">Choose an exam first</option>';$('es-catsel').value='';this.catChanged();return;}
+    $('es-catsel').innerHTML=cs.map(c=>`<option value="${c.id}">${_esc2(c.name)}</option>`).join('')+'<option value="__new">+ New category…</option>';
+    if(sel&&cs.some(c=>c.id===sel))$('es-catsel').value=sel;else $('es-catsel').value=cs[0]?cs[0].id:'__new';
+    this.catChanged();
+  },
+  catChanged(){$('es-newcat-wrap').style.display=$('es-catsel').value==='__new'?'':'none';this.preview();},
+  accessSet(v){
+    $('es-access').value=v;document.querySelectorAll('#es-seg button').forEach(b=>b.className=(b.dataset.v===v?'on '+v:''));
+    $('es-course-wrap').style.display=v==='paid'?'':'none';if($('es-practice-q')&&$('es-practice-q').value&&v==='paid'){t('This essay is linked to an existing question: its access is set on that question in Questions.','er');}if(v==='paid')this.fillCourses();this.preview();
+  },
+  async fillCourses(sel){
+    const list=await Products.load();const cur=sel||$('es-course').value;
+    $('es-course').innerHTML='<option value="">Select a course…</option>'+list.map(p=>`<option value="${_esc2(p.id)}">${_esc2(p.name||p.id)} — ₹${(p.amount||0)/100}</option>`).join('');
+    if(!list.length)$('es-course-hint').textContent=isAdminUser()?'No courses yet. Create one under Courses & Payments.':'Sign in with the admin Google account to load your courses.';else $('es-course-hint').textContent='';
+    if(cur)$('es-course').value=cur;
+  },
+  wc(){const n=($('es-body').value.trim().match(/\S+/g)||[]).length;const sec=(D().sectionTypes||[]).find(s=>s.id==='essay');const lim=parseInt(sec&&sec.wordLimit)||0;
+    $('es-wc').innerHTML=`<span>${n} words</span><span class="${lim&&n>=lim*.8?'good':'low'}">${lim?'Section limit '+lim:''}</span>`;},
+  preview(){
+    const d=DC(),ex=d.exams.find(e=>e.id===$('es-exam').value);const cv=$('es-catsel').value;
+    const cat=cv==='__new'?($('es-newcat').value.trim()||'new category'):((d.examCategories.find(c=>c.id===cv)||{}).name||'—');
+    const paid=$('es-access').value==='paid';const manual=$('es-practice-q').value;
+    const qid=$('es-id').value&&(d.essays.find(e=>e.id===$('es-id').value)||{}).practiceQuestionId;
+    $('es-made').innerHTML=`<li><span class="dot ok">✓</span><div><b>Essay library entry</b><span class="s">${_esc2(ex?ex.name:'Choose an exam')} › ${_esc2(cat)} · free to read</span></div></li>
+    <li><span class="dot ok">✓</span><div><b>${manual?'Linked practice test':'Practice test, made for you'}</b><span class="s">${manual?'Uses the question you linked below':'Practice is '+(paid?'paid (course buyers only)':'free')+'; the essay is its model answer'}</span></div></li>
+    <li><span class="dot ok">✓</span><div><b>Link between them</b><span class="s">“Practise this topic” button on the essay</span></div></li>
+    ${paid&&!manual?'<li><span class="dot ok">✓</span><div><b>Protected practice text</b><span class="s">The practice question text is kept in Firestore, not in public config.json</span></div></li>':''}`;
+    const hasCard=((d.siteSettings.customCards||[]).some(c=>c.type==='library'&&c.examId===$('es-exam').value&&!c.category));$('es-card-wrap').style.display=hasCard?'none':'';
+    $('es-link').textContent=qid||manual?'https://descriptive.in/#question-'+(manual||qid):'The link appears here after you save.';
+  }
+};
+function renderEssayList(){
+  const d=DC();const _ce=$('es-exam').value,_cc=$('es-catsel').value;EssayForm.fillExam();$('es-exam').value=_ce;
+  if(_cc!=='__new'&&!_es_editingId||!$('es-catsel').options.length)EssayForm.fillCats(_cc);
+  // practice question dropdown (advanced: link an existing question instead)
+  const sel=$('es-practice-q'),cur=sel.value;
+  sel.innerHTML='<option value="">Make a new practice test automatically (recommended)</option>'+(d.questions||[]).filter(q=>q.type==='essay').map(q=>{const isPaid=q.productIds&&q.productIds.length;const raw=isPaid?(q.label||'Paid question'):(q.text||q.label||'(no text)');return `<option value="${q.id}">${isPaid?'🔒 ':''}${esc(raw.slice(0,60))}</option>`;}).join('');
+  sel.value=cur;
+  // filters
+  const fe=$('esl-exam'),fv=fe.value;fe.innerHTML='<option value="">All exams</option>'+d.exams.map(e=>`<option value="${e.id}">${_esc2(e.name)}</option>`).join('');fe.value=fv;
+  const fc=$('esl-cat'),cv=fc.value;fc.innerHTML='<option value="">All categories</option>'+d.examCategories.filter(c=>!fe.value||c.examId===fe.value).map(c=>`<option value="${c.id}">${_esc2(c.name)}</option>`).join('');fc.value=cv;
+  const fa=$('esl-acc').value,fq=($('esl-q').value||'').toLowerCase();
+  const exName={};d.exams.forEach(e=>exName[e.id]=e.name);
+  const rows=d.essays.filter(e=>(!fe.value||e.examId===fe.value)&&(!fc.value||e.categoryId===fc.value)&&(!fa||(fa==='paid')===!!(e.practicePaid||e.paid))&&(!fq||(e.title||'').toLowerCase().includes(fq)||(e.category||'').toLowerCase().includes(fq)));
+  $('esl-count').textContent=rows.length+' of '+d.essays.length;
+  $('essay-list').innerHTML=rows.length?'<div class="list2">'+rows.map(e=>`<div class="li2"><div class="mc2"><div class="ttl">${_esc2(e.title||'')}</div><div class="meta"><span>${_esc2(exName[e.examId]||'No exam')}</span><span>${_esc2(e.category||'No category')}</span><span class="bge ${(e.practicePaid||e.paid)?'bg-b':'bg-g'}">Practice ${(e.practicePaid||e.paid)?'paid':'free'}</span><span>${e.practiceQuestionId?'test linked':'no test'}</span>${e.active===false?'<span class="bge bg-r">Hidden</span>':''}</div></div><div class="acts"><button class="ibtn" title="Copy link" onclick="EssayForm.copy('${e.id}')">🔗</button><button class="ibtn" title="Edit" onclick="editEssay('${e.id}')">✎</button><button class="ibtn" title="Delete" onclick="deleteEssay('${e.id}')">🗑</button></div></div>`).join('')+'</div>':'<div class="hint" style="padding:14px 0">No essays match.</div>';
+  EssayForm.wc();EssayForm.preview();
+}
+EssayForm.copy=function(id){const e=D().essays.find(x=>x.id===id);if(!e||!e.practiceQuestionId){t('This essay has no practice test yet','er');return;}const u='https://descriptive.in/#question-'+e.practiceQuestionId;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>t('Link copied','ok')).catch(()=>prompt('Copy this link',u));};
+async function editEssay(id){
+  const d=DC();const e=d.essays.find(x=>x.id===id);if(!e)return;
+  renderEssayList();
+  _es_editingId=id;_esLoadFailed=false;
+  $('es-form-title').textContent='Edit essay';
+  $('es-title').value=e.title||'';$('es-tags').value=(e.tags||[]).join(', ');$('es-image').value=e.image||'';
+  $('es-body').value=e.body||'';$('es-structure-raw').value=buildEssayStructureText(e.structure);
+  EssayForm.fillExam();$('es-exam').value=(e.examId&&d.exams.some(x=>x.id===e.examId))?e.examId:'';
+  EssayForm.fillCats(e.categoryId);
+  if($('es-exam').value&&!e.categoryId&&e.category){$('es-catsel').value='__new';$('es-newcat').value=e.category;EssayForm.catChanged();}
+  $('es-practice-q').value=e.autoQ?'':(e.practiceQuestionId||'');
+  $('es-active').checked=e.active!==false;$('es-id').value=e.id;
+  $('es-card').checked=false; // editing never creates a home card unless you tick it
+  const pp=!!(e.practicePaid||e.paid);EssayForm.accessSet(pp?'paid':'free');
+  if(pp)await EssayForm.fillCourses((e.productIds||[])[0]);
+  $('es-cancel-edit').style.display='';EssayForm.wc();EssayForm.preview();EssayForm.focus();
+  if(!$('es-exam').value)t('This older essay has no exam yet. Choose one before saving.','er');
+}
+function resetEssayForm(){
+  _es_editingId=null;_esLoadFailed=false;$('es-form-title').textContent='Add an essay';
+  ['es-title','es-tags','es-image','es-body','es-id','es-structure-raw','es-newcat'].forEach(i=>$(i).value='');
+  $('es-practice-q').value='';$('es-active').checked=true;$('es-cancel-edit').style.display='none';if($('es-card'))$('es-card').checked=true;if($('es-exam'))$('es-exam').value='';
+  EssayForm.accessSet('free');EssayForm.fillCats();EssayForm.wc();
+}
+async function _fsDel(col,id){try{await window.FB.deleteDoc(window.FB.doc(window.FB.db,col,id));}catch(e){console.warn('delete failed',col,id,e);}}
+let _esSaving=false;
+async function saveEssay(){
+  if(_esSaving)return;
+  if(_esLoadFailed){t('Not saved: the protected text did not load, so saving would erase it.','er');return;}
+  const title=$('es-title').value.trim(),body=$('es-body').value.trim(),examId=$('es-exam').value;
+  if(!title||!body){t('Title and essay text are required','er');return;}
+  if(!examId){t('Pick an exam (add one first)','er');return;}
+  const paid=$('es-access').value==='paid',course=$('es-course').value;
+  if(paid&&!course&&!$('es-practice-q').value){t('Pick the course that unlocks the practice test','er');return;}
+  if(paid&&!$('es-practice-q').value&&!isAdminUser()){t('Sign in with the admin Google account before saving a paid practice test','er');return;}
+  _esSaving=true;
+  try{
+    const d=DC();const eid=$('es-id').value||'essay_'+Date.now();const old=d.essays.find(x=>x.id===eid)||null;
+    // category
+    let cat=null;const cv=$('es-catsel').value;
+    if(cv==='__new'){const nm=$('es-newcat').value.trim();if(nm){cat=d.examCategories.find(c=>c.examId===examId&&c.name.toLowerCase()===nm.toLowerCase());if(!cat){cat={id:'cat_'+Date.now().toString(36),examId,name:nm};d.examCategories.push(cat);}}}
+    else cat=d.examCategories.find(c=>c.id===cv)||null;
+    const structure=parseEssayStructureText($('es-structure-raw').value);
+    const manual=$('es-practice-q').value;
+    const sec=(d.sectionTypes||[]).find(s=>s.id==='essay')||{};
+    const marks=parseInt(sec.marks)||15,wordLimit=sec.wordLimit!=null?String(sec.wordLimit):'';
+    const productIds=(paid&&!manual)?[course]:[];
+    let qid;
+    if(manual){qid=manual;}
+    else qid=(old&&old.autoQ&&old.practiceQuestionId)?old.practiceQuestionId:'q_'+Date.now();
+    // 1) protected storage first, only for a paid practice test we create ourselves (abort on failure)
+    if(!manual&&productIds.length){
+      await window.FB.setDoc(window.FB.doc(window.FB.db,'paidContent',qid),{allowedProducts:productIds.slice(),marks,wordLimit,question:title,modelAnswer:body,updatedAt:Date.now()});
+    }else if(!manual&&old&&(old.practicePaid||old.paid)){await _fsDel('paidContent',qid);}
+    // 2) practice test
+    if(old&&old.autoQ&&old.practiceQuestionId&&old.practiceQuestionId!==qid){ // switched to a manual link: drop the auto test
+      d.questions=(d.questions||[]).filter(q=>q.id!==old.practiceQuestionId);await _fsDel('paidContent',old.practiceQuestionId);}
+    if(!manual){
+      const prev=(d.questions||[]).find(q=>q.id===qid);
+      const q=Object.assign({},prev||{},{id:qid,examId,type:'essay',title,label:title,text:productIds.length?'':title,modelAnswer:productIds.length?'':body,wordLimit,marks,
+        difficulty:(prev&&prev.difficulty)||'medium',active:$('es-active').checked,mockNo:prev?prev.mockNo:null,productIds,categoryId:cat?cat.id:null,category:cat?cat.name:'',fromEssay:eid});
+      d.questions=d.questions||[];const qi=d.questions.findIndex(x=>x.id===qid);if(qi>=0)d.questions[qi]=q;else d.questions.push(q);
+    }else{ // linked question: only fill an empty free model answer
+      const lq=(d.questions||[]).find(q=>q.id===manual);if(lq&&!(lq.productIds&&lq.productIds.length)&&!lq.modelAnswer){lq.modelAnswer=body;}
+      if(lq&&!lq.categoryId&&cat){lq.categoryId=cat.id;lq.category=cat.name;}
+    }
+    // 3) library entry (paid text never stored in the public copy on publish: see sanitiseConfigForPublish)
+    const essay={id:eid,title,examId,categoryId:cat?cat.id:null,category:cat?cat.name:'',tags:$('es-tags').value.split(',').map(s=>s.trim()).filter(Boolean),image:$('es-image').value.trim(),body,structure,
+      practiceQuestionId:qid,autoQ:!manual,practicePaid:!!productIds.length||(!!manual&&!!((d.questions||[]).find(q=>q.id===manual)||{}).productIds&&((d.questions||[]).find(q=>q.id===manual).productIds.length>0)),productIds,active:$('es-active').checked};
+    const idx=d.essays.findIndex(x=>x.id===eid);if(idx>=0)d.essays[idx]=essay;else d.essays.push(essay);
+    SD(d);
+    let madeCard=false;if($('es-card')&&$('es-card').checked){const exo=d.exams.find(e=>e.id===examId);if(exo)madeCard=CardsUI.ensureExamCard(exo);}
+    const link='https://descriptive.in/#question-'+qid;
+    resetEssayForm();renderEssayList();
+    $('es-link').innerHTML=_esc2(link)+' <button class="btn sm" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+link+'\');t(\'Link copied\',\'ok\')">Copy</button>';
+    t('Saved: essay + practice test + link'+(productIds.length?' (practice is paid)':'')+(madeCard?' + a home card for this exam':''),'ok');
+  }catch(e){t('Could not save: '+(e&&e.message?e.message:e),'er');}
+  finally{_esSaving=false;}
+}
+async function deleteEssay(id){
+  const d=DC();const e=d.essays.find(x=>x.id===id);if(!e)return;
+  const hasAuto=e.autoQ&&e.practiceQuestionId;
+  if(!confirm('Delete this essay'+(hasAuto?' and the practice test that was made with it':'')+'? This cannot be undone.'))return;
+  if(hasAuto&&isAdminUser())await _fsDel('paidContent',e.practiceQuestionId);
+  if(hasAuto)d.questions=(d.questions||[]).filter(q=>q.id!==e.practiceQuestionId);
+  d.essays=d.essays.filter(x=>x.id!==id);SD(d);
+  if(_es_editingId===id)resetEssayForm();renderEssayList();t('Deleted','ok');
+}
+
+/* Questions editor: pick an essay from the library to fill text + model answer automatically */
+(function(){
+  const ta=$('qm-text');if(!ta)return;const row=ta.closest('.fr')||ta.parentNode;
+  row.insertAdjacentHTML('beforebegin','<div class="fr c1"><div class="ff"><label>Fill from Essay Library (optional)</label><select id="qm-essaypick" onchange="qmPickEssay()"><option value="">— type it yourself —</option></select><div class="hint">Picks the essay title as the question and the essay text as the model answer. No copy-paste.</div></div></div>');
+  const _o=window.openQM;
+  window.openQM=async function(id){const r=await _o.apply(this,arguments);const d=D();$('qm-essaypick').innerHTML='<option value="">— type it yourself —</option>'+(d.essays||[]).map(e=>`<option value="${e.id}">${e.paid?'🔒 ':''}${esc((e.title||'').slice(0,70))}${e.category?' · '+esc(e.category):''}</option>`).join('');return r;};
+})();
+function qmPickEssay(){
+  const id=$('qm-essaypick').value;if(!id)return;const e=D().essays.find(x=>x.id===id);if(!e)return;
+  if(!e.body){t('This paid essay\'s text is stored protected. Open it in Essays and use "Make a practice test" instead.','er');return;}
+  $('qm-text').value=e.title;$('qm-ans').value=e.body;if($('qm-label')&&!$('qm-label').value)$('qm-label').value=e.title;
+  t('Question and model answer filled from the essay','ok');
+}
+
+/* ===================== COURSE FORM: offer card on home ===================== */
+(function(){
+  const anchor=$('pp-already-msg');if(!anchor)return;
+  const box=anchor.closest('div[style*="margin-top:16px"]');if(!box)return;
+  box.insertAdjacentHTML('beforebegin',`<div class="card" id="pp-offerbox" style="margin-top:16px"><div class="cb">
+    <label class="tgl"><label class="tgl-sw"><input type="checkbox" id="pp-offer-on" onchange="CourseForm.prev()"/><span class="tgl-tr"></span></label><b>Show this course as an offer card on the home page</b></label>
+    <div class="hint" style="margin-bottom:10px">Saving the course also creates or updates its card in Offers &amp; Discounts. No second form.</div>
+    <div class="split" style="gap:16px"><div>
+      <div class="fr"><div class="ff"><label>Old price (₹, crossed out)</label><input id="pp-old" type="number" min="0" placeholder="e.g. 999" oninput="CourseForm.prev()"/></div><div class="ff"><label>Badge (optional)</label><input id="pp-badge" placeholder="e.g. Best seller" oninput="CourseForm.prev()"/></div></div>
+      <div class="fr c1"><div class="ff"><label>One-line description (optional, uses “What’s included” if empty)</label><input id="pp-offer-desc" placeholder="10 mocks · AI feedback · 180 days" oninput="CourseForm.prev()"/></div></div>
+    </div><div><div class="offer-prev"><span class="bd2" id="pv-badge"></span><h4 id="pv-title">Course name</h4><p id="pv-desc"></p><div class="pr"><span id="pv-price">₹0</span><s id="pv-old"></s><em id="pv-off"></em></div></div></div></div>
+  </div></div>`);
+  ['pp-name','pp-price','pp-features'].forEach(i=>$(i).addEventListener('input',()=>CourseForm.prev()));
+  const _edit=window.editProduct;window.editProduct=function(id){const r=_edit.apply(this,arguments);CourseForm.load(id);return r;};
+  const _reset=window.resetProductForm;window.resetProductForm=function(){const r=_reset.apply(this,arguments);CourseForm.clear();return r;};
+  const _save=window.saveProduct;
+  window.saveProduct=async function(){
+    const f={id:$('pp-id').value.trim(),name:$('pp-name').value.trim(),price:Number($('pp-price').value)||0,on:$('pp-offer-on').checked,old:Number($('pp-old').value)||'',badge:$('pp-badge').value.trim(),
+      desc:$('pp-offer-desc').value.trim(),feat:$('pp-features').value.split('\n').map(s=>s.trim()).filter(Boolean)};
+    const r=await _save.apply(this,arguments);
+    const st=$('pp-status');if(!f.id||!st||!/^Saved/.test(st.textContent))return r;
+    const d=DC();const i=d.offers.findIndex(o=>o.productId===f.id);const prev=i>=0?d.offers[i]:null;
+    if(f.on||prev){
+      const o=Object.assign({},prev||{},{title:f.name,desc:f.desc||f.feat.slice(0,4).join(' · '),badge:f.badge,price:f.price,originalPrice:f.old,productId:f.id,hidden:!f.on});
+      if(!prev&&!o.platform)o.platform='Descriptive Prep Today';
+      if(i>=0)d.offers[i]=o;else d.offers.push(o);SD(d);
+      if(typeof rOffers==='function'&&$('pg-offers').classList.contains('on'))try{rOffers();}catch(e){}
+      st.textContent+=f.on?' Offer card on home updated.':' Offer card hidden.';
+    }
+    Products.load(true);return r;
+  };
+  const _del=window.deleteProduct;
+  window.deleteProduct=async function(id){
+    const r=await _del.apply(this,arguments);const st=$('pp-status');
+    if(st&&/^Deleted/.test(st.textContent)){const d=DC();const i=d.offers.findIndex(o=>o.productId===id);
+      if(i>=0&&confirm('Also remove the offer card for this course from the home page?')){d.offers.splice(i,1);SD(d);}
+      Products.load(true);}
+    return r;
+  };
+})();
+const CourseForm={
+  focus(){setTimeout(()=>{const i=$('pp-id');if(i){i.scrollIntoView({behavior:'smooth',block:'center'});i.focus();}},120)},
+  load(id){const o=DC().offers.find(x=>x.productId===id);$('pp-offer-on').checked=!!o&&!o.hidden;$('pp-old').value=o&&o.originalPrice||'';$('pp-badge').value=o&&o.badge||'';$('pp-offer-desc').value=o&&o.desc||'';this.prev();},
+  clear(){$('pp-offer-on').checked=false;['pp-old','pp-badge','pp-offer-desc'].forEach(i=>$(i).value='');this.prev();},
+  prev(){
+    const p=Number($('pp-price').value)||0,o=Number($('pp-old').value)||0;
+    $('pv-title').textContent=$('pp-name').value||'Course name';
+    $('pv-desc').textContent=$('pp-offer-desc').value||$('pp-features').value.split('\n').filter(Boolean).slice(0,3).join(' · ');
+    $('pv-price').textContent='₹'+p;$('pv-old').textContent=o>p?'₹'+o:'';$('pv-off').textContent=o>p?Math.round((1-p/o)*100)+'% off':'';
+    $('pv-badge').textContent=$('pp-badge').value;$('pv-badge').style.display=$('pp-badge').value?'':'none';
+    $('pp-offerbox').style.opacity=$('pp-offer-on').checked?1:.75;
+  }
+};
+
+/* ===================== HOME LAYOUT ===================== */
+function rHome(){
+  const d=DC();const ss=d.siteSettings;const hid=ss.practiceHidden||[];
+  rEXE();rPCO();
+  const exRows=d.exams.map((e,i)=>`<div class="li2"><span class="num">${i+1}</span><div class="mc2"><div class="ttl">${_esc2(e.name)}</div><div class="meta"><span class="bge ${e.status==='active'?'bg-g':'bg-a'}">${e.status}</span>${e.showHome===false?'<span class="bge bg-r">hidden on home</span>':''}</div></div><div class="acts"><label class="tgl" style="margin:0"><label class="tgl-sw"><input type="checkbox" ${e.showHome!==false?'checked':''} onchange="HomeUI.exShow('${e.id}',this.checked)"/><span class="tgl-tr"></span></label></label><button class="ibtn" ${i===0?'disabled':''} onclick="HomeUI.exMove('${e.id}',-1)">↑</button><button class="ibtn" ${i===d.exams.length-1?'disabled':''} onclick="HomeUI.exMove('${e.id}',1)">↓</button></div></div>`).join('');
+  const prac=pcoAll();
+  const hideChips=prac.map(p=>`<button class="chip2 ${hid.indexOf(p.key)<0?'on':''}" onclick="HomeUI.pHide('${p.key}')" title="Click to show/hide on the home page">${hid.indexOf(p.key)<0?'✓ ':''}${_esc2((ss.practiceCardText&&ss.practiceCardText[p.key]&&ss.practiceCardText[p.key].title)||p.name)}</button>`).join('');
+  const offRows=d.offers.length?d.offers.map((o,i)=>`<div class="li2"><div class="mc2"><div class="ttl">${_esc2(o.title||'Offer')}</div><div class="meta">${o.badge?`<span>${_esc2(o.badge)}</span>`:''}${o.price?`<span>₹${o.price}</span>`:''}${o.productId?'<span>course: '+_esc2(o.productId)+'</span>':''}${o.hidden?'<span class="bge bg-r">hidden</span>':''}</div></div><div class="acts"><label class="tgl" style="margin:0"><label class="tgl-sw"><input type="checkbox" ${!o.hidden?'checked':''} onchange="HomeUI.offShow(${i},this.checked)"/><span class="tgl-tr"></span></label></label></div></div>`).join(''):'<div class="li2"><div class="mc2 hint">No offers yet. Add a course with “Show as offer card”, or use Offers &amp; Discounts.</div></div>';
+  $('home-ex').innerHTML=exRows||'<div class="li2"><div class="mc2 hint">No exams yet.</div></div>';
+  CardsUI.render();
+  $('home-hide').innerHTML=hideChips;$('home-off').innerHTML=offRows;
+  const shownEx=d.exams.filter(e=>e.status==='active'&&e.showHome!==false);
+  const shownP=prac.filter(p=>hid.indexOf(p.key)<0);
+  $('home-phone').innerHTML=`<div class="pt">Exams</div>${shownEx.map(e=>`<div class="pc"><i></i>${_esc2(e.name)}</div>`).join('')||'<div class="pc off">none</div>'}<div class="pt">Practice</div>${shownP.map(p=>`<div class="pc"><i></i>${_esc2((ss.practiceCardText&&ss.practiceCardText[p.key]&&ss.practiceCardText[p.key].title)||p.name)}</div>`).join('')}<div class="pt">Offers</div>${d.offers.filter(o=>!o.hidden).slice(0,4).map(o=>`<div class="pc"><i></i>${_esc2(o.title||'Offer')}</div>`).join('')||'<div class="pc off">none</div>'}`;
+}
+const HomeUI={
+  exShow(id,v){const d=DC();const e=d.exams.find(x=>x.id===id);if(e){e.showHome=v;SD(d);rHome();}},
+  exMove(id,dir){const d=DC();const i=d.exams.findIndex(x=>x.id===id),j=i+dir;if(j<0||j>=d.exams.length)return;const x=d.exams[i];d.exams[i]=d.exams[j];d.exams[j]=x;SD(d);rHome();},
+  pHide(k){const d=DC();const h=d.siteSettings.practiceHidden||[];const i=h.indexOf(k);if(i>=0)h.splice(i,1);else h.push(k);d.siteSettings.practiceHidden=h;SD(d);rHome();},
+  offShow(i,v){const d=DC();if(d.offers[i]){d.offers[i].hidden=!v;SD(d);rHome();}}
+};
+
+/* ===================== PUBLISH CHECK ===================== */
+const _pubKeys=['siteSettings','sectionTypes','exams','examCategories','questions','mocks','essays','offers','quizSets','quizQuestions','quizTopics','ibpsSO','liveTrackerEntries','typingParas'];
+function _h(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return h;}
+const Publish={
+  snap(){try{return JSON.parse(localStorage.getItem('dpt_pub_snap')||'null');}catch(e){return null;}},
+  hashes(){const d=D(),o={};Object.keys(d).forEach(k=>o[k]=_h(JSON.stringify(d[k])));return o;},
+  markPublished(){try{localStorage.setItem('dpt_pub_snap',JSON.stringify(this.hashes()));}catch(e){}this.refreshCount();},
+  changed(){const s=this.snap();if(!s)return null;const n=this.hashes();return Object.keys(n).filter(k=>s[k]!==n[k]);},
+  refreshCount(){
+    const c=this.changed(),el=$('pubCnt');if(!el)return;
+    if(c&&c.length){el.style.display='';el.textContent=c.length;el.title=c.length+' section(s) changed since the last publish: '+c.join(', ');}else el.style.display='none';
+    if(this._on)this.refreshBanner();
+  },
+  scan(products){
+    const d=DC(),issues=[];const pid=products?new Set(products.map(p=>p.id)):null;
+    const exIds=new Set(d.exams.map(e=>e.id)),catIds=new Set(d.examCategories.map(c=>c.id)),qIds=new Set((d.questions||[]).map(q=>q.id));
+    const qName=q=>(q.label||q.title||q.text||q.id||'').slice(0,60);
+    // paid text in the public data
+    (d.questions||[]).forEach(q=>{if(q.productIds&&q.productIds.length&&((q.text||'').trim()||(q.modelAnswer||'').trim()))
+      issues.push({sev:'er',key:'leak:'+q.id,text:'Paid question text would be public: “'+qName(q)+'”',sub:'Its real text must live in protected storage, not in config.json.',fix:{t:'protect',id:q.id}});});
+    // paid items with a course that does not exist
+    const need=new Map();
+    (d.questions||[]).forEach(q=>(q.productIds||[]).forEach(p=>{if(!need.has(p))need.set(p,[]);need.get(p).push(qName(q));}));
+    (d.quizSets||[]).forEach(s=>(s.productIds||[]).forEach(p=>{if(!need.has(p))need.set(p,[]);need.get(p).push('Quiz set: '+(s.title||s.id));}));
+    (d.mocks||[]).forEach(m=>(m.productIds||[]).forEach(p=>{if(!need.has(p))need.set(p,[]);need.get(p).push('Mock: '+(m.title||m.mockNo));}));
+    if(pid){need.forEach((names,p)=>{if(!pid.has(p))issues.push({sev:'er',key:'nocourse:'+p,text:'Course “'+p+'” does not exist, but '+names.length+' item(s) need it',sub:names.slice(0,3).join(' · ')+(names.length>3?' …':''),fix:{t:'course',id:p}});});}
+    // essays
+    d.essays.forEach(e=>{
+      if((e.practicePaid||e.paid)&&!(e.productIds||[]).length&&e.autoQ)issues.push({sev:'er',key:'esnc:'+e.id,text:'Essay “'+e.title+'” has a paid practice test but no course',sub:'Pick the course that unlocks the practice test.',fix:{t:'esscourse',id:e.id}});
+      if(e.practiceQuestionId&&!qIds.has(e.practiceQuestionId))issues.push({sev:'er',key:'esq:'+e.id,text:'Essay “'+e.title+'” links to a test that no longer exists',sub:'The “Practise this topic” button would be broken.',fix:{t:'esunlink',id:e.id}});
+      if(e.examId&&!exIds.has(e.examId))issues.push({sev:'wa',key:'esex:'+e.id,text:'Essay “'+e.title+'” belongs to an exam that no longer exists',fix:{t:'esclearexam',id:e.id}});
+      if(e.categoryId&&!catIds.has(e.categoryId))issues.push({sev:'wa',key:'escat:'+e.id,text:'Essay “'+e.title+'” has a category that no longer exists',fix:{t:'esclearcat',id:e.id}});
+    });
+    const orphEx=(d.questions||[]).filter(q=>q.examId&&!exIds.has(q.examId));
+    if(orphEx.length)issues.push({sev:'wa',key:'qex',text:orphEx.length+' question(s) belong to an exam that no longer exists',sub:'e.g. “'+qName(orphEx[0])+'”. Students will not see them.'});
+    (d.questions||[]).forEach(q=>{if(q.categoryId&&!catIds.has(q.categoryId))issues.push({sev:'wa',key:'qcat:'+q.id,text:'Question “'+qName(q)+'” has a category that no longer exists',fix:{t:'qclearcat',id:q.id}});});
+    d.offers.forEach((o,i)=>{if(o.productId&&pid&&!pid.has(o.productId)&&!o.hidden)issues.push({sev:'wa',key:'off:'+i,text:'Offer “'+(o.title||'')+'” points to a course that does not exist',fix:{t:'offhide',id:i}});});
+    d.exams.forEach(e=>{if(e.status==='active'&&e.showHome!==false&&!(d.questions||[]).some(q=>q.examId===e.id&&q.active))issues.push({sev:'wa',key:'exempty:'+e.id,text:'Exam “'+e.name+'” is on the home page but has no active questions'});});
+    if(!pid)issues.push({sev:'wa',key:'nocheck',text:'Courses could not be checked',sub:'Sign in with the admin Google account so missing courses can be detected.'});
+    return issues;
+  },
+  async open(){
+    this._on=true;
+    Modal.show('Before you publish','<div id="pub-body"><div class="hint">Checking everything…</div></div><div id="pub-log" style="display:none;margin-top:10px;font-family:\'JetBrains Mono\',monospace;font-size:.7rem;max-height:140px;overflow:auto;background:var(--bg3);border:2px solid var(--bb);border-radius:var(--rs);padding:8px"></div>',{wide:true,list:[]});
+    await this.render();
+  },
+  async render(){
+    let products=null;if(isAdminUser()){products=await Products.load(true);if(!Products.loaded)products=null;}
+    this.products=products;const issues=this.scan(products);this.issues=issues;
+    const er=issues.filter(i=>i.sev==='er'),wa=issues.filter(i=>i.sev==='wa');
+    const ch=this.changed();
+    const sel=(i)=>i.fix&&i.fix.t==='course'?`<select id="fx-${_esc2(i.key)}"><option value="">Move to another course…</option>${(products||[]).map(p=>`<option value="${_esc2(p.id)}">${_esc2(p.name||p.id)}</option>`).join('')}</select><button class="btn sm" onclick="Publish.fix('${_esc2(i.key)}','move')">Apply</button><button class="btn sm bo" onclick="Publish.fix('${_esc2(i.key)}','free')">Make free</button>`:
+      i.fix&&i.fix.t==='esscourse'?`<select id="fx-${_esc2(i.key)}"><option value="">Choose course…</option>${(products||[]).map(p=>`<option value="${_esc2(p.id)}">${_esc2(p.name||p.id)}</option>`).join('')}</select><button class="btn sm" onclick="Publish.fix('${_esc2(i.key)}','apply')">Apply</button><button class="btn sm bo" onclick="Publish.fix('${_esc2(i.key)}','free')">Make free</button>`:
+      i.fix?`<button class="btn sm" onclick="Publish.fix('${_esc2(i.key)}','go')">${({protect:'Move to protected',esunlink:'Unlink test',esclearexam:'Clear exam',esclearcat:'Clear category',qclearcat:'Clear category',offhide:'Hide offer'})[i.fix.t]||'Fix'}</button>`:'';
+    const blk=(title,list,cls)=>list.length?`<div class="chk"><div class="chk-h"><span class="dot ${cls}">${cls==='er'?'!':'~'}</span>${title} (${list.length})</div>${list.map(i=>`<div class="issue"><div class="tx">${i.text}${i.sub?`<small>${_esc2(i.sub)}</small>`:''}</div>${sel(i)}</div>`).join('')}</div>`:'';
+    $('pub-body').innerHTML=`<div style="font-size:.85rem;margin-bottom:6px">${ch&&ch.length?`<b>${ch.length}</b> section(s) changed since the last publish: <span class="hint" style="display:inline">${ch.join(', ')}</span>`:(ch?'Nothing has changed since the last publish.':'This browser has not published yet, so every section will be uploaded.')}</div>
+      ${er.length||wa.length?'':'<div class="chk"><div class="chk-h"><span class="dot ok">✓</span>All clear. Nothing paid is public, every link works.</div></div>'}${blk('Fix before publishing',er,'er')}${blk('Worth a look (does not block)',wa,'wa')}`;
+    const f=$('gmo-f');f.innerHTML='';
+    const mk=(l,c,fn,dis)=>{const b=document.createElement('button');b.className='btn '+c;b.textContent=l;b.onclick=fn;if(dis)b.disabled=true;f.appendChild(b);return b;};
+    mk('Close','',()=>{this._on=false;Modal.close();});
+    mk('Check again','bo',()=>this.render());
+    this.pubBtn=mk(er.length?'Fix the red items to publish':'Publish now','bp',()=>this.go(),er.length>0);
+    this.refreshBanner();
+  },
+  async fix(key,how){
+    const i=this.issues.find(x=>x.key===key);if(!i)return;const d=DC();const f=i.fix;
+    try{
+      if(f.t==='protect'){
+        if(!isAdminUser())throw new Error('Sign in with the admin Google account first');
+        const q=d.questions.find(x=>x.id===f.id);const ref=window.FB.doc(window.FB.db,'paidContent',q.id);const s=await window.FB.getDoc(ref);
+        if(!s.exists())await window.FB.setDoc(ref,{allowedProducts:q.productIds,marks:q.marks||15,wordLimit:q.wordLimit||'',question:q.text||'',modelAnswer:q.modelAnswer||'',updatedAt:Date.now()});
+        q.text='';q.modelAnswer='';
+      }else if(f.t==='course'){
+        const to=how==='move'?$('fx-'+key).value:'';if(how==='move'&&!to){t('Choose a course','er');return;}
+        const sw=a=>(a||[]).map(p=>p===f.id?to:p).filter(Boolean);
+        d.questions.forEach(q=>{if((q.productIds||[]).includes(f.id))q.productIds=sw(q.productIds);});
+        (d.quizSets||[]).forEach(s=>{if((s.productIds||[]).includes(f.id))s.productIds=sw(s.productIds);});
+        (d.mocks||[]).forEach(m=>{if((m.productIds||[]).includes(f.id))m.productIds=sw(m.productIds);});
+        d.essays.forEach(e=>{if((e.productIds||[]).includes(f.id)){e.productIds=sw(e.productIds);e.practicePaid=e.productIds.length>0;}});
+        if(how==='free')t('Made free. Any text that was protected stays in protected storage; open those questions to re-enter public text if needed.','ok');
+      }else if(f.t==='esscourse'){
+        const e=d.essays.find(x=>x.id===f.id);const to=how==='apply'?$('fx-'+key).value:'';if(how==='apply'&&!to){t('Choose a course','er');return;}
+        e.productIds=to?[to]:[];e.practicePaid=!!to;
+        t(to?'Course set. Open the essay and press Save once so the practice text moves to protected storage.':'Marked free. Open the essay and press Save once to update its practice test.','ok');
+      }else if(f.t==='esunlink'){const e=d.essays.find(x=>x.id===f.id);e.practiceQuestionId=null;e.autoQ=false;}
+      else if(f.t==='esclearexam'){d.essays.find(x=>x.id===f.id).examId=null;}
+      else if(f.t==='esclearcat'){const e=d.essays.find(x=>x.id===f.id);e.categoryId=null;e.category='';}
+      else if(f.t==='qclearcat'){const q=d.questions.find(x=>x.id===f.id);q.categoryId=null;q.category='';}
+      else if(f.t==='offhide'){d.offers[f.id].hidden=true;}
+      SD(d);await this.render();
+    }catch(e){t('Could not fix: '+(e.message||e),'er');}
+  },
+  async go(){
+    let prods=null;if(isAdminUser()){prods=await Products.load(true);if(!Products.loaded)prods=null;}
+    const reds=this.scan(prods).filter(i=>i.sev==='er');
+    if(reds.length){t('Fix the red items first','er');await this.render();return;}
+    const cfg=getGHConfig();
+    if(!cfg){this._on=false;Modal.close();nav('cfg');t('Set up the GitHub connection first (Settings)','er');return;}
+    if(this.pubBtn){this.pubBtn.disabled=true;this.pubBtn.textContent='Publishing…';}
+    const lg=$('pub-log');if(lg){lg.style.display='block';lg.innerHTML='';}
+    this._running=true;
+    try{await _publishRaw();}finally{this._running=false;}
+    const ok=(($('gh-status')||{}).textContent||'').indexOf('Published')===0;
+    if(ok){this.markPublished();if(this.pubBtn)this.pubBtn.textContent='Published ✓';}
+    else if(this.pubBtn){this.pubBtn.disabled=false;this.pubBtn.textContent='Try again';}
+  },
+  refreshBanner(){
+    const el=$('d-attn');if(!el)return;
+    const iss=this.scan(Products.loaded?Products.list:null).filter(i=>i.key!=='nocheck');const er=iss.filter(i=>i.sev==='er'),wa=iss.filter(i=>i.sev==='wa');const ch=this.changed();
+    const cls=er.length?'er':wa.length?'wa':'ok';
+    el.className='attn '+(cls==='ok'?'':cls);
+    el.innerHTML=`<span class="dot ${cls}">${cls==='ok'?'✓':'!'}</span><div style="flex:1"><b>${er.length?er.length+' thing(s) to fix before publishing':wa.length?wa.length+' thing(s) worth a look':'Everything looks good'}</b><span>${ch&&ch.length?ch.length+' section(s) changed since the last publish.':(ch?'Nothing waiting to publish.':'Not published from this browser yet.')}</span></div><span class="btn sm">Review &amp; publish</span>`;
+  }
+};
+/* keep the Publish counter fresh after any save, mirror the publish log into the modal */
+(function(){
+  const _SD=window.SD;window.SD=function(d){const r=_SD.apply(this,arguments);clearTimeout(Publish._t);Publish._t=setTimeout(()=>Publish.refreshCount(),150);return r;};
+  const _lp=window.logPublish;window.logPublish=function(msg,type){_lp.apply(this,arguments);const lg=$('pub-log');if(lg&&lg.style.display!=='none'){const c=type==='ok'?'var(--green)':type==='er'?'var(--red)':'var(--t2)';lg.innerHTML+=`<div style="color:${c}">${_esc2(msg)}</div>`;lg.scrollTop=lg.scrollHeight;}};
+  const _san=window.sanitiseConfigForPublish;
+  window.sanitiseConfigForPublish=function(d){
+    const out=_san.apply(this,arguments);
+    (out.questions||[]).forEach(q=>{if(q.productIds&&q.productIds.length){q.text='';q.modelAnswer='';}});
+    return out;
+  };
+  /* first run on a browser that never published: remember the current state so the counter starts at zero */
+  setTimeout(()=>{if(!Publish.snap()){}Publish.refreshCount();},500);
+})();
+
+/* ===================== CUSTOM HOME CARDS ===================== */
+const CardsUI={
+  edit:null,
+  typeLabel:{library:'Essays of an exam',course:'A course (opens its unlock popup)',quiz:'Computer Quiz Course',exam:'An exam (mock list)',link:'A link'},
+  render(){
+    const d=DC();const list=d.siteSettings.customCards||[];const exn={};d.exams.forEach(e=>exn[e.id]=e.name);
+    $('home-custom').innerHTML=list.length?list.map((c,i)=>`<div class="li2"><div class="mc2"><div class="ttl">${_esc2(c.title)}</div><div class="meta"><span>${_esc2(this.typeLabel[c.type]||c.type)}</span>${c.examId?'<span>'+_esc2(exn[c.examId]||c.examId)+'</span>':''}${c.category?'<span>'+_esc2(c.category)+'</span>':''}${c.hidden?'<span class="bge bg-r">hidden</span>':''}</div></div><div class="acts"><label class="tgl" style="margin:0"><label class="tgl-sw"><input type="checkbox" ${!c.hidden?'checked':''} onchange="CardsUI.hide('${c.id}',this.checked)"/><span class="tgl-tr"></span></label></label><button class="ibtn" onclick="CardsUI.load('${c.id}')">✎</button><button class="ibtn" onclick="CardsUI.del('${c.id}')">🗑</button></div></div>`).join(''):'<div class="li2"><div class="mc2 hint">No custom cards yet.</div></div>';
+    const c=this.edit?list.find(x=>x.id===this.edit)||{}:{};
+    const exOpts=d.exams.map(e=>`<option value="${e.id}" ${c.examId===e.id?'selected':''}>${_esc2(e.name)}</option>`).join('');
+    $('cc-form').innerHTML=`<div style="font-family:var(--head);font-weight:700;margin-bottom:10px">${this.edit?'Edit card':'Add a card'}</div>
+      <div class="fr"><div class="ff"><label>Card title</label><input id="cc-title" value="${_esc2(c.title||'')}" placeholder="e.g. RBI Grade A essays"/></div><div class="ff"><label>Short description</label><input id="cc-desc" value="${_esc2(c.desc||'')}" placeholder="e.g. Finance, economy and more"/></div></div>
+      <div class="fr"><div class="ff"><label>Opens</label><select id="cc-type" onchange="CardsUI.typeChange()">${Object.keys(this.typeLabel).map(k=>`<option value="${k}" ${c.type===k?'selected':''}>${this.typeLabel[k]}</option>`).join('')}</select></div>
+      <div class="ff" id="cc-exam-w"><label>Exam</label><select id="cc-exam" onchange="CardsUI.typeChange()">${exOpts}</select></div></div>
+      <div class="fr"><div class="ff" id="cc-cat-w"><label>Only one category (optional)</label><select id="cc-cat"></select></div>
+      <div class="ff" id="cc-prod-w"><label>Course</label><select id="cc-prod"><option value="">Loading…</option></select></div>
+      <div class="ff" id="cc-url-w"><label>Link</label><input id="cc-url" value="${_esc2(c.url||'')}" placeholder="https://…"/></div></div>
+      <button class="btn bp" onclick="CardsUI.save()">${this.edit?'Save card':'Add card'}</button> ${this.edit?'<button class="btn" onclick="CardsUI.edit=null;CardsUI.render()">Cancel</button>':''}`;
+    this.typeChange(c);
+  },
+  async typeChange(c){
+    c=c||{};const t=$('cc-type').value;const d=DC();
+    $('cc-exam-w').style.display=(t==='library'||t==='exam')?'':'none';$('cc-cat-w').style.display=t==='library'?'':'none';
+    $('cc-prod-w').style.display=t==='course'?'':'none';$('cc-url-w').style.display=t==='link'?'':'none';
+    const ex=$('cc-exam').value;const cats=d.examCategories.filter(x=>x.examId===ex);
+    const keep=c.category||$('cc-cat').value;$('cc-cat').innerHTML='<option value="">All categories</option>'+cats.map(x=>`<option value="${_esc2(x.name)}">${_esc2(x.name)}</option>`).join('');$('cc-cat').value=keep||'';
+    if(t==='course'){const l=await Products.load();$('cc-prod').innerHTML='<option value="">Select a course…</option>'+l.map(p=>`<option value="${_esc2(p.id)}">${_esc2(p.name||p.id)}</option>`).join('');if(c.productId)$('cc-prod').value=c.productId;}
+  },
+  save(){
+    const d=DC();const t=$('cc-type').value,title=$('cc-title').value.trim();if(!title){toast_('Give the card a title');return;}
+    const o={id:this.edit||'cc_'+Date.now().toString(36),title,desc:$('cc-desc').value.trim(),type:t,hidden:false};
+    if(t==='library'||t==='exam'){o.examId=$('cc-exam').value;if(!o.examId){toast_('Pick an exam');return;}}
+    if(t==='library')o.category=$('cc-cat').value;
+    if(t==='course'){o.productId=$('cc-prod').value;if(!o.productId){toast_('Pick a course');return;}}
+    if(t==='link'){o.url=$('cc-url').value.trim();if(!/^https?:\/\//.test(o.url)){toast_('Enter a full link starting with https://');return;}}
+    const list=d.siteSettings.customCards=d.siteSettings.customCards||[];const i=list.findIndex(x=>x.id===o.id);
+    if(i>=0){o.hidden=list[i].hidden;list[i]=o;}else list.push(o);
+    SD(d);this.edit=null;rHome();t_('Card saved. It appears on the home page after you publish.');
+  },
+  load(id){this.edit=id;this.render();$('cc-form').scrollIntoView({behavior:'smooth',block:'center'});},
+  hide(id,v){const d=DC();const c=(d.siteSettings.customCards||[]).find(x=>x.id===id);if(c){c.hidden=!v;SD(d);rHome();}},
+  del(id){if(!confirm('Delete this card?'))return;const d=DC();d.siteSettings.customCards=(d.siteSettings.customCards||[]).filter(x=>x.id!==id);d.siteSettings.practiceOrder=(d.siteSettings.practiceOrder||[]).filter(k=>k!=='custom:'+id);SD(d);rHome();},
+  /* used by the essay form: make sure an exam has its own essays card */
+  ensureExamCard(exam){
+    const d=DC();const l=d.siteSettings.customCards=d.siteSettings.customCards||[];
+    if(l.some(c=>c.type==='library'&&c.examId===exam.id&&!c.category))return false;
+    l.push({id:'cc_'+Date.now().toString(36),title:exam.name+' essays',desc:'All '+exam.name+' essays by category',type:'library',examId:exam.id,category:'',hidden:false});SD(d);return true;
+  }
+};
+function toast_(m){t(m,'er');}function t_(m){t(m,'ok');}
+
 </script>
 </body>
 </html>
