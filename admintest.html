@@ -1603,6 +1603,39 @@ var _pcLoaded=false; // true only after a products fetch really succeeded (check
 function _uniqIds(a){return Array.from(new Set((a||[]).filter(Boolean)));}
 function _paidQuizSetNos(d){return new Set((d.quizSets||[]).filter(function(s){return s.productIds&&s.productIds.length;}).map(function(s){return s.setNo;}));}
 function _quizStub(q){const keep=(q.productIds&&q.productIds.length)?_uniqIds(q.productIds):['computer'];const s=Object.assign({},q,{text:'',options:[],correctIndex:-1,explanation:'',productIds:keep});if('textHi' in s)s.textHi='';if('optionsHi' in s)s.optionsHi=[];if('explanationHi' in s)s.explanationHi='';return s;}
+// Full paid quiz text lives ONLY in this in-memory cache (loaded from
+// paidContent on panel open). The persisted draft (localStorage dpt_data)
+// always holds stubs, so Publish scan can never flag a leak just because
+// the admin opened the panel. D() overlays the cache for editing; SD()
+// stubs again before persisting.
+var _paidQuizMem={};
+function _cachePaidQuiz(d){
+  const paid=_paidQuizSetNos(d);
+  (d.quizQuestions||[]).forEach(function(q){if(paid.has(q.setNo)&&(q.text||'').trim())_paidQuizMem[q.id]=JSON.parse(JSON.stringify(q));});
+}
+function _overlayPaidQuiz(d){
+  if(!d||!Array.isArray(d.quizQuestions))return d;
+  _cachePaidQuiz(d); // legacy draft may still hold full text: keep it in memory
+  const paid=_paidQuizSetNos(d);
+  d.quizQuestions=d.quizQuestions.map(function(q){
+    const full=_paidQuizMem[q.id];
+    return (paid.has(q.setNo)&&full&&!(q.text||'').trim())?Object.assign({},full,q,{text:full.text,options:full.options,correctIndex:full.correctIndex,explanation:full.explanation,textHi:full.textHi,optionsHi:full.optionsHi,explanationHi:full.explanationHi}):q;
+  });
+  return d;
+}
+// Copy safe to persist/scan/hash: paid-set quiz questions as stubs.
+// Questions in missing/free sets or with only their own course tags are
+// left untouched (no protected copy exists for them; scan must see them).
+function _stubPaidQuizForDraft(d){
+  const out=JSON.parse(JSON.stringify(d||{}));
+  const paid=_paidQuizSetNos(out);
+  out.quizQuestions=(out.quizQuestions||[]).map(function(q){return paid.has(q.setNo)?_quizStub(q):q;});
+  return out;
+}
+function _syncPaidQuizSoon(d){
+  if(!isAdminUser())return;
+  syncPaidQuizSetsToFirestore(d).catch(function(e){console.warn('Paid quiz sync failed',e);try{t('Paid quiz changes could not sync to protected storage — Publish before closing the panel','er');}catch(_){}});
+}
 function sanitiseConfigForPublish(d){
   const paid=_paidQuizSetNos(d);const out=JSON.parse(JSON.stringify(d));
   out.quizQuestions=(out.quizQuestions||[]).map(function(q){return (paid.has(q.setNo)||q.setNo==null||(q.productIds&&q.productIds.length))?_quizStub(q):q;});
@@ -1642,22 +1675,28 @@ async function mergePaidQuizSetsFromFirestore(){
     let changed=false;
     for(const s of paidSets){
       const local=(d.quizQuestions||[]).filter(function(q){return q.setNo===s.setNo;});
-      if(local.length&&local.every(function(q){return q.text;}))continue;
+      if(local.length&&local.every(function(q){return _paidQuizMem[q.id]&&_paidQuizMem[q.id].text;}))continue;
       const snap=await window.FB.getDoc(window.FB.doc(window.FB.db,'paidContent','quizset_'+s.id));
       if(!snap.exists())continue;
-      const full=(snap.data()&&snap.data().questions)||[];const byId={};full.forEach(function(q){byId[q.id]=q;});
-      d.quizQuestions=d.quizQuestions.map(function(q){return byId[q.id]||q;});changed=true;
+      const full=(snap.data()&&snap.data().questions)||[];
+      full.forEach(function(q){_paidQuizMem[q.id]=JSON.parse(JSON.stringify(q));});changed=true;
     }
-    if(changed){SD(d);if(typeof rp==='function')rp(document.querySelector('.ni.on')?.dataset.p);}
+    if(changed){
+      // Rewrite the persisted draft once through SD() so any full paid
+      // text left by older versions is stubbed out of localStorage.
+      try{SD(D());}catch(e){}
+      if(typeof rp==='function')rp(document.querySelector('.ni.on')?.dataset.p);
+    }
   }catch(e){console.warn('Paid quiz merge failed',e);}
 }
 
 // ── DATA ──
-function D(){try{return JSON.parse(localStorage.getItem('dpt_data'))||DD();}catch{
+function D(){try{return _overlayPaidQuiz(JSON.parse(localStorage.getItem('dpt_data'))||DD());}catch{
   if(!window._dptBadJson){window._dptBadJson=true;console.warn('dpt_data could not be read — showing the built-in defaults');try{t('Saved data could not be read — showing defaults. Do not save until you have checked.','er');}catch(e){}}
   return DD();}}
 function SD(d){
-  const json=JSON.stringify(d);
+  _cachePaidQuiz(d||{});
+  const json=JSON.stringify(_stubPaidQuizForDraft(d));
   const done=function(){const el=document.getElementById('saved');el.textContent='Saved';setTimeout(()=>el.textContent='',2000);};
   try{localStorage.setItem('dpt_data',json);done();return true;}catch(e){}
   // The browser's storage is full. Step 1: clear the cached AI results (pure cache, safe to lose).
@@ -2468,7 +2507,7 @@ function saveOffer(){
 function delOffer(idx){if(!confirm('Delete this offer?'))return;const d=D();d.offers.splice(idx,1);SD(d);rOffers();t('Deleted','ok');}
 function saveOffersMsg(){const d=D();d.siteSettings.offersMsg=document.getElementById('offers-msg-input').value;SD(d);t('Saved','ok');}
 function exportD(){const blob=new Blob([JSON.stringify(D(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dpt-backup-'+new Date().toISOString().split('T')[0]+'.json';a.click();t('Exported','ok');}
-function importD(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{const d=JSON.parse(ev.target.result);localStorage.setItem('dpt_data',JSON.stringify(d));t('Imported. Refreshing…','ok');setTimeout(()=>rp(document.querySelector('.ni.on').dataset.p),900);}catch{t('Invalid file','er');}};r.readAsText(f);}
+function importD(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{const d=JSON.parse(ev.target.result);_cachePaidQuiz(d);localStorage.setItem('dpt_data',JSON.stringify(_stubPaidQuizForDraft(d)));t('Imported. Refreshing…','ok');setTimeout(()=>rp(document.querySelector('.ni.on').dataset.p),900);}catch{t('Invalid file','er');}};r.readAsText(f);}
 function resetD(){if(!confirm('Reset ALL data? Cannot be undone.'))return;localStorage.removeItem('dpt_data');t('Reset. Reloading…','ok');setTimeout(()=>location.reload(),1000);}
 
 
@@ -3810,7 +3849,7 @@ function importQuizPreview(){
       productIds:[]
     });
   });
-  SD(d);
+  SD(d);_syncPaidQuizSoon(d);
   t('Imported '+toImport.length+' question(s)','ok');
   _quizParsedPreview=[];
   document.getElementById('qz-preview-wrap').style.display='none';
@@ -3845,7 +3884,7 @@ function saveQuizQuestion(){
   }else{
     d.quizQuestions.push(Object.assign({id:'qq_'+Date.now(),text:text,options:options,correctIndex:correctIndex,explanation:explanation,topicId:topicId,difficulty:difficulty,setNo:setNo,active:active,productIds:[]},extra));
   }
-  SD(d);
+  SD(d);_syncPaidQuizSoon(d);
   t(_quizEditingQId?'Question updated':'Question added','ok');
   resetQuizQuestionForm();
   renderQuizAdmin();
@@ -3896,7 +3935,8 @@ function deleteQuizQuestion(id){
   if(!confirm('Delete this question permanently?'))return;
   const d=qzD();
   d.quizQuestions=d.quizQuestions.filter(function(q){return q.id!==id;});
-  SD(d);
+  delete _paidQuizMem[id];
+  SD(d);_syncPaidQuizSoon(d);
   renderQuizAdmin();
 }
 
@@ -4117,7 +4157,7 @@ function saveQuizSet(){
   }else{
     d.quizSets.push({id:'qs_'+Date.now(),setNo:setNo,title:title,timeLimitMin:timeLimitMin,negMarkEnabled:negMarkEnabled,negMarkValue:negMarkValue,marksPerQuestion:marksPerQuestion,section:section,active:active,productIds:productIds});
   }
-  SD(d);
+  SD(d);_syncPaidQuizSoon(d);
   t(_quizEditingSetId?'Quiz Set updated':'Quiz Set added','ok');
   resetQuizSetForm();
   renderQuizSetsList();
@@ -4655,7 +4695,7 @@ const _pubKeys=['siteSettings','sectionTypes','exams','examCategories','question
 function _h(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return h;}
 const Publish={
   snap(){try{return JSON.parse(localStorage.getItem('dpt_pub_snap')||'null');}catch(e){return null;}},
-  hashes(){const d=D(),o={};_pubKeys.forEach(k=>o[k]=_h(JSON.stringify(d[k])));return o;},
+  hashes(){const d=_stubPaidQuizForDraft(D()),o={};_pubKeys.forEach(k=>o[k]=_h(JSON.stringify(d[k])));return o;},
   markPublished(){try{localStorage.setItem('dpt_pub_snap',JSON.stringify(this.hashes()));}catch(e){}this.refreshCount();},
   changed(){const s=this.snap();if(!s)return null;const n=this.hashes();return _pubKeys.filter(k=>s[k]!==n[k]);},
   refreshCount(){
@@ -4664,7 +4704,7 @@ const Publish={
     if(this._on)this.refreshBanner();
   },
   scan(products){
-    const d=DC(),issues=[];const pid=products?new Set(products.map(p=>p.id)):null;
+    const d=_stubPaidQuizForDraft(DC()),issues=[];const pid=products?new Set(products.map(p=>p.id)):null;
     const exIds=new Set(d.exams.map(e=>e.id)),catIds=new Set(d.examCategories.map(c=>c.id)),qIds=new Set((d.questions||[]).map(q=>q.id));
     const qName=q=>(q.label||q.title||q.text||q.id||'').slice(0,60);
     // paid question text in the public data
