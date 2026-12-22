@@ -1212,7 +1212,6 @@ header .h-brand:hover{background:var(--brut-tint);}
       <div class="ap-name-actions"><button onclick="apToggleNameEdit(false)">Cancel</button><button class="ap-name-save" id="ap-name-save" onclick="apSaveName()">Save name</button></div>
     </div>
     <div class="ap-stats" id="ap-stats" style="display:none"></div>
-    <button class="ap-continue" id="ap-continue" onclick="apContinuePractice()"></button>
     <div class="ap-lbl">My Courses</div>
     <div id="ap-sub-list"></div>
     <div class="ap-menu">
@@ -5756,7 +5755,7 @@ function closeAccountPanel(){const ap=document.getElementById('ap');if(ap)ap.cla
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAccountPanel();});
 function renderProfileExtras(){
   const statsEl=document.getElementById('ap-stats'),contEl=document.getElementById('ap-continue');
-  if(!statsEl||!contEl)return;
+  if(!statsEl)return;
   let practiced=0,last=null;
   try{
     const list=(typeof getProgress==='function')?getProgress():[];
@@ -5783,7 +5782,7 @@ function renderProfileExtras(){
     }catch(e){}
   }
   const play='<svg width="18" height="18" viewBox="0 0 24 24" fill="#1C2A47" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
-  contEl.innerHTML=play+'<span>'+(_apContinueQid?'Continue Practice':'Start Practice')
+  if(contEl)contEl.innerHTML=play+'<span>'+(_apContinueQid?'Continue Practice':'Start Practice')
     +(sub?'<small>'+escapeHTML(sub)+'</small>':'')+'</span>';
 }
 function apContinuePractice(){
